@@ -5,7 +5,7 @@ import '@fontsource/instrument-serif/latin-400.css';
 import '../styles/galaxy.css';
 import Glyph from '../components/galaxy/Glyph.astro';
 import Origin from '../components/galaxy/Origin.astro';
-import {regions} from '../content/universe';
+import Atlas from '../components/galaxy/Atlas.astro';
 import Scenes from '../components/galaxy/Scenes.astro';
 ---
 <!DOCTYPE html>
@@ -19,7 +19,7 @@ import Scenes from '../components/galaxy/Scenes.astro';
 <div class="utilities"><a class="map-toggle" href="#atlas"><Glyph name="map" size={17}/><span>Galaxy map</span></a><button id="settings-open" class="icon-btn enhanced" aria-label="Graphics and motion settings"><Glyph name="settings"/></button></div></div></header>
 <main id="main"><Origin/>
 <Scenes/></main>
-<section id="atlas" class="shell scene"><h2>Galaxy map</h2>{regions.map(r=><a href={'#'+r.id}>{r.label} </a>)}</section>
+<Atlas/>
 <dialog id="settings" aria-labelledby="settings-title"><div class="dialog-head"><h2 id="settings-title">Observatory settings</h2><form method="dialog"><button class="icon-btn" aria-label="Close settings"><Glyph name="close"/></button></form></div>
 <label>Motion<select data-preference="motion"><option value="cinematic">Cinematic</option><option value="calm">Calm</option><option value="static">Static</option></select></label><label>Graphics quality<select data-preference="graphics"><option value="auto">Automatic</option><option value="eco">Eco</option><option value="balanced">Balanced</option><option value="ultra">Ultra</option></select></label></dialog>
 <script>import '../scripts/site';</script></body></html>

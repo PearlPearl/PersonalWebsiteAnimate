@@ -7,3 +7,7 @@ const updateFace=initializeField(document.querySelector('.hero')!,document.query
 changes.addEventListener('change',()=>{updateFace();engine.refresh()});
 document.querySelector('#settings-open')!.addEventListener('click',()=>document.querySelector<HTMLDialogElement>('#settings')!.showModal());
 document.documentElement.classList.add('js');
+import {navigateUniverse} from './galaxy/navigation';
+import {focusRenderer} from './galaxy/focus';
+const nav=navigateUniverse(engine,state,focusRenderer(engine,state));
+changes.addEventListener('change',()=>nav.refresh());

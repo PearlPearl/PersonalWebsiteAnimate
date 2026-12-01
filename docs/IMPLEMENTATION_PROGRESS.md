@@ -9,3 +9,6 @@ Implemented the exclusively dark, responsive Origin and persistent seeded sky. S
 
 ## Phase 2 · Celestial records
 Built all seven regions from the existing public content. Projects, moons, skill stars, waypoints, contributions, notes, LifeHub and GitHub have semantic HTML representations. Reviewed six new desktop/mobile scene pairs (phase2-*). Four distinct procedural spheres share directional light. The map and focused 3D view are the next checkpoint.
+
+## Phase 3 · Hybrid navigation
+Added a typed route controller with stable regions, interruptible GSAP camera travel, scroll tracking, explicit object/atlas dialogs, meaningful history and focus restoration. Focused planets lazily share one WebGL canvas. Desktop and mobile origin/map/object axe scans passed, together with history, keyboard, settings, resize, deep links and JavaScript/WebGL fallbacks. Reviewed map and focus screenshots at both sizes. The next pass concerns orbital motion, reveal timing and final resource tests.
