@@ -1,41 +1,128 @@
-import gsap from 'gsap';
-import {orbit} from '../../content/universe';
-import type {Engine} from './engine';
-import type {Settings} from './settings';
-export function choreograph(engine:Engine,state:Settings,changes:EventTarget){
- const system=document.querySelector('#projects')!;
- const bodies=[...system.querySelectorAll<HTMLElement>('.planet-orbit')].map((orbitNode,i)=>({
-  node:orbitNode, orbit:orbit[i], layers:[...orbitNode.querySelectorAll<HTMLElement>('.spin b')],moons:[...orbitNode.querySelectorAll<HTMLElement>('.tiny-moon')],ready:false,requested:false
- }));
- let visible=false,last=-Infinity;
- new IntersectionObserver(([e])=>{visible=e.isIntersecting}).observe(document.querySelector('.planet-system')!);
- engine.subscribe((time,quality)=>{
-  if(!visible||document.hidden||document.querySelector('dialog[open]'))return;
-  if(time-last<.09&&state.motion!=='static')return;last=time;
-  const t=state.motion==='static'?0:time*(state.motion==='calm'?.32:1);
-  bodies.forEach((b,i)=>{
-   const destination=location.hash.slice(1);
-   const rich=destination==='projects'&&quality!=='eco'&&state.motion!=='static';
-   if(rich&&!b.requested){b.requested=true;const image=new Image();image.onload=()=>{for(const layer of b.layers)layer.style.backgroundImage='url("'+image.src+'")';b.ready=true};image.src='/galaxy/planets/'+b.node.dataset.world+'-spin.webp'}
-   b.node.classList.toggle('spinning',b.ready&&rich);
-   if(rich&&b.ready){
-    const phase=t*64/(76+i*9),frame=Math.floor(phase)%64;
-    b.layers.forEach((layer,n)=>{const f=(frame+n)%64;layer.style.backgroundPosition=(f%8)*100/7+'% '+Math.floor(f/8)*100/7+'%'});
-    b.layers[1].style.opacity=String(phase%1);
-   }
-   b.moons.forEach((moon,j)=>{
-    const angle=b.orbit.phase+j*Math.PI*2/b.moons.length+t*b.orbit.rate*b.orbit.direction;
-    const x=Math.cos(angle)*43*b.orbit.radius,y=Math.sin(angle)*26*b.orbit.inclination*2;
-    moon.style.left=(50+x)+'%';moon.style.top=(50+y+x*Math.sin(b.orbit.tilt*Math.PI/180)*.6)+'%';moon.style.zIndex=Math.sin(angle)>0?'3':'0';
-   });
+import gsap from "gsap";
+import { orbit } from "../../content/universe";
+import type { Engine } from "./engine";
+import type { Settings } from "./settings";
+export function choreograph(
+  engine: Engine,
+  state: Settings,
+  changes: EventTarget,
+) {
+  const system = document.querySelector("#projects")!;
+  const bodies = [...system.querySelectorAll<HTMLElement>(".planet-orbit")].map(
+    (orbitNode, i) => ({
+      node: orbitNode,
+      orbit: orbit[i],
+      layers: [...orbitNode.querySelectorAll<HTMLElement>(".spin b")],
+      moons: [...orbitNode.querySelectorAll<HTMLElement>(".tiny-moon")],
+      ready: false,
+      requested: false,
+    }),
+  );
+  let visible = false,
+    last = -Infinity;
+  new IntersectionObserver(([e]) => {
+    visible = e.isIntersecting;
+  }).observe(document.querySelector(".planet-system")!);
+  engine.subscribe((time, quality) => {
+    if (!visible || document.hidden || document.querySelector("dialog[open]"))
+      return;
+    if (time - last < 0.09 && state.motion !== "static") return;
+    last = time;
+    const t =
+      state.motion === "static"
+        ? 0
+        : time * (state.motion === "calm" ? 0.32 : 1);
+    bodies.forEach((b, i) => {
+      const destination = location.hash.slice(1);
+      const rich =
+        destination === "projects" &&
+        quality !== "eco" &&
+        state.motion !== "static";
+      if (rich && !b.requested) {
+        b.requested = true;
+        const image = new Image();
+        image.onload = () => {
+          for (const layer of b.layers)
+            layer.style.backgroundImage = 'url("' + image.src + '")';
+          b.ready = true;
+        };
+        image.src = "/galaxy/planets/" + b.node.dataset.world + "-spin.webp";
+      }
+      b.node.classList.toggle("spinning", b.ready && rich);
+      if (rich && b.ready) {
+        const phase = (t * 64) / (76 + i * 9),
+          frame = Math.floor(phase) % 64;
+        b.layers.forEach((layer, n) => {
+          const f = (frame + n) % 64;
+          layer.style.backgroundPosition =
+            ((f % 8) * 100) / 7 + "% " + (Math.floor(f / 8) * 100) / 7 + "%";
+        });
+        b.layers[1].style.opacity = String(phase % 1);
+      }
+      b.moons.forEach((moon, j) => {
+        const angle =
+          b.orbit.phase +
+          (j * Math.PI * 2) / b.moons.length +
+          t * b.orbit.rate * b.orbit.direction;
+        const x = Math.cos(angle) * 43 * b.orbit.radius,
+          y = Math.sin(angle) * 26 * b.orbit.inclination * 2;
+        moon.style.left = 50 + x + "%";
+        moon.style.top =
+          50 + y + x * Math.sin((b.orbit.tilt * Math.PI) / 180) * 0.6 + "%";
+        moon.style.zIndex = Math.sin(angle) > 0 ? "3" : "0";
+      });
+    });
   });
- });
- const elements=[...document.querySelectorAll<HTMLElement>('.hero-copy h1,.hero-copy p,.scene-head h2,.scene-head p,.unknown-copy h2,.station-copy h2,.trajectory li,.events a,.planet-anchor h3')];
- const reveals=new IntersectionObserver(entries=>{for(const e of entries)if(e.isIntersecting){
-   if(state.motion==='cinematic')gsap.fromTo(e.target,{y:10,opacity:.65},{y:0,opacity:1,duration:.55,ease:'power2.out',clearProps:'opacity,transform'});
-   reveals.unobserve(e.target);
- }},{threshold:.12});elements.forEach(el=>reveals.observe(el));
- const art=document.querySelector('.focus-art')!;
- document.addEventListener('galaxy:navigate',()=>{gsap.killTweensOf(art);if(state.motion==='cinematic'&&document.querySelector('#object-window[open]'))gsap.fromTo(art,{scale:.83,x:-9},{scale:1,x:0,duration:.9,ease:'power3.out',clearProps:'transform'})});
- changes.addEventListener('change',()=>{if(state.motion!=='cinematic'){gsap.killTweensOf([...elements,art]);gsap.set([...elements,art],{clearProps:'opacity,transform'})}});
+  const elements = [
+    ...document.querySelectorAll<HTMLElement>(
+      ".hero-copy h1,.hero-copy p,.scene-head h2,.scene-head p,.unknown-copy h2,.station-copy h2,.trajectory li,.events a,.planet-anchor h3",
+    ),
+  ];
+  const reveals = new IntersectionObserver(
+    (entries) => {
+      for (const e of entries)
+        if (e.isIntersecting) {
+          if (state.motion === "cinematic")
+            gsap.fromTo(
+              e.target,
+              { y: 10, opacity: 0.65 },
+              {
+                y: 0,
+                opacity: 1,
+                duration: 0.55,
+                ease: "power2.out",
+                clearProps: "opacity,transform",
+              },
+            );
+          reveals.unobserve(e.target);
+        }
+    },
+    { threshold: 0.12 },
+  );
+  elements.forEach((el) => reveals.observe(el));
+  const art = document.querySelector(".focus-art")!;
+  document.addEventListener("galaxy:navigate", () => {
+    gsap.killTweensOf(art);
+    if (
+      state.motion === "cinematic" &&
+      document.querySelector("#object-window[open]")
+    )
+      gsap.fromTo(
+        art,
+        { scale: 0.83, x: -9 },
+        {
+          scale: 1,
+          x: 0,
+          duration: 0.9,
+          ease: "power3.out",
+          clearProps: "transform",
+        },
+      );
+  });
+  changes.addEventListener("change", () => {
+    if (state.motion !== "cinematic") {
+      gsap.killTweensOf([...elements, art]);
+      gsap.set([...elements, art], { clearProps: "opacity,transform" });
+    }
+  });
 }

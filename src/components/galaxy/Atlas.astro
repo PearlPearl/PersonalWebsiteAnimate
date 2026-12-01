@@ -1,10 +1,55 @@
 ---
-import Glyph from './Glyph.astro';
-import {regions} from '../../content/universe';
+import Glyph from "./Glyph.astro";
+import { regions } from "../../content/universe";
 ---
-<div class="atlas-home"><section id="atlas" aria-label="Galaxy map">
-<header class="dialog-head"><div><p class="eyebrow">Navigation atlas</p><h2>Galaxy <em>map.</em></h2></div><button class="icon-btn enhanced" data-dismiss aria-label="Close galaxy map"><Glyph name="close"/></button></header>
-<nav class="chart-map" aria-label="Choose a destination"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polyline points={regions.map(r=>r.x+','+r.y).join(' ')}/></svg>{regions.map(r=><a style={'--x:'+r.x+'%;--y:'+r.y+'%'} href={'#'+r.id}><i class="star" aria-hidden="true"></i><span>{r.label}</span></a>)}</nav></section></div>
+
+<div class="atlas-home">
+  <section id="atlas" aria-label="Galaxy map">
+    <header class="dialog-head">
+      <div>
+        <p class="eyebrow">Navigation atlas</p>
+        <h2>
+          Galaxy <em>map.</em>
+        </h2>
+      </div>
+      <button
+        class="icon-btn enhanced"
+        data-dismiss
+        aria-label="Close galaxy map"
+      >
+        <Glyph name="close" />
+      </button>
+    </header>
+    <nav class="chart-map" aria-label="Choose a destination">
+      <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+        <polyline points={regions.map((r) => r.x + "," + r.y).join(" ")} />
+      </svg>
+      {regions.map((r) => (
+        <a style={"--x:" + r.x + "%;--y:" + r.y + "%"} href={"#" + r.id}>
+          <i class="star" aria-hidden="true"></i>
+          <span>{r.label}</span>
+        </a>
+      ))}
+    </nav>
+  </section>
+</div>
 <dialog id="atlas-window" aria-label="Galaxy map"></dialog>
-<dialog id="object-window" aria-label="Celestial object"><div class="focus-tools"><a href="#atlas"><Glyph name="map"/>Galaxy map</a><button class="icon-btn" data-dismiss aria-label="Close focused object"><Glyph name="close"/></button></div>
-<div class="focus-layout"><div class="focus-art" aria-hidden="true"><img alt="" width="672" height="672"/><canvas></canvas><i></i></div><div class="focus-copy"></div></div></dialog>
+<dialog id="object-window" aria-label="Celestial object">
+  <div class="focus-tools">
+    <a href="#atlas">
+      <Glyph name="map" />
+      Galaxy map
+    </a>
+    <button class="icon-btn" data-dismiss aria-label="Close focused object">
+      <Glyph name="close" />
+    </button>
+  </div>
+  <div class="focus-layout">
+    <div class="focus-art" aria-hidden="true">
+      <img alt="" width="672" height="672" />
+      <canvas></canvas>
+      <i></i>
+    </div>
+    <div class="focus-copy"></div>
+  </div>
+</dialog>

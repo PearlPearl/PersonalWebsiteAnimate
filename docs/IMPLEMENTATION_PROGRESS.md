@@ -18,3 +18,6 @@ Added 64-longitude, directionally lit planetary turntables, analytic orbiting mo
 
 ## Phase 5 · Performance and accessibility
 Added reproducible transfer budgets, cold/warm timing, navigation, accessibility, context-loss, visibility, throttled touch and resize checks. Desktop and mobile portrait comparisons passed again. Locally throttled mobile navigation passed at 4× CPU slowdown, 100 ms latency and 1.6 Mbps down. Added an idle frame cap and gated turntable downloads on the actual projects destination. Reviewed Eco/mobile and static/desktop Origin and object-focus evidence. Next enable the opt-in drone and rerun the full journey.
+
+## Phase 6 · Optional companion
+Added an opt-in metallic optical drone in a reserved header slot. It follows the destination, observes focused objects, guides to the next region, rests while reading, and suspends with the document. Tested its 44 px hit area, independent persistence/disable, static mode, and navigation at 320, 390 and 1440 px. Reviewed both header captures. The final scene review identified a hard nebula edge and fragment scrolling inside the mobile dialog; these received a final refinement pass before refreshing the visual reference candidates.

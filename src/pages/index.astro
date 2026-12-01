@@ -1,25 +1,113 @@
 ---
-import '@fontsource-variable/space-grotesk';
-import '@fontsource/instrument-serif/latin-400-italic.css';
-import '@fontsource/instrument-serif/latin-400.css';
-import '../styles/galaxy.css';
-import Glyph from '../components/galaxy/Glyph.astro';
-import Origin from '../components/galaxy/Origin.astro';
-import Atlas from '../components/galaxy/Atlas.astro';
-import Scenes from '../components/galaxy/Scenes.astro';
+import "@fontsource-variable/space-grotesk";
+import "@fontsource/instrument-serif/latin-400-italic.css";
+import "@fontsource/instrument-serif/latin-400.css";
+import "../styles/galaxy.css";
+import Glyph from "../components/galaxy/Glyph.astro";
+import Origin from "../components/galaxy/Origin.astro";
+import Companion from "../components/galaxy/Companion.astro";
+import Atlas from "../components/galaxy/Atlas.astro";
+import Scenes from "../components/galaxy/Scenes.astro";
 ---
-<!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><meta name="theme-color" content="#020308"/>
-<title>Vedha — Galaxy · A Personal Universe</title><meta name="description" content="Explore Vedha’s full-stack engineering portfolio, from .NET and Angular travel applications to SQL Server reporting and personal product concepts."/>
-<meta property="og:title" content="Vedha — A Personal Universe"/><meta property="og:description" content="Full-stack engineering, projects, and the ideas behind them. An interactive galaxy by Vedha."/><meta property="og:type" content="website"/><link rel="icon" href="/favicon.svg" type="image/svg+xml"/>
-</head><body><a class="skip" href="#main">Skip to content</a>
-<div class="universe" aria-hidden="true"><div class="nebula-layer"></div><div class="gas-layer"></div><canvas id="sky"></canvas></div>
-<header class="mast"><div class="shell mast-inner"><a href="#origin" class="brand" aria-label="Vedha, origin"><Glyph name="orbit" size={31}/><span>Vedha<span class="brand-dot">.</span></span></a>
-<nav aria-label="Main destinations"><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#career">Experience</a><a href="#contact">Contact</a></nav>
-<div class="utilities"><a class="map-toggle" href="#atlas"><Glyph name="map" size={17}/><span>Galaxy map</span></a><button id="settings-open" class="icon-btn enhanced" aria-label="Graphics and motion settings"><Glyph name="settings"/></button></div></div></header>
-<main id="main"><Origin/>
-<Scenes/></main>
-<Atlas/>
-<dialog id="settings" aria-labelledby="settings-title"><div class="dialog-head"><h2 id="settings-title">Observatory settings</h2><form method="dialog"><button class="icon-btn" aria-label="Close settings"><Glyph name="close"/></button></form></div>
-<label>Motion<select data-preference="motion"><option value="cinematic">Cinematic</option><option value="calm">Calm</option><option value="static">Static</option></select></label><label>Graphics quality<select data-preference="graphics"><option value="auto">Automatic</option><option value="eco">Eco</option><option value="balanced">Balanced</option><option value="ultra">Ultra</option></select></label></dialog>
-<script>import '../scripts/site';</script></body></html>
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#020308" />
+    <title>Vedha — Galaxy · A Personal Universe</title>
+    <meta
+      name="description"
+      content="Explore Vedha’s full-stack engineering portfolio, from .NET and Angular travel applications to SQL Server reporting and personal product concepts."
+    />
+    <meta property="og:title" content="Vedha — A Personal Universe" />
+    <meta
+      property="og:description"
+      content="Full-stack engineering, projects, and the ideas behind them. An interactive galaxy by Vedha."
+    />
+    <meta property="og:type" content="website" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <a class="skip" href="#main">
+      Skip to content
+    </a>
+    <div class="universe" aria-hidden="true">
+      <div class="nebula-layer"></div>
+      <div class="gas-layer"></div>
+      <canvas id="sky"></canvas>
+    </div>
+    <header class="mast">
+      <div class="shell mast-inner">
+        <div class="brand-zone">
+          <a href="#origin" class="brand" aria-label="Vedha, origin">
+            <Glyph name="orbit" size={31} />
+            <span>
+              Vedha<span class="brand-dot">.</span>
+            </span>
+          </a>
+          <Companion />
+        </div>
+        <nav aria-label="Main destinations">
+          <a href="#projects">Projects</a>
+          <a href="#skills">Skills</a>
+          <a href="#career">Experience</a>
+          <a href="#contact">Contact</a>
+        </nav>
+        <div class="utilities">
+          <a class="map-toggle" href="#atlas">
+            <Glyph name="map" size={17} />
+            <span>Galaxy map</span>
+          </a>
+          <button
+            id="settings-open"
+            class="icon-btn enhanced"
+            aria-label="Graphics and motion settings"
+          >
+            <Glyph name="settings" />
+          </button>
+        </div>
+      </div>
+    </header>
+    <main id="main">
+      <Origin />
+      <Scenes />
+    </main>
+    <Atlas />
+    <dialog id="settings" aria-labelledby="settings-title">
+      <div class="dialog-head">
+        <h2 id="settings-title">Observatory settings</h2>
+        <form method="dialog">
+          <button class="icon-btn" aria-label="Close settings">
+            <Glyph name="close" />
+          </button>
+        </form>
+      </div>
+      <label>
+        Motion
+        <select data-preference="motion">
+          <option value="cinematic">Cinematic</option>
+          <option value="calm">Calm</option>
+          <option value="static">Static</option>
+        </select>
+      </label>
+      <label>
+        Graphics quality
+        <select data-preference="graphics">
+          <option value="auto">Automatic</option>
+          <option value="eco">Eco</option>
+          <option value="balanced">Balanced</option>
+          <option value="ultra">Ultra</option>
+        </select>
+      </label>
+      <label for="drone">
+        Exploration drone
+        <input type="checkbox" id="drone" />
+      </label>
+    </dialog>
+    <script>
+      import "../scripts/site";
+    </script>
+  </body>
+</html>
