@@ -1,0 +1,161 @@
+{
+  "chromium": "156.0.8078.79",
+  "deviceScaleFactor": 1,
+  "durationMs": 3500,
+  "samples": {
+    "desktop": {
+      "cold": {
+        "requests": 10,
+        "transfer": 460164,
+        "encoded": 457164,
+        "decoded": 471869,
+        "jsTransfer": 3872,
+        "jsEncoded": 3572,
+        "jsDecoded": 7601,
+        "cacheHits": 0,
+        "frames": 201,
+        "p50": 16.699999999999818,
+        "p95": 16.700000000000273,
+        "p99": 33.39999999999998,
+        "intervalsOver25": 3,
+        "usedJSHeap": 9356623,
+        "lcp": 692,
+        "cls": 0.007838428487895448,
+        "longTasks": 4,
+        "longestTask": 159
+      },
+      "warm": {
+        "requests": 10,
+        "transfer": 3066,
+        "encoded": 457164,
+        "decoded": 471869,
+        "jsTransfer": 0,
+        "jsEncoded": 3572,
+        "jsDecoded": 7601,
+        "cacheHits": 9,
+        "frames": 207,
+        "p50": 16.699999999999818,
+        "p95": 16.799999999999955,
+        "p99": 33.299999999999955,
+        "intervalsOver25": 4,
+        "usedJSHeap": 18410543,
+        "lcp": 252,
+        "cls": 0,
+        "longTasks": 2,
+        "longestTask": 73
+      },
+      "portrait": {
+        "bounds": {
+          "x": 720.734375,
+          "y": 79.765625,
+          "width": 510,
+          "height": 555.75
+        },
+        "settledHash": "e2119c022dba9473072c9cb32ee9a2c12e4453b1cee6e2f100c6cbf862db5140",
+        "diff": {
+          "differentChannels": 0,
+          "meanAbsoluteDifference": 0
+        },
+        "firstFrame": {
+          "differentChannels": 0,
+          "meanAbsoluteDifference": 0
+        },
+        "repelChanged": true,
+        "attractChanged": true,
+        "effectsDiffer": true,
+        "interactionComparison": {
+          "repelToRepel": 0.5119657215404148,
+          "repelToAttract": 5.787331605303992,
+          "attractToAttract": 0.6669840598109747,
+          "attractToRepel": 5.71689677669629
+        },
+        "repelReturn": {
+          "differentChannels": 25464,
+          "meanAbsoluteDifference": 0.04695038087177317
+        },
+        "attractReturn": {
+          "differentChannels": 36448,
+          "meanAbsoluteDifference": 0.09667971505148822
+        }
+      },
+      "pageErrors": []
+    },
+    "mobile": {
+      "cold": {
+        "requests": 10,
+        "transfer": 431188,
+        "encoded": 428188,
+        "decoded": 442893,
+        "jsTransfer": 3872,
+        "jsEncoded": 3572,
+        "jsDecoded": 7601,
+        "cacheHits": 0,
+        "frames": 203,
+        "p50": 16.699999999999818,
+        "p95": 16.799999999999955,
+        "p99": 33.40000000000009,
+        "intervalsOver25": 3,
+        "usedJSHeap": 5150198,
+        "lcp": 308,
+        "cls": 0,
+        "longTasks": 3,
+        "longestTask": 107
+      },
+      "warm": {
+        "requests": 10,
+        "transfer": 3066,
+        "encoded": 428188,
+        "decoded": 442893,
+        "jsTransfer": 0,
+        "jsEncoded": 3572,
+        "jsDecoded": 7601,
+        "cacheHits": 9,
+        "frames": 206,
+        "p50": 16.699999999999818,
+        "p95": 16.799999999999727,
+        "p99": 33.30000000000018,
+        "intervalsOver25": 3,
+        "usedJSHeap": 9354682,
+        "lcp": 112,
+        "cls": 0,
+        "longTasks": 1,
+        "longestTask": 56
+      },
+      "portrait": {
+        "bounds": {
+          "x": 29.25,
+          "y": 61,
+          "width": 331.5,
+          "height": 296.390625
+        },
+        "settledHash": "00e2a57ccff948a3a9602a6a8669c4da6e534428eb29968d48d426a274a08c16",
+        "diff": {
+          "differentChannels": 0,
+          "meanAbsoluteDifference": 0
+        },
+        "firstFrame": {
+          "differentChannels": 0,
+          "meanAbsoluteDifference": 0
+        },
+        "repelChanged": true,
+        "attractChanged": true,
+        "effectsDiffer": true,
+        "interactionComparison": {
+          "repelToRepel": 1.0774177792250081,
+          "repelToAttract": 11.706027657929013,
+          "attractToAttract": 0.0017069969065450993,
+          "attractToRepel": 11.864819073591663
+        },
+        "repelReturn": {
+          "differentChannels": 20603,
+          "meanAbsoluteDifference": 0.10626628134158254
+        },
+        "attractReturn": {
+          "differentChannels": 29483,
+          "meanAbsoluteDifference": 0.1914380494952784
+        }
+      },
+      "pageErrors": []
+    }
+  }
+}

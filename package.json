@@ -13,5 +13,10 @@
     "@fontsource/instrument-serif": "^5.2.6",
     "astro": "^5.16.0",
     "gsap": "^3.13.0"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "playwright": "^1.65.1",
+    "typescript": "~5.9.3"
   }
 }

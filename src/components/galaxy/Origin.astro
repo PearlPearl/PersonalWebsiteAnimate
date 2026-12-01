@@ -1,0 +1,18 @@
+---
+import Glyph from './Glyph.astro';
+---
+<section id="origin" class="hero" aria-labelledby="home-title" data-region>
+ <div class="hero-inner shell">
+  <div class="orbit-paths" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="hero-copy">
+   <p class="eyebrow"><Glyph name="star" size={13}/> The Origin</p>
+   <h1 id="home-title"><span>A personal</span> <em>universe.</em></h1>
+   <p class="intro">I’m <strong>Vedha</strong>, a full-stack engineer building and modernizing enterprise applications with .NET, Angular, and SQL Server.</p>
+   <div class="actions"><a class="button primary" href="#projects"><Glyph name="compass"/>Explore projects</a><a class="button subtle" href="#career">My experience</a></div>
+  </div>
+  <div class="portrait" id="portrait" role="img" aria-label="Interactive cyan pixel portrait of Vedha with glasses and a beard"><img class="still" src="/art/portrait-still.webp" alt="" width="600" height="750" fetchpriority="high"/><canvas aria-hidden="true"></canvas></div>
+ </div>
+ <div class="hero-foot shell"><a href="#projects"><Glyph name="scroll" size={15}/>Scroll to explore</a><span class="rule"></span>
+ <div class="modes enhanced" role="group" aria-label="Particle interaction"><span>Portrait field</span><button type="button" data-mode="repel" aria-pressed="true">Repel</button><button type="button" data-mode="attract" aria-pressed="false">Attract</button></div>
+ </div>
+</section>
