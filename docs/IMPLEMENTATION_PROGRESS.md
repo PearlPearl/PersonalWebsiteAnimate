@@ -21,3 +21,43 @@ Added reproducible transfer budgets, cold/warm timing, navigation, accessibility
 
 ## Phase 6 · Optional companion
 Added an opt-in metallic optical drone in a reserved header slot. It follows the destination, observes focused objects, guides to the next region, rests while reading, and suspends with the document. Tested its 44 px hit area, independent persistence/disable, static mode, and navigation at 320, 390 and 1440 px. Reviewed both header captures. The final scene review identified a hard nebula edge and fragment scrolling inside the mobile dialog; these received a final refinement pass before refreshing the visual reference candidates.
+
+## Final handoff
+
+All six development phases are implemented on the separate development branch. Read `git log -1 --format='%H %s'` for the current checkpoint and `git status --short --branch` for local state. The original production branch is still 9fd7906b27f632ba6722e5277437a94d36aca02e.
+
+| Milestone | Commit |
+|---|---|
+| Specification and preservation baseline | e69f516 |
+| Foundation and portrait comparisons | 56816ef |
+| Celestial data and seven scenes | 622db8f |
+| Hybrid navigation and selective 3D | c04a93d |
+| Orbital materials and cinematic motion | 9652594 |
+| Optimization and accessibility | 6c28759 |
+| Optional drone and full reference gallery | 461532d |
+
+The handoff commit after the phase milestones records the final validation, fixes preference-change scheduling, and checks initial transfer in the browser regression. Check TEST_REPORT.md for exact commands and evidence, PERFORMANCE.md for quantified budgets and limitations, and ASSET_LICENSES.md for provenance.
+
+### Resume for release review
+
+1. Fetch and switch to base-02-galaxy. Verify the branch, working tree, specification and checkpoint before editing.
+2. Run npm ci, npm run check and npm run build. Run the test commands in TEST_REPORT.md. Open npm run preview and review the seven regions with static and cinematic motion.
+3. On physical low-power Android and iOS devices, repeat portrait touch gestures, map selection, WebGL fallback, orientation changes and an extended session. Record responsiveness, heat/battery observations, and the throttled CLS watch point. Perform a VoiceOver or TalkBack pass before claiming accessibility conformance.
+4. Address any verified findings on this branch, rerun the visual and preservation gates, and record the new evidence. A main merge or deployment requires explicit owner approval.
+
+### Specification audit
+
+| Sections | Implementation or evidence |
+|---|---|
+| 1–3 | Existing source inspected; original build, SHA, checksums, first frames, gestures and separate branch recorded in BASELINE.md and TEST_REPORT.md. |
+| 4–6 | Dark visual tokens, original galaxy imagery and persistent seeded multi-depth renderer in galaxy.css and engine.ts. |
+| 7–15 | Origin, data-linked discoveries and their corresponding records in Origin.astro, Scenes.astro and universe.ts. Professional and exploratory content remain distinct. |
+| 16–18 | Coordinated map, scroll, direct travel, overlay and history in navigation.ts; deferred analytic 3D and HTML fallback in focus.ts and planet.ts. |
+| 19–23 | Astro module boundaries, responsive layouts, measured quality tiers, motion preferences, native accessible objects and keyboard testing. |
+| 24–26 | Independent drone lifecycle; locally stored licensed/generated assets; static, crawlable HTML metadata and verified contact channel. |
+| 27–31 | Six implementation checkpoints; functional and visual reviews, readme, measurements and handoff. Production approval remains with the owner. |
+| 32–34 | Matched lighting and material evidence, seeded coordinates, analytic orbits, shared simulation clock, route and companion state machines. |
+| 35–36 | Production byte checks, cold/warm and throttled labs, shader/asset/lifecycle recovery and original portrait regression. Hardware and field limits are listed in PERFORMANCE.md. |
+| 37–38 | Required persistent files, immutable specification, phase evidence, 22 inspected final reference views and a repeatable, read-only visual comparison. |
+
+Specification integrity: all 38 numbered sections, SHA-256 `1461a0e85ba7e9668afae298e93a6ff87df1b0152df0cafa705d043a3dab1cfa`. Built HTML contained 77 distinct IDs. A static audit resolved all 144 link/resource references that target an internal ID or local file, with the public GitHub URL handled as an external link.

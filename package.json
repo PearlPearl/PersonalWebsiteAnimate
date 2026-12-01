@@ -14,7 +14,8 @@
     "test:rendering": "node tests/rendering.mjs",
     "test:visual": "node tests/visual.mjs",
     "test:stress": "node tests/stress.mjs",
-    "test:drone": "node tests/drone.mjs"
+    "test:drone": "node tests/drone.mjs",
+    "test:recovery": "node tests/recovery.mjs"
   },
   "dependencies": {
     "@fontsource-variable/space-grotesk": "^5.2.8",

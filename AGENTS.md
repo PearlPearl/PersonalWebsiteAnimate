@@ -6,3 +6,5 @@ Work on base-02-galaxy. Main at 9fd7906b27f632ba6722e5277437a94d36aca02e preserv
 Preserve the two original portrait files and the sampling, color, geometry, motion, pointer, touch and keyboard behavior of src/scripts/field.ts. Keep portrait resolution independent of galaxy quality. Use src/content/portfolio.ts and existing public copy for professional facts. Keep every destination usable in semantic HTML.
 
 Use npm ci and npm run build. Follow docs/TEST_REPORT.md for browser, preservation, accessibility and budget checks. Record actual results, before/after screenshots, unresolved checks, and the next reproducible action after each phase. Review screenshots visually at both desktop and mobile sizes before accepting a milestone.
+
+Run npm run check, npm run build, npm run test:budget, npm run test:portrait, npm run test:journey, npm run test:rendering, npm run test:stress, npm run test:drone npm run test:visual and npm run test:recovery. See TEST_REPORT.md for Chromium setup. The visual comparison is read-only against docs/evidence/reviewed; --capture is for deliberately reviewed design changes. Portrait references have a separate original-build guard.

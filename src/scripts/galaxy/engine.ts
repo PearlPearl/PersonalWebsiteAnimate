@@ -235,6 +235,7 @@ export function startUniverse(canvas: HTMLCanvasElement, state: Settings) {
   return {
     camera,
     draw,
+    resume,
     refresh() {
       rebuild();
       resume();

@@ -172,6 +172,10 @@ try {
     await page.reload();
     await page.locator("#portrait.ready").waitFor();
     const warm = await metrics(page);
+    if (!capture) {
+      assert.ok(cold.transfer < 1_000_000, "Cold initial transfer exceeds 1 MB");
+      assert.ok(cold.jsEncoded < 200_000, "Initial compressed JavaScript exceeds 200 KB");
+    }
     const canvas = page.locator("#portrait canvas");
     const bounds = await canvas.boundingBox();
     const rest = await getCanvas(page);

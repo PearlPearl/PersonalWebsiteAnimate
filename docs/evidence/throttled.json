@@ -4,14 +4,14 @@
   "cpu": 4,
   "network": "1.6 Mbps down / 100 ms latency",
   "initial": {
-    "lcp": 800,
-    "cls": 0.09817269939578355,
+    "lcp": 676,
+    "cls": 0.09795217343369436,
     "quality": "eco",
     "requests": [
       {
-        "file": "/_astro/index.CQqmTgCY.css",
-        "encoded": 6316,
-        "raw": 20359
+        "file": "/_astro/index.DGTsEVWg.css",
+        "encoded": 6656,
+        "raw": 21711
       },
       {
         "file": "/art/portrait-still.webp",
@@ -19,9 +19,9 @@
         "raw": 207130
       },
       {
-        "file": "/_astro/index.astro_astro_type_script_index_0_lang.B0qN5LY2.js",
-        "encoded": 36695,
-        "raw": 91575
+        "file": "/_astro/index.astro_astro_type_script_index_0_lang.oWLS891F.js",
+        "encoded": 37252,
+        "raw": 93330
       },
       {
         "file": "/galaxy/galaxy-mobile.webp",
@@ -76,31 +76,26 @@
     ]
   },
   "eventTimingsMs": [
-    168,
-    168,
-    168,
-    56,
-    56,
-    136,
-    208,
-    208,
-    208,
-    128,
-    72
+    88,
+    88,
+    152,
+    112,
+    112,
+    112,
+    72,
+    72,
+    160,
+    88,
+    88
   ],
   "longTasksMs": [
-    260,
-    60,
-    76,
-    106,
-    77,
-    56,
-    128,
-    84,
-    54,
-    101,
-    140,
-    217,
-    61
+    114,
+    62,
+    63,
+    61,
+    58,
+    111,
+    232,
+    66
   ]
 }

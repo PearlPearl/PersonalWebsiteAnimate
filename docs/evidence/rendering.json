@@ -6,8 +6,8 @@
       "width": 1440,
       "height": 900,
       "focusedVisits": 10,
-      "heapBefore": 11659889,
-      "heapAfter": 11941265,
+      "heapBefore": 10883768,
+      "heapAfter": 12855648,
       "contextLossRestored": true,
       "syntheticVisibilityPause": true
     },
@@ -16,8 +16,8 @@
       "width": 390,
       "height": 844,
       "focusedVisits": 10,
-      "heapBefore": 6615127,
-      "heapAfter": 8462325,
+      "heapBefore": 6627592,
+      "heapAfter": 8502005,
       "contextLossRestored": true,
       "syntheticVisibilityPause": true
     }
