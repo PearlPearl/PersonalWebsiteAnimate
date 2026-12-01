@@ -18,7 +18,7 @@ export const orbit = [
 ] as const;
 export const planets=work.map((project,index)=>({...project,id:'project-'+project.art,orbit:orbit[index]}));
 export function slug(value:string){return value.toLowerCase().replaceAll('#','sharp').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')}
-const aliases:Record<string,string[]>={'ASP.NET Core MVC':['ASP.NET Core'],'REST integrations':['REST APIs'],'stored procedures':['Stored procedures'],'reporting datasets':['SQL Server'],'audit':[]};
+const aliases:Record<string,string[]>={'ASP.NET Core MVC':['ASP.NET Core'],'REST integrations':['REST APIs'],'stored procedures':['Stored procedures'],'reporting datasets':['SQL Server']};
 export const constellations=expertise.map(([category,list])=>({category,stars:list.split(', ').flatMap(s=>s==='HTML and CSS'?['HTML','CSS']:s==='logging and auditing'?['logging','auditing']:[s]).map(name=>({
   name,id:'star-'+slug(name),projects:planets.filter(p=>p.stack.some(t=>t===name||aliases[name]?.includes(t)) || (['logging','auditing'].includes(name)&&p.art==='routes'))
 }))}));

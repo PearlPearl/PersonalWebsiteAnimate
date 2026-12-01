@@ -15,3 +15,6 @@ Added a typed route controller with stable regions, interruptible GSAP camera tr
 
 ## Phase 4 · Cinematic polish
 Added 64-longitude, directionally lit planetary turntables, analytic orbiting moons, subtler region typography reveals and a focused 900 ms approach. Distant labels retain stationary hit targets. Reviewed motion and moon selections at both sizes. The rendering test observed time-varying sky pixels, a frozen static sky, successful WebGL recovery after forced context loss and ten return visits per size. All six navigation axe samples passed. Next profile costs, slow-network behavior and the optional companion.
+
+## Phase 5 · Performance and accessibility
+Added reproducible transfer budgets, cold/warm timing, navigation, accessibility, context-loss, visibility, throttled touch and resize checks. Desktop and mobile portrait comparisons passed again. Locally throttled mobile navigation passed at 4× CPU slowdown, 100 ms latency and 1.6 Mbps down. Added an idle frame cap and gated turntable downloads on the actual projects destination. Reviewed Eco/mobile and static/desktop Origin and object-focus evidence. Next enable the opt-in drone and rerun the full journey.

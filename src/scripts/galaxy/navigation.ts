@@ -37,7 +37,7 @@ export function navigateUniverse(engine:Engine,preferences:Settings,onSelect:(re
  function go(raw:string,intent:LocationState['intent'],trigger?:HTMLElement){
    const id=aliases[raw]||raw, item=entries.get(id);
    const dest=regions.find(r=>r.id===(item?.el.dataset.regionId||id));
-   if(!dest&&id!=='atlas'){if(intent==='history')go('origin','direct');return}
+   if(!dest&&id!=='atlas'){if(intent==='history'){history.replaceState(null,'','#origin');go('origin','history')}return}
    const previous=state.region,wasOpen=overlay;
    if(!wasOpen && trigger)state.restore=trigger;
    const returnTarget=state.restore;

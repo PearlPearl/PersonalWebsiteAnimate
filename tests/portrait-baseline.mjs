@@ -5,12 +5,11 @@
  */
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
-import { createServer } from "node:http";
+import { serveBuild } from "./support/build-server.mjs";
 import { readFile, writeFile, mkdir } from "node:fs/promises";
-import { join, resolve, extname, dirname, sep } from "node:path";
+import { join, resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createRequire } from "node:module";
-import { gzipSync } from "node:zlib";
 
 const require = createRequire(import.meta.url);
 const { chromium } = require(process.env.PLAYWRIGHT_PACKAGE || "playwright");
@@ -40,47 +39,8 @@ const originalArt = {
 for (const [file, expected] of Object.entries(originalArt)) {
   assert.equal(hash(await readFile(join(dist, "art", file))), expected, file);
 }
-const mime = {
-  ".html": "text/html",
-  ".js": "application/javascript",
-  ".css": "text/css",
-  ".webp": "image/webp",
-  ".svg": "image/svg+xml",
-  ".woff2": "font/woff2",
-  ".woff": "font/woff",
-};
-const server = createServer(async (req, res) => {
-  try {
-    const pathname = new URL(req.url, "http://localhost").pathname;
-    const file = join(
-      dist,
-      pathname === "/" ? "index.html" : decodeURIComponent(pathname),
-    );
-    if (!file.startsWith(dist + sep)) throw new Error("Invalid path");
-    const extension = extname(file);
-    const raw = await readFile(file);
-    const compressed =
-      /\.(html|js|css|svg)$/.test(file) &&
-      /gzip/.test(req.headers["accept-encoding"] || "");
-    const body = compressed ? gzipSync(raw) : raw;
-    res.writeHead(200, {
-      "Content-Type": mime[extension] || "application/octet-stream",
-      "Cache-Control":
-        extension === ".html" ? "no-cache" : "public, max-age=3600",
-      "Content-Length": body.length,
-      ...(compressed ? { "Content-Encoding": "gzip" } : {}),
-    });
-    res.end(body);
-  } catch {
-    res.writeHead(404);
-    res.end();
-  }
-});
-const local = !process.env.BASE_URL;
-if (local)
-  await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
-const url =
-  process.env.BASE_URL || "http://127.0.0.1:" + server.address().port + "/";
+const server = await serveBuild(dist, process.env.BASE_URL);
+const url = server.url;
 const browser = await chromium.launch({
   ...(process.env.CHROMIUM_PATH
     ? { executablePath: process.env.CHROMIUM_PATH }
@@ -391,5 +351,5 @@ try {
   }
 } finally {
   await browser.close();
-  if (local) await new Promise((r) => server.close(r));
+  await server.close();
 }

@@ -14,7 +14,8 @@ export function choreograph(engine:Engine,state:Settings,changes:EventTarget){
   if(time-last<.09&&state.motion!=='static')return;last=time;
   const t=state.motion==='static'?0:time*(state.motion==='calm'?.32:1);
   bodies.forEach((b,i)=>{
-   const rich=quality!=='eco'&&state.motion!=='static';
+   const destination=location.hash.slice(1);
+   const rich=destination==='projects'&&quality!=='eco'&&state.motion!=='static';
    if(rich&&!b.requested){b.requested=true;const image=new Image();image.onload=()=>{for(const layer of b.layers)layer.style.backgroundImage='url("'+image.src+'")';b.ready=true};image.src='/galaxy/planets/'+b.node.dataset.world+'-spin.webp'}
    b.node.classList.toggle('spinning',b.ready&&rich);
    if(rich&&b.ready){

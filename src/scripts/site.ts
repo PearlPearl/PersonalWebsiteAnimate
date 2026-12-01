@@ -14,3 +14,8 @@ changes.addEventListener('change',()=>nav.refresh());
 import {choreograph} from './galaxy/choreography';
 choreograph(engine,state,changes);
 document.addEventListener('visibilitychange',()=>document.documentElement.toggleAttribute('data-hidden',document.hidden));
+for(const image of document.querySelectorAll<HTMLImageElement>('.planet-orbit img,.focus-art img')){
+ const fallback=()=>image.parentElement?.classList.add('missing-texture');
+ image.addEventListener('error',fallback);image.addEventListener('load',()=>image.parentElement?.classList.remove('missing-texture'));
+ if(image.hasAttribute('src')&&image.complete&&!image.naturalWidth)fallback();
+}

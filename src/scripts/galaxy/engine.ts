@@ -10,6 +10,8 @@ export function startUniverse(canvas:HTMLCanvasElement,state:Settings) {
  const constrained=matchMedia('(max-width: 700px)').matches || (navigator.hardwareConcurrency||4)<4;
  let auto:Quality=constrained?'eco':'balanced',quality:Quality=auto;
  let width=0,height=0,dpr=1,clock=0,last=0,painted=0,raf=0,frames=0,slow=0,fast=0,windowTime=0,cooldown=0;
+ let lastInput=performance.now();
+ for(const event of ["pointerdown","pointermove","keydown","scroll"])window.addEventListener(event,()=>{lastInput=performance.now()},{passive:true});
  let nextComet=23,cometAge=-1,cometX=.25;
  const subscribers=new Set<(t:number,q:Quality)=>void>();
  let seed=36891;
@@ -76,7 +78,8 @@ export function startUniverse(canvas:HTMLCanvasElement,state:Settings) {
  function frame(now:number){
    raf=0;if(document.hidden||state.motion==='static')return;
    const dt=last?now-last:16;last=now;if(dt<500)sample(dt);
-   if(now-painted>=1000/budgets[quality].fps-1){
+   const fps=now-lastInput>10000 || state.motion==="calm"?30:budgets[quality].fps;
+   if(now-painted>=1000/fps-1){
     const delta=Math.min(.065,(now-painted)/1000);painted=now;clock+=delta;
     pointer.x+=(tx-pointer.x)*.055;pointer.y+=(ty-pointer.y)*.055;
     if(clock>=nextComet){cometAge=0;cometX=.12+random()*.68;nextComet=clock+15+random()*25}
@@ -85,7 +88,7 @@ export function startUniverse(canvas:HTMLCanvasElement,state:Settings) {
    }
    raf=requestAnimationFrame(frame);
  }
- function resume(){cancelAnimationFrame(raf);raf=0;last=painted=performance.now();draw();if(!document.hidden&&state.motion!=='static')raf=requestAnimationFrame(frame)}
+ function resume(){cancelAnimationFrame(raf);raf=0;last=painted=performance.now();if(document.hidden)return;draw();if(!document.hidden&&state.motion!=='static')raf=requestAnimationFrame(frame)}
  window.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'&&state.motion==='cinematic'){tx=e.clientX/width-.5;ty=e.clientY/height-.5}},{passive:true});
  let resize=0;window.addEventListener('resize',()=>{cancelAnimationFrame(resize);resize=requestAnimationFrame(rebuild)});
  document.addEventListener('visibilitychange',resume);rebuild();resume();

@@ -6,7 +6,14 @@
   "scripts": {
     "dev": "astro dev --host 0.0.0.0",
     "build": "astro build",
-    "preview": "astro preview"
+    "preview": "astro preview",
+    "check": "tsc --noEmit",
+    "test:portrait": "node tests/portrait-baseline.mjs",
+    "test:budget": "node tests/performance-budget.mjs",
+    "test:journey": "node tests/journey.mjs",
+    "test:rendering": "node tests/rendering.mjs",
+    "test:visual": "node tests/visual.mjs",
+    "test:stress": "node tests/stress.mjs"
   },
   "dependencies": {
     "@fontsource-variable/space-grotesk": "^5.2.8",
