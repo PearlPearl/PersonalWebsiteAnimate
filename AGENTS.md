@@ -1,0 +1,8 @@
+# Base 02 development
+Begin every session by checking the branch, status and recent history. Read all of docs/GALAXY_SPEC.md and docs/IMPLEMENTATION_PROGRESS.md before editing. Review docs/ARCHITECTURE.md, docs/PERFORMANCE.md, docs/TEST_REPORT.md and docs/ASSET_LICENSES.md for the affected subsystem.
+
+Work on base-02-galaxy. Main at 9fd7906b27f632ba6722e5277437a94d36aca02e preserves the independently buildable Base 01. Merging or publishing requires the owner's explicit approval.
+
+Preserve the two original portrait files and the sampling, color, geometry, motion, pointer, touch and keyboard behavior of src/scripts/field.ts. Keep portrait resolution independent of galaxy quality. Use src/content/portfolio.ts and existing public copy for professional facts. Keep every destination usable in semantic HTML.
+
+Use npm ci and npm run build. Follow docs/TEST_REPORT.md for browser, preservation, accessibility and budget checks. Record actual results, before/after screenshots, unresolved checks, and the next reproducible action after each phase. Review screenshots visually at both desktop and mobile sizes before accepting a milestone.
