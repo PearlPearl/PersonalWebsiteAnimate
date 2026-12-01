@@ -11,3 +11,6 @@ import {navigateUniverse} from './galaxy/navigation';
 import {focusRenderer} from './galaxy/focus';
 const nav=navigateUniverse(engine,state,focusRenderer(engine,state));
 changes.addEventListener('change',()=>nav.refresh());
+import {choreograph} from './galaxy/choreography';
+choreograph(engine,state,changes);
+document.addEventListener('visibilitychange',()=>document.documentElement.toggleAttribute('data-hidden',document.hidden));

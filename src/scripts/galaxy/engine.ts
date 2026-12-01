@@ -11,7 +11,7 @@ export function startUniverse(canvas:HTMLCanvasElement,state:Settings) {
  let auto:Quality=constrained?'eco':'balanced',quality:Quality=auto;
  let width=0,height=0,dpr=1,clock=0,last=0,painted=0,raf=0,frames=0,slow=0,fast=0,windowTime=0,cooldown=0;
  let nextComet=23,cometAge=-1,cometX=.25;
- let callback:((t:number,q:Quality)=>void)|undefined;
+ const subscribers=new Set<(t:number,q:Quality)=>void>();
  let seed=36891;
  function random(){seed=(Math.imul(1664525,seed)+1013904223)>>>0;return seed/4294967296}
  const stars=Array.from({length:4000},(_,i)=>({x:random(),y:random(),depth:i%4,size:random()**3,light:random(),warm:random()>.84}));
@@ -61,7 +61,7 @@ export function startUniverse(canvas:HTMLCanvasElement,state:Settings) {
    }
    nebulaShift[0]=(camera.x-14)*-.14+Math.sin(clock*.011)*5;nebulaShift[1]=(camera.y-51)*-.11+Math.sin(clock*.016)*4;
    nebula.style.transform='translate3d('+nebulaShift[0].toFixed(2)+'px,'+nebulaShift[1].toFixed(2)+'px,0) scale('+(1.06+(camera.zoom-1)*.18)+')';
-   callback?.(clock,quality);
+   for(const update of subscribers)update(clock,quality);
  }
  function sample(delta:number){
    if(state.graphics!=='auto')return;
@@ -89,6 +89,6 @@ export function startUniverse(canvas:HTMLCanvasElement,state:Settings) {
  window.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'&&state.motion==='cinematic'){tx=e.clientX/width-.5;ty=e.clientY/height-.5}},{passive:true});
  let resize=0;window.addEventListener('resize',()=>{cancelAnimationFrame(resize);resize=requestAnimationFrame(rebuild)});
  document.addEventListener('visibilitychange',resume);rebuild();resume();
- return {camera,draw,refresh(){rebuild();resume()},setUpdate(fn:typeof callback){callback=fn;draw()},get quality(){return quality}};
+ return {camera,draw,refresh(){rebuild();resume()},subscribe(fn:(t:number,q:Quality)=>void){subscribers.add(fn);fn(clock,quality);return ()=>subscribers.delete(fn)},get quality(){return quality}};
 }
 export type Engine=ReturnType<typeof startUniverse>;

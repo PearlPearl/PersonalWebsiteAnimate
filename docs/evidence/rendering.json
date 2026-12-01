@@ -1,0 +1,25 @@
+{
+  "browser": "156.0.8078.79",
+  "runs": [
+    {
+      "kind": "desktop",
+      "width": 1440,
+      "height": 900,
+      "focusedVisits": 10,
+      "heapBefore": 11659889,
+      "heapAfter": 11941265,
+      "contextLossRestored": true,
+      "syntheticVisibilityPause": true
+    },
+    {
+      "kind": "mobile",
+      "width": 390,
+      "height": 844,
+      "focusedVisits": 10,
+      "heapBefore": 6615127,
+      "heapAfter": 8462325,
+      "contextLossRestored": true,
+      "syntheticVisibilityPause": true
+    }
+  ]
+}

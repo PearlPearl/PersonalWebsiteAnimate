@@ -12,3 +12,6 @@ Built all seven regions from the existing public content. Projects, moons, skill
 
 ## Phase 3 · Hybrid navigation
 Added a typed route controller with stable regions, interruptible GSAP camera travel, scroll tracking, explicit object/atlas dialogs, meaningful history and focus restoration. Focused planets lazily share one WebGL canvas. Desktop and mobile origin/map/object axe scans passed, together with history, keyboard, settings, resize, deep links and JavaScript/WebGL fallbacks. Reviewed map and focus screenshots at both sizes. The next pass concerns orbital motion, reveal timing and final resource tests.
+
+## Phase 4 · Cinematic polish
+Added 64-longitude, directionally lit planetary turntables, analytic orbiting moons, subtler region typography reveals and a focused 900 ms approach. Distant labels retain stationary hit targets. Reviewed motion and moon selections at both sizes. The rendering test observed time-varying sky pixels, a frozen static sky, successful WebGL recovery after forced context loss and ten return visits per size. All six navigation axe samples passed. Next profile costs, slow-network behavior and the optional companion.

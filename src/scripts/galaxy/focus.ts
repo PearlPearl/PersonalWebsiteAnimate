@@ -21,7 +21,7 @@ export function focusRenderer(engine:Engine,state:Settings){
      renderer.setMoon(el?.dataset.moon===undefined?null:Number(el.dataset.moon));
    }catch{if(key===token)art.classList.remove('gl')}
  }
- engine.setUpdate((time,quality)=>{
+ engine.subscribe((time,quality)=>{
    if(!record||document.hidden)return;
    if(quality!==lastQuality&&record.dataset.world){void select(record);return}
    if(quality!=='eco'&&state.motion!=='static'&&time-lastPaint>=1/30){renderer?.render(state.motion==='calm'?time*.35:time);lastPaint=time}
