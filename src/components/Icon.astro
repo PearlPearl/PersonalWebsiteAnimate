@@ -1,0 +1,72 @@
+---
+interface Props {
+  name:
+    | "mark"
+    | "github"
+    | "sun"
+    | "mouse"
+    | "grid"
+    | "field"
+    | "pause"
+    | "menu"
+    | "bolt";
+  size?: number;
+}
+const { name, size = 18 } = Astro.props;
+---
+
+<svg
+  width={size}
+  height={size}
+  viewBox="0 0 24 24"
+  aria-hidden="true"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  {name === "mark" && (
+    <path
+      fill="currentColor"
+      stroke="none"
+      d="M0 3h6l6 11L18 3h6L12 24z M8 2h8l-4 7z"
+    />
+  )}
+  {name === "github" && (
+    <path
+      fill="currentColor"
+      stroke="none"
+      d="M12 .8A11.3 11.3 0 0 0 8.43 22.83c.56.1.77-.24.77-.54v-2.1c-3.14.69-3.8-1.33-3.8-1.33-.51-1.31-1.25-1.66-1.25-1.66-1.02-.7.08-.69.08-.69 1.13.08 1.72 1.16 1.72 1.16 1 .1.94 1.84 3.32.95.1-.73.39-1.22.72-1.5-2.5-.29-5.14-1.25-5.14-5.59 0-1.23.44-2.24 1.16-3.02-.12-.28-.5-1.43.11-2.99 0 0 .95-.3 3.1 1.16a10.8 10.8 0 0 1 5.64 0c2.15-1.46 3.09-1.16 3.09-1.16.61 1.56.23 2.71.11 2.99.72.78 1.16 1.79 1.16 3.02 0 4.35-2.64 5.3-5.16 5.58.41.35.77 1.03.77 2.08v3.1c0 .3.2.65.78.54A11.3 11.3 0 0 0 12 .8z"
+    />
+  )}
+  {name === "sun" && (
+    <>
+      <circle cx="12" cy="12" r="3.8" />
+      <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5" />
+    </>
+  )}
+  {name === "mouse" && (
+    <>
+      <rect x="6" y="2.5" width="12" height="19" rx="6" />
+      <path d="M12 7v4" />
+    </>
+  )}
+  {name === "grid" && (
+    <>
+      <rect x="3" y="3" width="7" height="7" rx="1" />
+      <rect x="14" y="3" width="7" height="7" rx="1" />
+      <rect x="3" y="14" width="7" height="7" rx="1" />
+      <rect x="14" y="14" width="7" height="7" rx="1" />
+    </>
+  )}
+  {name === "field" && (
+    <>
+      <path d="M3 9V4h5m8 0h5v5m0 7v5h-5m-8 0H3v-5" />
+      <circle cx="12" cy="12" r="2" />
+    </>
+  )}
+  {name === "pause" && <path d="M8 5v14M16 5v14" stroke-width="3" />}
+  {name === "menu" && <path d="M3 8h18M3 16h18" />}
+  {name === "bolt" && <path d="m13 2-9 12h7l-1 8 10-13h-8z" />}
+</svg>

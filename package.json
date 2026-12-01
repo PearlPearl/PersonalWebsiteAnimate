@@ -1,0 +1,17 @@
+{
+  "name": "pearl-animated-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev --host 0.0.0.0",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@fontsource-variable/space-grotesk": "^5.2.8",
+    "@fontsource/instrument-serif": "^5.2.6",
+    "astro": "^5.16.0",
+    "gsap": "^3.13.0"
+  }
+}
