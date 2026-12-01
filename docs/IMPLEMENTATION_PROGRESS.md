@@ -6,3 +6,6 @@ Inspected tracked source, dependency lock, Astro and hosting settings, existing 
 
 ## Phase 1 · Foundation
 Implemented the exclusively dark, responsive Origin and persistent seeded sky. Separated the obsolete background drawing from the original portrait loop. Preserved original viewport-dependent sampling dimensions, point colors, reconstruction math, pointer and keyboard controls. Built successfully, captured and reviewed the Origin at 1440×900 and 390×844, and compared both canvases and JS-free first frames against Base 01. Both sizes matched pixel-for-pixel. Evidence is under docs/evidence/phase1-*; baseline method is in BASELINE.md. Next implement celestial records and review the seven destinations.
+
+## Phase 2 · Celestial records
+Built all seven regions from the existing public content. Projects, moons, skill stars, waypoints, contributions, notes, LifeHub and GitHub have semantic HTML representations. Reviewed six new desktop/mobile scene pairs (phase2-*). Four distinct procedural spheres share directional light. The map and focused 3D view are the next checkpoint.

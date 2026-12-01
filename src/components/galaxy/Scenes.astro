@@ -1,0 +1,39 @@
+---
+import Glyph from './Glyph.astro';
+import {planets,constellations,milestones,ideas,github,slug} from '../../content/universe';
+import Icon from '../Icon.astro';
+const eventProjects=[planets[1],planets[3]];
+const skyLabels=['Service layer','Interface','Data layer','Protection','Toolchain'];
+---
+<section class="scene shell system" id="projects" data-region aria-labelledby="projects-title"><span id="work" class="legacy"></span>
+ <div class="scene-head"><div><p class="eyebrow"><Glyph name="ring" size={16}/>Planetary system</p><h2 id="projects-title">Selected <em>projects.</em></h2></div><p class="scene-guide">Select a planet to explore its project and technology moons.</p></div>
+ <div class="planet-system">{planets.map(p=><div class="planet-slot"><a href={'#'+p.id} class="planet-anchor">
+ <span class="planet-orbit" style={'--tilt:'+p.orbit.tilt+'deg'}><span class="orbit-line"></span><img loading="lazy" decoding="async" src={'/galaxy/planets/'+p.art+'-small.webp'} srcset={'/galaxy/planets/'+p.art+'-small.webp 256w, /galaxy/planets/'+p.art+'.webp 672w'} sizes="(max-width:640px) 120px, 175px" width="256" height="256" alt=""/>{p.stack.map((t,i)=><i aria-hidden="true" class="tiny-moon" style={'--moon:'+i}></i>)}</span>
+ <span class="category">{p.kind}</span><h3>{p.title}</h3></a></div>)}</div>
+ {planets.map((p,i)=><div class="record-group">
+  <article id={p.id} data-record="planet" data-world={p.art} data-region-id="projects" class="record"><p class="eyebrow">Project planet · {p.kind}</p><h3>{p.title}</h3><p>{p.summary}</p><p>{p.detail}</p>
+  <h4>Technology moons</h4><div class="object-links">{p.stack.map(s=><a class="moon-link" href={'#moon-'+p.art+'-'+slug(s)}><i aria-hidden="true"></i>{s}</a>)}</div>
+  <a class="note-link" href={'#note-'+p.art}><i class="rock" aria-hidden="true"></i>Engineering note</a>
+  <div class="record-nav"><a href={'#'+planets[(i+3)%4].id}>Previous project</a><a href={'#'+planets[(i+1)%4].id}>Next project</a></div><a class="return" href="#projects">Return to projects</a></article>
+  {p.stack.map((s,n)=><article class="record" data-record="moon" id={'moon-'+p.art+'-'+slug(s)} data-world={p.art} data-moon={n} data-region-id="projects"><p class="eyebrow">Technology moon</p><h3>{s}</h3><p>{s} is part of the technology stack for {p.title.toLowerCase()}.</p><p>{p.detail}</p><a class="return" href={'#'+p.id}>Return to {p.title}</a></article>)}
+  <article class="record" id={'note-'+p.art} data-record="asteroid" data-world={p.art} data-region-id="projects"><p class="eyebrow">Asteroid field · Engineering note</p><h3>{p.title}</h3><p>{p.detail}</p><a class="return" href={'#'+p.id}>Return to project</a></article>
+ </div>)}
+</section>
+<section class="scene shell" id="skills" data-region aria-labelledby="skills-title"><span id="expertise" class="legacy"></span>
+ <div class="scene-head"><div><p class="eyebrow"><Glyph name="map" size={16}/>Technical constellations</p><h2 id="skills-title">Engineering <em>skills.</em></h2></div><p class="scene-guide">Each star is a tool or technique from my professional work.</p></div>
+ <div class="constellations">{constellations.map((group,i)=><details class="cluster" name="constellation" open={i===0}><summary><span class="const-icon" aria-hidden="true"><Glyph name="map" size={22}/></span><span>{group.category}</span><span class="expander" aria-hidden="true"></span></summary><div class="star-chart"><svg viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"><polyline points={group.stars.map((s,j)=>((j+.5)*1000/group.stars.length)+','+(j%2===0?30:64)).join(' ')} /></svg>{group.stars.map((s,j)=><a style={'--dip:'+(j%2)} href={'#'+s.id}><i class="star" aria-hidden="true"></i><span>{s.name}</span></a>)}</div></details>)}</div>
+ {constellations.map((c,i)=>c.stars.map(s=><article id={s.id} class="record" data-record="star" data-region-id="skills"><p class="eyebrow">Skill star · {skyLabels[i]}</p><h3>{s.name}</h3><p>Professional practice in {c.category.toLowerCase()}.</p>{s.projects.length>0&&<><h4>Related project work</h4>{s.projects.map(p=><div><a class="text-link" href={'#'+p.id}>{p.title}</a><p>{p.summary}</p></div>)}</>}<a class="return" href="#skills">Return to skills</a></article>))}
+</section>
+<section class="scene shell" id="career" data-region aria-labelledby="career-title"><span id="about" class="legacy"></span><div class="scene-head"><div><p class="eyebrow"><Glyph name="compass" size={16}/>Career trajectory</p><h2 id="career-title">My <em>experience.</em></h2></div><p class="scene-guide">From HR software to the systems behind a travel booking.</p></div>
+ <ol class="trajectory"><svg class="trail" viewBox="0 0 900 180" preserveAspectRatio="none" aria-hidden="true"><path d="M0 110 C120 110 220 5 420 55 S700 175 900 80"/></svg>{milestones.map((m,i)=><li id={'waypoint-'+i} tabindex="-1"><i class="waypoint" aria-hidden="true"></i><h3>{m.title}</h3><p>{m.detail}</p></li>)}</ol>
+ <p class="career-note">I like tracing a problem through the whole workflow. A fare calculation, a booking status, or a date boundary can tell you a lot about how people actually use a system.</p>
+</section>
+<section class="scene shell" id="achievements" data-region aria-labelledby="events-title"><div class="scene-head"><div><p class="eyebrow"><Glyph name="star" size={14}/>Stellar events</p><h2 id="events-title">Engineering <em>contributions.</em></h2></div><p class="scene-guide">Two contributions drawn from my project work.</p></div>
+ <div class="events">{eventProjects.map(p=><a href={'#event-'+p.art}><span class="burst" aria-hidden="true"><i></i></span><span><small>{p.kind}</small><strong>{p.title}</strong></span></a>)}</div>
+ {eventProjects.map(p=><article id={'event-'+p.art} class="record" data-record="event" data-region-id="achievements"><p class="eyebrow">Stellar event · Contribution</p><h3>{p.title}</h3><p>{p.summary}</p><p>{p.detail}</p><a class="text-link" href={'#'+p.id}>Explore the project</a><a class="return" href="#achievements">Return to achievements</a></article>)}
+</section>
+<section class="scene shell unknown" id="unknown" data-region aria-labelledby="unknown-title"><img src="/galaxy/nebula.webp" alt="" width="900" height="450" loading="lazy"/><div class="unknown-copy"><p class="eyebrow"><Glyph name="star" size={13}/>The Unknown</p><h2 id="unknown-title">On the <em>horizon.</em></h2><p class="scene-guide">Personal ideas in exploration.</p><a href="#idea-lifehub" class="idea-orbit"><i aria-hidden="true"></i><span><small>Product concept</small><strong>{ideas.title}</strong></span></a></div>
+ <article class="record" id="idea-lifehub" data-record="idea" data-region-id="unknown"><p class="eyebrow">Unexplored object · Product concept</p><h3>{ideas.title}</h3><p>{ideas.description}</p><a class="return" href="#unknown">Return to ideas</a></article>
+</section>
+<footer class="scene shell station" id="contact" data-region aria-labelledby="contact-title"><div class="station-copy"><p class="eyebrow"><Glyph name="signal" size={16}/>Communication station</p><h2 id="contact-title">Establish <em>contact.</em></h2><a href={github} class="button primary"><Icon name="github" size={18}/>Find me on GitHub</a></div><a class="satellite" href={github} aria-label="Communication satellite, Vedha on GitHub"><img src="/galaxy/station.webp" alt="" width="660" height="440" loading="lazy"/></a>
+ <div class="colophon"><span>Vedha · Full-stack engineer</span><a href="#origin">Return to origin</a></div></footer>
