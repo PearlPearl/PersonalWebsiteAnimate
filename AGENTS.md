@@ -1,3 +1,7 @@
+# Base 02.3 · Projects only
+
+Work on base-02-3-planetary-immersion. Follow docs/PLANETARY_IMMERSION_SPEC.md. Freeze Base 02.2 Origin and its tests. Preserve previous branch evidence and run inherited suites from an isolated copy. Historical milestone instructions follow.
+
 # Base 02.2 · Origin only
 
 Work on base-02-2-cosmic-identity. Section 6 of docs/COSMIC_IDENTITY_SPEC.md governs active Origin appearance. Preserve all original images, geometry, interaction and unrelated scene references. Use docs/evidence/identity for new results. Historical guidance follows.

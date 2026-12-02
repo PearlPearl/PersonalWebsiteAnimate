@@ -1,3 +1,7 @@
+# Base 02.3 Planetary Immersion
+
+Phase A started at clean `4fb01d2ff6989ec619679741133057677e637740`. Source and remote match. The main, Galaxy and Immersion checkpoints remain `9fd7906`, `b87a9ec` and `e399ccf`. Four canonical records, the deferred ray-sphere renderer, two-texture cache, native dialog, navigation controller and shared clock are available. The baseline build is preserved in a separate fixture. Next implement discovery and project-only focused navigation, then capture both viewports, run the suites and record comparative measurements.
+
 # Base 02.2 Cosmic Identity
 
 | Checkpoint | What changed |
