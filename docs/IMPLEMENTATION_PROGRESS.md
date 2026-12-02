@@ -10,6 +10,10 @@ Removed the enclosing orbital rings after reviewing the recording and live basel
 
 The four project worlds now occupy different projected depths. Each opens its existing HTML record with a local approach from its own position. A native project list provides a second route. All five skill domains display connected star maps. Chronological waypoints share a continuous path, and the two contribution stars have different light profiles. The Unknown links directly to the existing engineering notes. Reviewed all seven destinations, map, project, skill and concept on desktop and mobile. Inspection led to more separation between the near and far planets, a localized contrast treatment on notes and a darker atlas. Build, navigation, six axe scans, gesture tests and the original portrait comparisons passed. Peripheral motion now shares the existing sky drawing surface.
 
+## Communication, companion and resilience checkpoint
+
+Reviewed station and optional craft on desktop and mobile. The spacecraft occupies the left gutter on wide displays and a reserved edge of the masthead on smaller ones. Testing caught a 320 px collision and a transient overflow while rotating the project system. The corrected layouts passed. Context loss, corrupt textures, failed imports and inaccessible preference storage continued to use the existing recovery paths. Testing caught an intermittent empty core after a resize during a partial WebP download. The renderer now waits for the image load event before marking the first sampled frame ready. The partial-response regression passed with 27,683 lit pixels after release. Astro, local fonts, native scroll, the original professional content and the existing deployment configuration remain in place.
+
 # Development checkpoints
 Branch: `base-02-galaxy`. Current checkout identity: `git log -1 --format='%H %s'`. The commit containing a checkpoint identifies its contents. Base 01 is `9fd7906b27f632ba6722e5277437a94d36aca02e` on main.
 

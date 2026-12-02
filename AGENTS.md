@@ -11,4 +11,7 @@ Preserve the two original portrait files and the sampling, color, geometry, moti
 
 Use npm ci and npm run build. Follow docs/TEST_REPORT.md for browser, preservation, accessibility and budget checks. Record actual results, before/after screenshots, unresolved checks, and the next reproducible action after each phase. Review screenshots visually at both desktop and mobile sizes before accepting a milestone.
 
-Run npm run check, npm run build, npm run test:budget, npm run test:portrait, npm run test:journey, npm run test:rendering, npm run test:stress, npm run test:drone npm run test:visual and npm run test:recovery. See TEST_REPORT.md for Chromium setup. The visual comparison is read-only against docs/evidence/reviewed; --capture is for deliberately reviewed design changes. Portrait references have a separate original-build guard.
+Run npm run check, npm run build, npm run test:budget, npm run test:portrait, npm run test:journey, npm run test:rendering, npm run test:stress, npm run test:drone, npm run test:visual and npm run test:recovery. See TEST_REPORT.md for Chromium setup. The visual comparison is read-only against docs/evidence/immersion/reviewed on this branch; --capture is for deliberately reviewed design changes. Portrait references have a separate original-build guard.
+
+
+Also run `npm run test:first-frame` (partial download and resize), `npm run test:immersion` (composition, viewport, focus and link checks), `npm run test:lab`, `npm run test:frames` and `npm run test:soak`. The archived Base 02 gallery and all Base 01 portrait references stay separate. Measure one browser workload at a time.

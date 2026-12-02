@@ -43,7 +43,9 @@ export function startUniverse(canvas: HTMLCanvasElement, state: Settings) {
   let nextComet = 23,
     cometAge = -1,
     cometX = 0.25;
-  let foreground: ((ctx: CanvasRenderingContext2D, t: number, q: Quality) => void) | undefined;
+  let foreground:
+    | ((ctx: CanvasRenderingContext2D, t: number, q: Quality) => void)
+    | undefined;
   const subscribers = new Set<(t: number, q: Quality) => void>();
   let seed = 36891;
   function random() {
@@ -61,7 +63,9 @@ export function startUniverse(canvas: HTMLCanvasElement, state: Settings) {
   const layers = Array.from({ length: 4 }, () =>
     document.createElement("canvas"),
   );
-  let gasX = NaN, gasY = NaN;
+  let gasX = NaN,
+    gasY = NaN;
+  let lastNebula = "";
   const nebulaShift = new Float64Array(2);
   function drawStars() {
     layers.forEach((layer, z) => {
@@ -76,9 +80,15 @@ export function startUniverse(canvas: HTMLCanvasElement, state: Settings) {
         const s = stars[i],
           x = s.x * size,
           y = s.y * tileHeight;
-        const radius = (0.24 + s.size * 0.94) * (z === 3 ? 1.35 : .92);
+        const radius = (0.24 + s.size * 0.94) * (z === 3 ? 1.35 : 0.92);
         brush.globalAlpha = 0.23 + 0.6 * s.light;
-        brush.fillStyle = s.warm ? "#edcfab" : z === 3 ? "#8cbfcf" : z === 2 ? "#afcfff" : "#ebf3ff";
+        brush.fillStyle = s.warm
+          ? "#edcfab"
+          : z === 3
+            ? "#8cbfcf"
+            : z === 2
+              ? "#afcfff"
+              : "#ebf3ff";
         brush.beginPath();
         brush.arc(x, y, radius, 0, 2 * Math.PI);
         brush.fill();
@@ -99,38 +109,72 @@ export function startUniverse(canvas: HTMLCanvasElement, state: Settings) {
     canvas.width = Math.round(width * dpr);
     canvas.height = Math.round(height * dpr);
     ctx?.setTransform(dpr, 0, 0, dpr, 0, 0);
-    drawStars();
+    if (quality !== "eco") drawStars();
     draw();
   }
   const wrap = (n: number, period: number) => ((n % period) + period) % period;
+  // On small screens most of a tiled transparent bitmap is empty. Batch
+  // only the visible grains, avoiding several screen-sized alpha blits.
+  function drawEco(brush: CanvasRenderingContext2D, still: boolean) {
+    const w = Math.max(640, Math.min(width, 1280)) * camera.zoom;
+    const h = Math.max(520, Math.min(height, 950)) * camera.zoom;
+    const t = clock * (state.motion === "calm" ? 0.32 : 1);
+    for (let z = 0; z < 4; z++) {
+      const k = (z + 1) * 0.34;
+      const dx =
+        t * k * (z % 2 ? -1 : 1) -
+        camera.x * k * 2.8 +
+        (still ? 0 : pointer.x * k * 6);
+      const dy =
+        t * k * (z % 2 ? -0.4 : 0.7) -
+        camera.y * k * 1.8 +
+        (still ? 0 : pointer.y * k * 4);
+      brush.fillStyle = z === 3 ? "#96c7d8" : z === 2 ? "#accbf2" : "#d4dfec";
+      brush.globalAlpha = 0.44 + 0.06 * z;
+      brush.beginPath();
+      for (let i = z; i < budgets.eco.count; i += 4) {
+        const s = stars[i];
+        const size = (0.36 + s.size * 1.45) * (0.65 + s.light * 0.5);
+        const x0 = wrap(s.x * w + dx, w),
+          y0 = wrap(s.y * h + dy, h);
+        for (let x = x0; x < width; x += w)
+          for (let y = y0; y < height; y += h) brush.rect(x, y, size, size);
+      }
+      brush.fill();
+    }
+  }
   function draw() {
     const still = state.motion === "static";
     if (ctx) {
       ctx.clearRect(0, 0, width, height);
-      for (let z = 0; z < 4; z++) {
-        const k = (z + 1) * 0.34,
-          t = clock * (state.motion === "calm" ? 0.32 : 1);
-        const img = layers[z],
-          w = (img.width / dpr) * camera.zoom,
-          h = (img.height / dpr) * camera.zoom;
-        if (w < 1 || h < 1) continue;
-        const x0 =
-          wrap(
-            t * k * (z % 2 ? -1 : 1) -
-              camera.x * k * 2.8 +
-              (still ? 0 : pointer.x * k * 6),
-            w,
-          ) - w;
-        const y0 =
-          wrap(
-            t * k * (z % 2 ? -0.4 : 0.7) - camera.y * k * 1.8 + (still ? 0 : pointer.y * k * 4),
-            h,
-          ) - h;
-        ctx.globalAlpha =
-          0.57 + z * 0.07 + (still ? 0 : 0.055 * Math.sin(t * 0.23 + z));
-        for (let x = x0; x < width; x += w)
-          for (let y = y0; y < height; y += h) ctx.drawImage(img, x, y, w, h);
-      }
+      if (quality === "eco") drawEco(ctx, still);
+      else
+        for (let z = 0; z < 4; z++) {
+          const k = (z + 1) * 0.34,
+            t = clock * (state.motion === "calm" ? 0.32 : 1);
+          const img = layers[z],
+            w = (img.width / dpr) * camera.zoom,
+            h = (img.height / dpr) * camera.zoom;
+          if (w < 1 || h < 1) continue;
+          const x0 =
+            wrap(
+              t * k * (z % 2 ? -1 : 1) -
+                camera.x * k * 2.8 +
+                (still ? 0 : pointer.x * k * 6),
+              w,
+            ) - w;
+          const y0 =
+            wrap(
+              t * k * (z % 2 ? -0.4 : 0.7) -
+                camera.y * k * 1.8 +
+                (still ? 0 : pointer.y * k * 4),
+              h,
+            ) - h;
+          ctx.globalAlpha =
+            0.57 + z * 0.07 + (still ? 0 : 0.055 * Math.sin(t * 0.23 + z));
+          for (let x = x0; x < width; x += w)
+            for (let y = y0; y < height; y += h) ctx.drawImage(img, x, y, w, h);
+        }
       if (cometAge >= 0 && state.motion === "cinematic" && quality !== "eco") {
         const x = width * cometX + cometAge * 95,
           y = height * 0.09 + cometAge * 44;
@@ -148,21 +192,29 @@ export function startUniverse(canvas: HTMLCanvasElement, state: Settings) {
     }
     nebulaShift[0] = (camera.x - 14) * -0.14 + Math.sin(clock * 0.011) * 5;
     nebulaShift[1] = (camera.y - 51) * -0.11 + Math.sin(clock * 0.016) * 4;
-    nebula.style.transform =
+    const nextNebula =
       "translate3d(" +
-      nebulaShift[0].toFixed(2) +
+      nebulaShift[0].toFixed(1) +
       "px," +
-      nebulaShift[1].toFixed(2) +
+      nebulaShift[1].toFixed(1) +
       "px,0) scale(" +
       (1.06 + (camera.zoom - 1) * 0.18) +
       ")";
+    if (lastNebula !== nextNebula) {
+      nebula.style.transform = nextNebula;
+      lastNebula = nextNebula;
+    }
     // Subpixel camera movement is sufficient for distant gas. Avoid rebuilding
     // a viewport-sized compositing layer on every star frame.
     if (gasX !== Math.round(camera.x) || gasY !== Math.round(camera.y)) {
       gasX = Math.round(camera.x);
       gasY = Math.round(camera.y);
-      gas.style.transform = "translate3d(" + ((14-gasX)*.22).toFixed(1) + "px," +
-        ((51-gasY)*.18).toFixed(1) + "px,0) scale(1.1)";
+      gas.style.transform =
+        "translate3d(" +
+        ((14 - gasX) * 0.22).toFixed(1) +
+        "px," +
+        ((51 - gasY) * 0.18).toFixed(1) +
+        "px,0) scale(1.1)";
     }
     for (const update of subscribers) update(clock, quality);
   }

@@ -52,7 +52,7 @@ const skyLabels = [
     <svg class="system-plane" viewBox="0 0 1000 380" preserveAspectRatio="none" aria-hidden="true">
       <path d="M-65 318 Q220 300 486 160 T1060 76 M-90 355 Q250 321 555 192 T1070 122" />
     </svg>
-    {planets.map((p) => (
+    {planets.map((p, i) => (
       <div class="planet-slot">
         <a href={"#" + p.id} class="planet-anchor">
           <span
@@ -66,13 +66,15 @@ const skyLabels = [
               decoding="async"
               src={"/galaxy/planets/" + p.art + "-small.webp"}
               srcset={
-                "/galaxy/planets/" +
-                p.art +
+                "/galaxy/planets/" + p.art + "-distant.webp 160w, /galaxy/planets/" + p.art +
                 "-small.webp 256w, /galaxy/planets/" +
                 p.art +
                 ".webp 672w"
               }
-              sizes="(max-width:640px) 36vw, (max-width:1000px) 18vw, 215px"
+              sizes={["(max-width:760px) 31vw, (max-width:1500px) 15.8vw, 238px",
+                "(max-width:760px) 26vw, (max-width:1500px) 9.8vw, 167px",
+                "(max-width:760px) 31vw, (max-width:1500px) 12.9vw, 207px",
+                "(max-width:760px) 26vw, (max-width:1500px) 10.4vw, 155px"][i]}
               width="256"
               height="256"
               alt=""

@@ -1,13 +1,13 @@
 # Vedha · Galaxy — A Personal Universe
 
-Base 02 is the development version of Vedha’s engineering portfolio. Enter through the original reactive cyan portrait, select a project planet, follow its technology moons, or use the galaxy map to go directly to a destination. The seven regions work with native scrolling. The project records, career narrative, skills and verified GitHub link are present in the rendered HTML.
+Base 02.1 — Cosmic Immersion is the refinement branch of Vedha’s engineering portfolio. Enter through the original reactive cyan portrait, select a project planet, follow its technology moons, or use the galaxy map to go directly to a destination. The seven regions work with native scrolling. The project records, career narrative, skills and verified GitHub link are present in the rendered HTML.
 
 ## Run the development branch
 
 Use Node.js 22.12 or later and npm. From the repository root:
 
 ```sh
-git switch base-02-galaxy
+git switch base-02-1-cosmic-immersion
 npm ci
 npm run dev
 ```
@@ -22,13 +22,21 @@ npm run preview
 
 Astro emits a static site into `dist/`. The branch does not automatically publish the build. Base 01 is recoverable from [the original commit](https://github.com/PearlPearl/PersonalWebsiteAnimate/tree/9fd7906b27f632ba6722e5277437a94d36aca02e) and builds with its original README, lockfile and hosting configuration. Merging and deployment need separate owner approval.
 
+## Review Cosmic Immersion
+
+The original glasses, expression, beard and particle reconstruction are the center of Origin. The new light and drifting grains come from a separate layer around the silhouette. Review the [desktop comparison](docs/evidence/immersion/compare-desktop.jpg), [phone comparison](docs/evidence/immersion/compare-mobile.jpg), [mobile interaction recording](docs/evidence/immersion/mobile-tour.mp4) and [destination gallery](docs/evidence/immersion/reviewed/).
+
+For a private phone preview, start a GitHub Codespace on `base-02-1-cosmic-immersion`. Run `npm ci && npm run build && npm run preview -- --host 0.0.0.0 --port 4321`. In **Ports**, open port **4321** with **Private** visibility and sign in on the phone. The same command works locally. The build output is static.
+
+Base 02 remains available on [its own branch](https://github.com/PearlPearl/PersonalWebsiteAnimate/tree/base-02-galaxy). [Cosmic Immersion specification](docs/COSMIC_IMMERSION_SPEC.md) · [Verification and owner device checks](docs/TEST_REPORT.md).
+
 ## Explore
 
 - Hover or drag across the face. **Repel** and **Attract** also demonstrate the original interaction when activated with a keyboard.
 - Select a planet for the project narrative. Select a moon for its technology context, or the asteroid for the engineering note. Escape closes an overlay.
-- Open a skill constellation to select a star. Experience follows a trajectory. Stellar events describe two existing engineering contributions. LifeHub appears as a personal concept in The Unknown.
+- Select a labeled star in one of five connected constellations. Experience follows a trajectory. Stellar events describe two existing engineering contributions. LifeHub appears as a personal concept in The Unknown.
 - Use the header’s **Galaxy map** for all seven destinations. Graphics and motion settings are independent. Static motion respects the operating system default; an explicit visitor setting persists across visits.
-- The optional exploration drone occupies a reserved header slot. Activating it opens the next destination. Enable or disable it under graphics and motion settings.
+- The optional exploration drone flies in a reserved edge dock. Activating it opens the next destination. Enable or disable it under graphics and motion settings.
 
 ## Source and verification
 
@@ -37,7 +45,7 @@ Public projects and skills live in `src/content/portfolio.ts`. Celestial associa
 - [Architecture](docs/ARCHITECTURE.md)
 - [Progress and exact resume steps](docs/IMPLEMENTATION_PROGRESS.md)
 - [Test results and commands](docs/TEST_REPORT.md)
-- [Reviewed desktop and mobile screenshots](docs/evidence/reviewed/)
+- [Reviewed desktop and mobile screenshots](docs/evidence/immersion/reviewed/)
 - [Performance measurements](docs/PERFORMANCE.md)
 - [Asset provenance](docs/ASSET_LICENSES.md)
 - [Complete 38-section specification](docs/GALAXY_SPEC.md)

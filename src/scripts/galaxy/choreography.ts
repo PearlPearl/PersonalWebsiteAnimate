@@ -7,6 +7,13 @@ export function choreograph(
   state: Settings,
   changes: EventTarget,
 ) {
+  const nearby = new IntersectionObserver((entries) => {
+    for (const entry of entries)
+      entry.target.toggleAttribute("data-nearby", entry.isIntersecting);
+  });
+  document
+    .querySelectorAll("#contact, #achievements, #skills")
+    .forEach((el) => nearby.observe(el));
   const system = document.querySelector("#projects")!;
   const bodies = [...system.querySelectorAll<HTMLElement>(".planet-orbit")].map(
     (orbitNode, i) => ({
@@ -16,12 +23,26 @@ export function choreograph(
       moons: [...orbitNode.querySelectorAll<HTMLElement>(".tiny-moon")],
       ready: false,
       requested: false,
+      width: 0,
+      height: 0,
     }),
   );
+  const bounds = new ResizeObserver((entries) => {
+    for (const entry of entries) {
+      const body = bodies.find((b) => b.node === entry.target);
+      if (body) {
+        body.width = entry.contentRect.width;
+        body.height = entry.contentRect.height;
+      }
+    }
+    if (state.motion === "static") engine.draw();
+  });
+  for (const body of bodies) bounds.observe(body.node);
   let visible = false,
     last = -Infinity;
   new IntersectionObserver(([e]) => {
     visible = e.isIntersecting;
+    if (visible && state.motion === "static") engine.draw();
   }).observe(document.querySelector(".planet-system")!);
   engine.subscribe((time, quality) => {
     if (!visible || document.hidden || document.querySelector("dialog[open]"))
@@ -66,9 +87,13 @@ export function choreograph(
           t * b.orbit.rate * b.orbit.direction;
         const x = Math.cos(angle) * 43 * b.orbit.radius,
           y = Math.sin(angle) * 26 * b.orbit.inclination * 2;
-        moon.style.left = 50 + x + "%";
-        moon.style.top =
-          50 + y + x * Math.sin((b.orbit.tilt * Math.PI) / 180) * 0.6 + "%";
+        const lift = y + x * Math.sin((b.orbit.tilt * Math.PI) / 180) * 0.6;
+        moon.style.transform =
+          "translate(" +
+          ((x * b.width) / 100).toFixed(2) +
+          "px," +
+          ((lift * b.height) / 100).toFixed(2) +
+          "px)";
         moon.style.zIndex = Math.sin(angle) > 0 ? "3" : "0";
       });
     });
@@ -82,7 +107,7 @@ export function choreograph(
     (entries) => {
       for (const e of entries)
         if (e.isIntersecting) {
-          if (state.motion === "cinematic")
+          if (state.motion === "cinematic" && engine.quality !== "eco")
             gsap.fromTo(
               e.target,
               { y: 10, opacity: 0.65 },
@@ -103,22 +128,55 @@ export function choreograph(
   const art = document.querySelector<HTMLElement>(".focus-art")!;
   document.addEventListener("galaxy:navigate", () => {
     gsap.killTweensOf(art);
-    if (state.motion !== "cinematic" || !document.querySelector("#object-window[open]")) return;
+    if (
+      state.motion !== "cinematic" ||
+      engine.quality === "eco" ||
+      !document.querySelector("#object-window[open]")
+    )
+      return;
     gsap.set(art, { clearProps: "transform" });
     const world = art.dataset.world;
-    const source = world && document.querySelector<HTMLElement>(
-      '.planet-orbit[data-world="' + world + '"] img');
+    const source =
+      world &&
+      document.querySelector<HTMLElement>(
+        '.planet-orbit[data-world="' + world + '"] img',
+      );
     const from = source ? source.getBoundingClientRect() : null;
     const to = art.getBoundingClientRect();
     // Start near the selected body's projected position. Bound the excursion
     // on landscape phones and keep all reading and close controls stationary.
-    const x = from ? gsap.utils.clamp(-to.width * .55, to.width * .55,
-      from.left + from.width / 2 - to.left - to.width / 2) : 0;
-    const y = from ? gsap.utils.clamp(-to.height * .38, to.height * .38,
-      from.top + from.height / 2 - to.top - to.height / 2) : 0;
-    gsap.fromTo(art,
-      { scale: from ? gsap.utils.clamp(.38, .85, from.width / to.width) : .86, x, y },
-      { scale: 1, x: 0, y: 0, duration: .9, ease: "power3.out", clearProps: "transform" });
+    const x = from
+      ? gsap.utils.clamp(
+          -to.width * 0.55,
+          to.width * 0.55,
+          from.left + from.width / 2 - to.left - to.width / 2,
+        )
+      : 0;
+    const y = from
+      ? gsap.utils.clamp(
+          -to.height * 0.38,
+          to.height * 0.38,
+          from.top + from.height / 2 - to.top - to.height / 2,
+        )
+      : 0;
+    gsap.fromTo(
+      art,
+      {
+        scale: from
+          ? gsap.utils.clamp(0.38, 0.85, from.width / to.width)
+          : 0.86,
+        x,
+        y,
+      },
+      {
+        scale: 1,
+        x: 0,
+        y: 0,
+        duration: 0.9,
+        ease: "power3.out",
+        clearProps: "transform",
+      },
+    );
   });
   changes.addEventListener("change", () => {
     if (state.motion !== "cinematic") {

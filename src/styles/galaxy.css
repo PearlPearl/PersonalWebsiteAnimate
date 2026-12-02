@@ -1491,7 +1491,8 @@ label[for="drone"] {
   transform: translate(-50%, -50%);
   width: min(200cqw, 160cqh);
   aspect-ratio: 1200 / 1020;
-  background: url("/galaxy/origin-dust.webp") center / 100% 100% no-repeat;
+  background: #67d5e0;
+  mask: url("/galaxy/origin-dust.webp") center / 100% 100% no-repeat luminance;
 }
 .portrait { touch-action: pan-y pinch-zoom; }
 .nebula-layer { opacity: .76; }

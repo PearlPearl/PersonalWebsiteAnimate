@@ -153,5 +153,6 @@ if __name__=='__main__':
         saved=np.asarray(Image.open(path).convert('RGB'))
         globe=sprite(saved,tilt,pitch,atmosphere,density,specular)
         globe.save(OUTPUT/(key+'.webp'),quality=89,method=6)
+        Image.open(OUTPUT/(key+'.webp')).resize((160,160), Image.Resampling.LANCZOS).save(OUTPUT/(key+'-distant.webp'),quality=80,method=6)
         globe.resize((256,256), Image.Resampling.LANCZOS).save(OUTPUT/(key+'-small.webp'),quality=87,method=6)
         print(key,flush=True)

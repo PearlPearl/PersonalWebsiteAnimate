@@ -107,9 +107,7 @@ try {
     for (const w of [320, 360, 390, 412, 768, 1024, 1440, 1920]) {
       await page.setViewportSize({ width: w, height: 900 });
       assert.ok(
-        await page.evaluate(
-          () => document.documentElement.scrollWidth <= innerWidth,
-        ),
+        await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
         "Overflow " + w,
       );
     }

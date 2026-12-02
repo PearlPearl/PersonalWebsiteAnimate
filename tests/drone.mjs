@@ -20,8 +20,21 @@ try {
     assert.ok(await drone.isVisible());
     const hit = await drone.evaluate((d) => {
       const a = d.getBoundingClientRect(),
-        b = document.querySelector(".utilities").getBoundingClientRect();
-      return a.width >= 44 && a.height >= 44 && a.right <= b.left;
+        b = document.querySelector(".brand").getBoundingClientRect(),
+        c = document.querySelector("#portrait").getBoundingClientRect(),
+        u = document.querySelector(".utilities").getBoundingClientRect();
+      const separate = (r) =>
+        a.right <= r.left ||
+        r.right <= a.left ||
+        a.bottom <= r.top ||
+        r.bottom <= a.top;
+      return (
+        a.width >= 44 &&
+        a.height >= 44 &&
+        separate(b) &&
+        separate(c) &&
+        separate(u)
+      );
     });
     assert.ok(hit);
     await drone.click();
@@ -37,9 +50,9 @@ try {
     await page.keyboard.press("Escape");
     assert.equal(await drone.getAttribute("data-behavior"), "resting");
     if (width !== 320)
-      await page
-        .locator(".mast")
-        .screenshot({ path: "docs/evidence/immersion/drone-" + width + ".png" });
+      await page.screenshot({
+        path: "docs/evidence/immersion/drone-" + width + ".png",
+      });
     await page.locator("#settings-open").click();
     await page.uncheck("#drone");
     await page.keyboard.press("Escape");

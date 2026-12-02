@@ -1,3 +1,14 @@
+# Additions in Base 02.1
+
+| Asset | Provenance |
+|---|---|
+| `public/galaxy/origin-dust.webp` | Original procedural emission mask made with `scripts/make-origin-dust.py` from owner-supplied portrait edges and seeded noise. The reference likeness, stock image and Android recording are excluded. |
+| `public/galaxy/planets/*-distant.webp` | 160 px resamples of the existing local planet artwork. Existing larger images and surface textures remain available. |
+| Constellation paths, trajectory segments, stellar emission, satellite signal and drone fins | Original programmatic geometry and CSS. |
+| `docs/evidence/immersion/` | Captures of the local production builds, browser lab observations and the implementation's mobile interaction clip. No owner recording or reference frame is redistributed. |
+
+## Base 02 inventory
+
 # Artwork, fonts and provenance
 
 | Files | Source and usage |

@@ -29,6 +29,7 @@ try {
     window.lcp = 0;
     window.shifts = 0;
     window.events = [];
+    window.eventDetails = [];
     window.long = [];
     for (const type of [
       "largest-contentful-paint",
@@ -41,8 +42,17 @@ try {
           if (type === "largest-contentful-paint") window.lcp = e.startTime;
           if (type === "layout-shift" && !e.hadRecentInput)
             window.shifts += e.value;
-          if (type === "event" && e.interactionId)
+          if (type === "event" && e.interactionId) {
             window.events.push(e.duration);
+            window.eventDetails.push({
+              name: e.name,
+              id: e.interactionId,
+              target: e.target?.closest("a,button")?.getAttribute("href"),
+              duration: e.duration,
+              delay: e.processingStart - e.startTime,
+              processing: e.processingEnd - e.processingStart,
+            });
+          }
           if (type === "longtask") window.long.push(e.duration);
         }
       }).observe({ type, buffered: true, durationThreshold: 16 });
@@ -54,13 +64,11 @@ try {
     lcp: window.lcp,
     cls: window.shifts,
     quality: document.documentElement.dataset.quality,
-    requests: performance
-      .getEntriesByType("resource")
-      .map((e) => ({
-        file: new URL(e.name).pathname,
-        encoded: e.encodedBodySize,
-        raw: e.decodedBodySize,
-      })),
+    requests: performance.getEntriesByType("resource").map((e) => ({
+      file: new URL(e.name).pathname,
+      encoded: e.encodedBodySize,
+      raw: e.decodedBodySize,
+    })),
   }));
   await page.locator(".map-toggle").tap();
   await page.locator('#atlas a[href="#projects"]').tap();
@@ -76,16 +84,17 @@ try {
   await page.waitForSelector("html[data-motion=static]");
   await page.waitForTimeout(1300);
   assert.equal(new URL(page.url()).hash, "#unknown");
+  const reports = await page.evaluate(() => ({
+    eventTimingsMs: window.events,
+    eventDetails: window.eventDetails,
+    longTasksMs: window.long,
+  }));
   await page.setViewportSize({ width: 844, height: 390 });
   await page.goto(host.url + "#event-layers");
   await page.waitForSelector("#object-window[open] #event-layers");
   await page.goBack();
   await page.waitForTimeout(100);
   assert.ok(!(await page.locator("#object-window").isVisible()));
-  const reports = await page.evaluate(() => ({
-    eventTimingsMs: window.events,
-    longTasksMs: window.long,
-  }));
   await writeFile(
     "docs/evidence/immersion/throttled.json",
     JSON.stringify(

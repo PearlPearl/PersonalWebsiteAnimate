@@ -64,6 +64,5 @@ plate = Image.alpha_composite(plate, points)
 resized = plate.resize((800, 680), Image.Resampling.LANCZOS)
 luminance = np.asarray(resized.getchannel("G"), dtype=float) / 213
 coverage = np.asarray(resized.getchannel("A")) * luminance
-tinted = Image.new("RGBA", resized.size, (103, 213, 224))
-tinted.putalpha(Image.fromarray((np.rint(coverage / 3) * 3).clip(0,255).astype("uint8")))
-tinted.save(root / "public/galaxy/origin-dust.webp", quality=60, method=6)
+mask = Image.fromarray(coverage.clip(0,255).astype("uint8"))
+mask.save(root / "public/galaxy/origin-dust.webp", quality=73, method=6)

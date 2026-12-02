@@ -46,7 +46,7 @@ export function initializeField(
     element.height = Math.round(h * dpr);
     context.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
-  let sampled = false, previousDpr = 0;
+  let loaded = false, sampled = false, previousDpr = 0;
   function size() {
     const width = portrait.clientWidth, height = portrait.clientHeight;
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -55,7 +55,7 @@ export function initializeField(
     portraitHeight = height;
     previousDpr = dpr;
     fit(canvas, ctx!, portraitWidth, portraitHeight);
-    if (source.naturalWidth) {
+    if (loaded) {
       groups.forEach((group) => (group.length = 0));
       const scale = Math.min(
         portraitWidth / source.width,
@@ -181,7 +181,10 @@ export function initializeField(
     schedule();
   }).observe(hero);
   document.addEventListener("visibilitychange", schedule);
-  source.onload = size;
+  source.onload = () => {
+    loaded = true;
+    size();
+  };
   source.src = "/art/sculpture.webp";
   size();
   return reset;

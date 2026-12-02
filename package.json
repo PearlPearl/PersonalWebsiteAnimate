@@ -15,7 +15,12 @@
     "test:visual": "node tests/visual.mjs",
     "test:stress": "node tests/stress.mjs",
     "test:drone": "node tests/drone.mjs",
-    "test:recovery": "node tests/recovery.mjs"
+    "test:recovery": "node tests/recovery.mjs",
+    "test:immersion": "node tests/immersion.mjs",
+    "test:lab": "node tests/lab.mjs",
+    "test:soak": "node tests/soak.mjs",
+    "test:first-frame": "node tests/first-frame.mjs",
+    "test:frames": "node tests/frame-pacing.mjs"
   },
   "dependencies": {
     "@fontsource-variable/space-grotesk": "^5.2.8",

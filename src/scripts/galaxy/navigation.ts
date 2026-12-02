@@ -3,7 +3,12 @@ import { planets, regions, type RegionId } from "../../content/universe";
 import type { Engine } from "./engine";
 import type { Settings } from "./settings";
 export type Flight =
-  "exploring" | "selected" | "travelling" | "focused" | "returning" | "suspended";
+  | "exploring"
+  | "selected"
+  | "travelling"
+  | "focused"
+  | "returning"
+  | "suspended";
 export type LocationState = {
   region: RegionId;
   object: string | null;
@@ -70,14 +75,21 @@ export function navigateUniverse(
   function aim(duration: number) {
     const r = regions.find((r) => r.id === state.region)!;
     const selected = state.object ? entries.get(state.object)?.el : null;
-    const index = planets.findIndex(p => p.art === selected?.dataset.world);
-    const zoom = selected ? (selected.dataset.record === "moon" ? 1.22 : 1.15) : 1;
+    const index = planets.findIndex((p) => p.art === selected?.dataset.world);
+    const zoom = selected
+      ? selected.dataset.record === "moon"
+        ? 1.22
+        : 1.15
+      : 1;
     gsap.killTweensOf(engine.camera);
     const token = state.token;
-    const seconds = preferences.motion === "cinematic" ? duration : 0;
+    const seconds =
+      preferences.motion === "cinematic"
+        ? duration * (engine.quality === "eco" ? 0.45 : 1)
+        : 0;
     gsap.to(engine.camera, {
       x: r.x + (index < 0 ? 0 : (index - 1.5) * 4),
-      y: r.y + (index < 0 ? 0 : (index % 2 ? -3 : 3)),
+      y: r.y + (index < 0 ? 0 : index % 2 ? -3 : 3),
       zoom,
       duration: seconds,
       ease: "power2.inOut",
@@ -94,17 +106,19 @@ export function navigateUniverse(
       },
     });
   }
-  function closeObjects() {
+  function closeObjects(keepDetail: boolean) {
     const item = state.object ? entries.get(state.object) : null;
-    if (item) item.parent.append(item.el);
-    if (focus.open) focus.close();
+    if (item) {
+      item.parent.append(item.el);
+      onSelect(null);
+    }
+    if (focus.open && !keepDetail) focus.close();
     if (atlas.open) {
       atlas.close();
       mapHome.append(map);
     }
     state.object = null;
     overlay = false;
-    onSelect(null);
   }
   function go(
     raw: string,
@@ -132,7 +146,7 @@ export function navigateUniverse(
     state.token++;
     state.intent = intent;
     state.target = id;
-    closeObjects();
+    closeObjects(Boolean(item));
     if (dest) current(dest.id);
     if (intent === "direct" && location.hash !== "#" + id)
       history.pushState(
@@ -161,7 +175,11 @@ export function navigateUniverse(
           "aria-label",
           item.el.querySelector("h3")!.textContent!,
         );
-        focus.showModal();
+        if (!focus.open) focus.showModal();
+        else
+          focus
+            .querySelector<HTMLButtonElement>("[data-dismiss]")
+            ?.focus({ preventScroll: true });
         focus.scrollTop = 0;
         const version = state.token;
         requestAnimationFrame(() => {
@@ -189,10 +207,13 @@ export function navigateUniverse(
   function dismiss() {
     const opener = state.restore;
     const home = opener?.closest<HTMLElement>("[data-region]");
-    const target = atlas.open ? atlasReturn ?? state.region : home?.id ?? state.region;
+    const target = atlas.open
+      ? (atlasReturn ?? state.region)
+      : (home?.id ?? state.region);
     history.replaceState({ region: state.region }, "", "#" + target);
     go(target, "direct");
-    if (home?.id === target && opener?.isConnected) opener.focus({ preventScroll: true });
+    if (home?.id === target && opener?.isConnected)
+      opener.focus({ preventScroll: true });
   }
   for (const d of [atlas, focus]) {
     d.addEventListener("cancel", (e) => {

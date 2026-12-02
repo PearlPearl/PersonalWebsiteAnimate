@@ -4,7 +4,7 @@ import { join, extname, sep } from "node:path";
 import { gzipSync } from "node:zlib";
 
 /** Local-only production-file fixture. The cache and encoding match the documented lab protocol. */
-export async function serveBuild(dist, remoteUrl) {
+export async function serveBuild(dist, remoteUrl, writeBody = (res, path, body) => res.end(body)) {
   if (remoteUrl) return { url: remoteUrl, async close() {} };
   const mime = {
     ".html": "text/html",
@@ -36,7 +36,7 @@ export async function serveBuild(dist, remoteUrl) {
         "Content-Length": body.length,
         ...(compressed ? { "Content-Encoding": "gzip" } : {}),
       });
-      res.end(body);
+      await writeBody(res, pathname, body);
     } catch {
       res.writeHead(404);
       res.end();

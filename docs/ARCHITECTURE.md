@@ -1,3 +1,23 @@
+# Cosmic Immersion
+
+## Portrait and atmosphere
+
+The two original WebPs and the face sampler retain their original coordinate space. The source has a black RGB background. The live renderer already clears to transparent and samples green intensity above 0.075. The static original already has alpha. The apparent edge in Base 02 came from abrupt density changes, cyan source flecks and three enclosing orbital paths. Those paths have been removed.
+
+The offline generator uses a blurred **measurement** of the source green channel to find silhouette edges by row. It does not blur the rendered portrait. A fixed seed places a discontinuous dust field, with longer streams near the temple, cheek and beard. The resulting grayscale WebP is a luminance mask over a cyan scattering tint. Zero luminance contributes no color. The plate is centered on the fitted source rectangle at all sizes. It loads through CSS, including when scripts or WebGL are unavailable. The face is composited once above it with normal alpha.
+
+A bounded group of 56/104/144 near grains shares the existing sky canvas, seed, clock and local pointer/keyboard signal. Direction, phase and size control drift and reassembly. A resize observer caches the lane's document geometry. Scrolling translates the field with the portrait. Offscreen and Static modes skip near-grain drawing. The independent core continues to sleep at rest. The first frame stays visible until the source image load event and the first populated canvas paint. Image dimensions can become available earlier than the pixels. Identical ResizeObserver notifications skip redundant resampling without changing point generation or reconstruction. The sky retains distant galaxy texture, camera-relative gas, multidirectional star bands, sparse foreground grains and occasional comets. Eco paints four paths of small visible grains directly instead of compositing four large mostly transparent tiles. Balanced and Ultra retain cached star tiles. Eco also shortens camera travel and skips ornamental typography and focus-art tweens.
+
+## Destinations and interaction
+
+The project system uses four projection depths, locally lit sprites and analytic orbital offsets. A native disclosure lists every project. The selected body's screen position and logical orbit determine the bounded art approach and camera anchor. A single native dialog stays open when moving from a world to a technology moon. Text and controls are stationary throughout. Escape can return focus across regions, including from an engineering asteroid back to The Unknown.
+
+Each skill domain has its own normalized SVG path with semantic HTML labels at the same coordinates. Career segments connect successive live HTML rows, including after wrapping and zoom. Stellar events use diffraction and remnant profiles. Engineering notes and LifeHub share The Unknown, with separate labels for practice and exploration. The satellite signal/slow drift and star pulses respect visibility and motion. The opt-in drone uses a reserved side lane on wide screens and a dedicated masthead edge slot on compact ones.
+
+The existing project uses a small deferred direct WebGL module for selected worlds. This release reuses that module, its one context, bounded texture cache, recovery logic and 2.5D fallback. No new runtime dependency was added.
+
+## Base 02 architecture at the source checkpoint
+
 # Architecture
 
 ## Document and object model

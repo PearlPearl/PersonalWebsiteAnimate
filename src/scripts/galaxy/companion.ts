@@ -9,7 +9,7 @@ type Behavior =
   | "guiding"
   | "resting"
   | "suspended";
-/** The drone stays in a reserved header slot; it never floats across reading surfaces. */
+/** The drone stays in a reserved screen-edge dock; it never floats across reading surfaces. */
 export function startCompanion(
   settings: Settings,
   changes: EventTarget,
