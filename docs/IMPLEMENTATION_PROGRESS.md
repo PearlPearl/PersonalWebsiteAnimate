@@ -112,3 +112,5 @@ The handoff commit after the phase milestones records the final validation, fixe
 | 37–38 | Required persistent files, immutable specification, phase evidence, 22 inspected final reference views and a repeatable, read-only visual comparison. |
 
 Specification integrity: all 38 numbered sections, SHA-256 `1461a0e85ba7e9668afae298e93a6ff87df1b0152df0cafa705d043a3dab1cfa`. Built HTML contained 77 distinct IDs. A static audit resolved all 144 link/resource references that target an internal ID or local file, with the public GitHub URL handled as an external link.
+
+Base 02.3 phase B placed the four source records on fixed discovery planes and introduced a project-only world stage. Next wire the existing navigation and renderer, then inspect the paired captures.

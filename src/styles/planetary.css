@@ -1,0 +1,78 @@
+/* The four depth planes share the same light direction and a stable reading order. */
+#projects .planet-system {
+  align-items: start;
+  gap: 0 1%;
+  grid-template-columns: 1.25fr .84fr 1.08fr .86fr;
+  padding-block: clamp(1rem, 3vw, 3rem) 1rem;
+}
+#projects .planet-slot { margin-top: var(--elevation); }
+#projects [data-world="routes"].planet-slot { --elevation: 2rem; --world-size: clamp(160px, 19vw, 275px); }
+#projects [data-world="layers"].planet-slot { --elevation: clamp(100px, 14vw, 210px); --world-size: clamp(95px, 10vw, 158px); }
+#projects [data-world="flight"].planet-slot { --elevation: 0rem; --world-size: clamp(132px, 15vw, 224px); }
+#projects [data-world="signal"].planet-slot { --elevation: clamp(85px, 9vw, 155px); --world-size: clamp(112px, 12vw, 180px); }
+#projects .planet-anchor { padding-inline: 2px; }
+#projects .planet-anchor h3 { max-width: 15ch; }
+#projects .category { color: #c6d8e6; }
+#projects .system-plane { stroke: #b7cfe638; }
+#projects .orbit-line { border-color: #c1d4de32; }
+#projects .planet-orbit { isolation: isolate; }
+#projects .planet-orbit img { z-index: 1; }
+#projects .planet-orbit .spin { z-index: 2; }
+.world-stage { display: contents; }
+#object-window[data-mission] {
+  width: 100%; max-width: none; height: 100%; max-height: none; margin: 0;
+  border: 0; border-radius: 0; box-shadow: none;
+  padding: max(16px, env(safe-area-inset-top)) max(5vw, env(safe-area-inset-right)) max(24px, env(safe-area-inset-bottom)) max(5vw, env(safe-area-inset-left));
+  background: linear-gradient(105deg, #0308159c, #040a1596 42%, #040812f5 72%), url("/galaxy/galaxy.webp") center / cover #050b15;
+}
+#object-window[data-mission] .focus-tools {
+  position: relative; top: auto; background: transparent;
+  max-width: 1480px; margin: auto; padding-bottom: 10px;
+}
+#object-window[data-mission] .focus-layout {
+  min-height: min(78svh, 850px); max-width: 1480px; margin: auto;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+  gap: clamp(24px, 5vw, 96px);
+}
+#object-window[data-mission] .world-stage { display: grid; position: relative; place-items: center; width: 100%; }
+#object-window[data-mission] .focus-art { width: min(88%, 59vh, 610px); background: transparent; }
+#object-window[data-mission] .focus-art[data-kind="asteroid"] img { clip-path: none; filter: none; }
+.mission-orbit:not([hidden]) { position: absolute; inset: 0; pointer-events: none; }
+.mission-orbit::before {
+  content: ""; position: absolute; inset: 22% 1%; border: 1px solid #b8ccdb41;
+  border-radius: 50%; transform: rotate(-16deg); pointer-events: none;
+  mask-image: linear-gradient(178deg, black, transparent 44%, transparent 55%, black);
+}
+.mission-orbit a {
+  position: absolute; left: var(--x); top: var(--y); transform: translate(-50%,-50%);
+  display: inline-flex; gap: 6px; align-items: center; justify-content: center;
+  min-width: 44px; min-height: 44px; padding-inline: 5px; pointer-events: auto;
+  color: #e2edf4; font-size: .85rem; text-shadow: 0 1px 4px #000, 0 1px 9px #000;
+}
+.mission-orbit a:nth-child(1) { --x: 20%; --y: 25%; }
+.mission-orbit a:nth-child(2) { --x: 80%; --y: 15%; }
+.mission-orbit a:nth-child(3) { --x: 73%; --y: 86%; }
+.mission-orbit a::before {
+  content: ""; flex: none; width: 11px; height: 11px; border-radius: 50%;
+  background: radial-gradient(circle at 28% 25%, #ecf4f9, #a4a8b1 33%, #303842 72%, #131921);
+}
+.mission-orbit a:hover, .mission-orbit a[aria-current] { text-decoration: underline; text-underline-offset: .3em; color: white; }
+.mission-orbit a[aria-current]::before { outline: 1px solid #d9f4ff; outline-offset: 3px; }
+#object-window[data-mission] .focus-copy { min-width: 0; }
+#object-window[data-mission] .record h3 { font-size: clamp(2.5rem, 4.6vw, 5rem); max-width: 17ch; }
+#object-window[data-mission] .record p:not(.eyebrow) { color: #d3dce6; max-width: 56ch; }
+#object-window[data-mission] .record p + p { margin-top: .85em; }
+#object-window[data-mission] .record-nav a:first-child::before { content: "‹"; margin-right: .5em; }
+#object-window[data-mission] .record-nav a:last-child::after { content: "›"; margin-left: .5em; }
+@media(max-width: 760px) {
+  #projects .planet-system { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1rem 4%; }
+  #projects .planet-slot:nth-of-type(n) { --world-size: min(34vw,178px); --elevation: 0rem; }
+  #projects .planet-slot:nth-of-type(even) { --world-size: min(27vw,154px); --elevation: 3rem; }
+  #projects .planet-slot:nth-of-type(3) { --world-size: min(30vw,165px); }
+  #object-window[data-mission] { background-image: linear-gradient(180deg,#030814a6,#04091370 24%,#050a14ee 48%),url("/galaxy/galaxy-mobile.webp"); }
+  #object-window[data-mission] .focus-layout { display: block; }
+  #object-window[data-mission] .world-stage { max-width: 470px; margin: 0 auto 8px; }
+  #object-window[data-mission] .focus-art { width: min(75vw, 42svh, 350px); }
+  #object-window[data-mission] .focus-copy { max-width: 56ch; margin: auto; }
+  .mission-orbit a { font-size: .8rem; }
+}

@@ -45,15 +45,15 @@ const skyLabels = [
       </h2>
     </div>
     <p class="scene-guide">
-      Select a planet to explore its project and technology moons.
+      Choose a world to explore its project, technology moons and engineering note.
     </p>
   </div>
   <div class="planet-system">
     <svg class="system-plane" viewBox="0 0 1000 380" preserveAspectRatio="none" aria-hidden="true">
-      <path d="M-65 318 Q220 300 486 160 T1060 76 M-90 355 Q250 321 555 192 T1070 122" />
+      <path d="M-105 300 C85 467 712 207 1060 40 M-90 357 C120 480 771 249 1090 70" />
     </svg>
     {planets.map((p, i) => (
-      <div class="planet-slot">
+      <div class="planet-slot" data-world={p.art}>
         <a href={"#" + p.id} class="planet-anchor">
           <span
             class="planet-orbit"
@@ -123,8 +123,8 @@ const skyLabels = [
           <i class="rock" aria-hidden="true"></i>Engineering note
         </a>
         <div class="record-nav">
-          <a href={"#" + planets[(i + 3) % 4].id}>Previous project</a>
-          <a href={"#" + planets[(i + 1) % 4].id}>Next project</a>
+          <a href={"#" + planets[(i + planets.length - 1) % planets.length].id}>Previous project</a>
+          <a href={"#" + planets[(i + 1) % planets.length].id}>Next project</a>
         </div>
         <a class="return" href="#projects">
           Return to projects
@@ -144,7 +144,6 @@ const skyLabels = [
           <p>
             {s} is part of the technology stack for {p.title.toLowerCase()}.
           </p>
-          <p>{p.detail}</p>
           <a class="return" href={"#" + p.id}>
             Return to {p.title}
           </a>
@@ -157,7 +156,7 @@ const skyLabels = [
         data-world={p.art}
         data-region-id="projects"
       >
-        <p class="eyebrow">Asteroid field · Engineering note</p>
+        <p class="eyebrow">Engineering note · Asteroid</p>
         <h3>{p.title}</h3>
         <p>{p.detail}</p>
         <a class="return" href={"#" + p.id}>
