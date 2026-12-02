@@ -8,7 +8,7 @@ const browser = await chromium.launch({
   executablePath: process.env.CHROMIUM_PATH,
 });
 const capture = process.argv.includes("--capture");
-await mkdir("docs/evidence/identity/reviewed", { recursive: true });
+await mkdir("docs/evidence/planetary/candidate/reviewed", { recursive: true });
 await mkdir("test-results", { recursive: true });
 try {
   for (const [size, width, height] of [
@@ -49,13 +49,14 @@ try {
       });
       await page.evaluate(() => document.fonts.ready);
       await page.waitForLoadState("networkidle");
+      const planetary = id === "projects" || id === "project-routes";
       const screenshot = await page.screenshot({ type: "jpeg", quality: 78 }),
         name = size + "-" + id + ".jpg",
         file =
-          (id === "origin"
+          (planetary ? "docs/evidence/planetary/candidate/reviewed/" : id === "origin"
             ? "docs/evidence/identity/reviewed/"
             : "docs/evidence/immersion/reviewed/") + name;
-      if (capture && id === "origin") {
+      if (capture && planetary) {
         await writeFile(file, screenshot);
         continue;
       }
@@ -99,7 +100,7 @@ try {
   }
   console.log(
     capture
-      ? "Captured two Origin candidates and checked 20 existing destination references."
+      ? "Captured four Projects views and checked eighteen existing references."
       : "22 visual regressions passed.",
   );
 } finally {

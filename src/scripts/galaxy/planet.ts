@@ -245,6 +245,20 @@ export function createPlanetRenderer(
     cssWidth = canvas.clientWidth,
     cssHeight = canvas.clientHeight;
   let dirtySize = true;
+  let resolution = 1, sampleStart = 0, sampleDraws = 0;
+  function sampleCadence(now: number) {
+    if (!sampleStart) sampleStart = now;
+    sampleDraws++;
+    const duration = now - sampleStart;
+    if (duration < 2000) return;
+    const fps = sampleDraws * 1000 / duration;
+    const next = fps < 19 ? Math.max(0.60, resolution - 0.15)
+      : fps > 28 ? Math.min(1, resolution + 0.08) : resolution;
+    dirtySize ||= next !== resolution;
+    resolution = next;
+    sampleStart = now;
+    sampleDraws = 0;
+  }
   const cache = new Map<PlanetId, WebGLTexture>();
   const failed = new Set<PlanetId>();
   function report(value: boolean) {
@@ -305,8 +319,8 @@ export function createPlanetRenderer(
         dpr,
         (quality === "ultra" ? 1080 : 720) / Math.max(1, cssWidth, cssHeight),
       );
-      canvas.width = Math.max(1, Math.round(cssWidth * scale));
-      canvas.height = Math.max(1, Math.round(cssHeight * scale));
+      canvas.width = Math.max(1, Math.round(cssWidth * scale * resolution));
+      canvas.height = Math.max(1, Math.round(cssHeight * scale * resolution));
       dirtySize = false;
       gl.viewport(0, 0, canvas.width, canvas.height);
     }
@@ -415,6 +429,7 @@ export function createPlanetRenderer(
     }
   }
   function suspend() {
+    sampleStart = sampleDraws = 0;
     pending?.abort();
     pending = null;
     current = null;
@@ -470,6 +485,7 @@ export function createPlanetRenderer(
       draw();
     },
     render(timeSeconds: number) {
+      if (ready && active && !lost) sampleCadence(performance.now());
       if (Number.isFinite(timeSeconds)) seconds = timeSeconds;
       draw();
     },

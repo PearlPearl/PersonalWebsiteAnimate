@@ -12,8 +12,15 @@ export function focusRenderer(engine: Engine, state: Settings) {
     lastQuality: Quality = engine.quality,
     lastPaint = -1;
   async function select(el: HTMLElement | null) {
+    const sameSurface = record?.dataset.world === el?.dataset.world && art.classList.contains("gl") &&
+      lastQuality === engine.quality && el?.dataset.record !== "asteroid" && !document.hidden;
     record = el;
     const key = ++token;
+    if (sameSurface && el) {
+      art.dataset.kind = el.dataset.record;
+      renderer?.setMoon(el.dataset.moon === undefined ? null : Number(el.dataset.moon));
+      return;
+    }
     renderer?.suspend();
     art.classList.remove("gl");
     const world = el?.dataset.world as PlanetId | undefined;
@@ -24,10 +31,7 @@ export function focusRenderer(engine: Engine, state: Settings) {
       return;
     }
     art.dataset.world = world;
-    image.src =
-      "/galaxy/planets/" +
-      world +
-      ".webp";
+    image.src = "/galaxy/planets/" + world + ".webp";
     lastQuality = engine.quality;
     if (
       lastQuality === "eco" ||

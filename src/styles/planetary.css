@@ -82,3 +82,11 @@
   clip-path: polygon(10% 27%,55% 2%,91% 25%,100% 59%,76% 92%,31% 100%,0 65%);
   background: linear-gradient(134deg,#c1ad95 15%,#87796c 27%,#4f4d50 53%,#25232a 64%);
 }
+.mission-orbit a {
+  white-space: nowrap;
+  background: radial-gradient(ellipse closest-side, #050b16da, #080e1970 68%, transparent);
+}
+@media (max-height: 530px) and (min-width: 761px) {
+  #object-window[data-mission] .world-stage { align-self: start; margin-top: 12px; }
+  #object-window[data-mission] .focus-art { width: min(82%, 67svh); }
+}
