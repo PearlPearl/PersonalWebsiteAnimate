@@ -156,7 +156,8 @@ export function initializeField(
       for (const p of points) {
         const x = p.x - px,
           y = p.y - py;
-        const distance = react ? Math.hypot(x, y) : 0;
+        const squared = x * x + y * y;
+        const distance = react && squared < radius * radius ? Math.sqrt(squared) : radius;
         const power =
           react && distance < radius ? (1 - distance / radius) ** 2 : 0;
         const amount = mode === "repel" ? radius * 0.77 : -distance * 0.71;

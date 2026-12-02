@@ -3,7 +3,7 @@ import type { Engine } from "./engine";
 import type { Settings } from "./settings";
 
 /** Coordinates match the 1200 × 1020 emission plate. The portrait occupies the
- * centered 600 × 750 source rectangle. This layer never writes to its canvas. */
+ * centered 600 × 750 source rectangle. The foreground draws in the sky canvas, outside the portrait bounds. */
 export function originDust(engine: Engine, settings: Settings) {
   const lane = document.querySelector<HTMLElement>(".dust-lane")!;
   const lifetime = new AbortController();
@@ -18,6 +18,9 @@ export function originDust(engine: Engine, settings: Settings) {
   const grains = Array.from({ length: 144 }, (_, i) => {
     const spread = random() ** 2 * 310;
     return {
+      x: 0,
+      y: 0,
+      size: 0,
       vx: 0,
       vy: 0,
       phase: random() * Math.PI * 2,
@@ -52,33 +55,39 @@ export function originDust(engine: Engine, settings: Settings) {
   ) {
     if (!visible || !scale || !anchors.length || settings.motion === "static")
       return;
-    const density = quality === "eco" ? 56 : quality === "balanced" ? 104 : 144;
+    const density = quality === "eco" ? 40 : quality === "balanced" ? 84 : 128;
     ctx.save();
     ctx.translate(left, top - scroll);
     ctx.scale(scale, scale);
     const t = time * (settings.motion === "calm" ? 0.13 : 0.37);
+    const cameraX = (engine.camera.x - 14) * 0.09;
+    const cameraY = (engine.camera.y - 51) * 0.06;
     ctx.fillStyle = tint;
     for (let i = 0; i < density; i++) {
       const p = grains[i];
       const wave = Math.sin(t + p.phase);
-      const anchor = anchors[i % anchors.length];
 
       const travel = (0.5 + 0.5 * wave) * p.drift * (i % 5 === 0 ? 8 : 3);
-      let x = 300 + anchor.x + p.vx * travel + (engine.camera.x - 14) * 0.09;
+      let x = p.x + p.vx * travel + cameraX;
       let y =
-        135 + anchor.y + p.vy * travel * 0.74 + (engine.camera.y - 51) * 0.06;
+        p.y + p.vy * travel * 0.74 + cameraY;
       const dx = x - input.x,
         dy = y - input.y;
-      const d = Math.hypot(dx, dy);
-      if (d < 190 && d > 0.1) {
+      const squared = dx * dx + dy * dy;
+      if (squared < 190 * 190 && squared > 0.01) {
+        const d = Math.sqrt(squared);
         const push = ((1 - d / 190) ** 2 * input.sign * 32) / d;
         x += dx * push;
         y += dy * push;
       }
       ctx.globalAlpha = p.opacity * (0.85 + 0.15 * wave);
-      ctx.beginPath();
-      ctx.arc(x, y, p.radius * (0.58 + 0.36 * anchor.light), 0, 2 * Math.PI);
-      ctx.fill();
+      if (p.size < 1.35) {
+        ctx.fillRect(x - p.size, y - p.size, p.size * 1.8, p.size * 1.8);
+      } else {
+        ctx.beginPath();
+        ctx.arc(x, y, p.size, 0, 2 * Math.PI);
+        ctx.fill();
+      }
     }
     ctx.restore();
   }
@@ -109,6 +118,9 @@ export function originDust(engine: Engine, settings: Settings) {
           const a = next[i % next.length];
           const angle =
             Math.atan2(a.y - 365, a.x - 270) + 0.4 * Math.sin(p.phase);
+          p.x = 300 + a.x;
+          p.y = 135 + a.y;
+          p.size = p.radius * (0.58 + 0.36 * a.light);
           p.vx = Math.cos(angle);
           p.vy = Math.sin(angle);
         });
