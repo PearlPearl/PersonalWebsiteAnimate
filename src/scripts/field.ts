@@ -209,7 +209,7 @@ export function initializeField(
         p.dx = react ? p.dx + (targetX - p.dx) * 0.21 : 0;
         p.dy = react ? p.dy + (targetY - p.dy) * 0.21 : 0;
         if (Math.abs(p.dx - targetX) + Math.abs(p.dy - targetY) > 0.07)
-          disturb();
+          moving = true;
         const ax = p.x + p.dx,
           ay = p.y + p.dy;
         if (p.stellar) {
