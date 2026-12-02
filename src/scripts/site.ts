@@ -13,6 +13,7 @@ const updateFace = initializeField(
   document.querySelector("#portrait")!,
   () => state.motion !== "static",
   originDust(engine, state),
+  engine,
 );
 document
   .querySelector("#settings-open")!

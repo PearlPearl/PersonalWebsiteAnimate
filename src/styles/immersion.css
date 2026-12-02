@@ -579,3 +579,33 @@ dialog::backdrop {
     background: transparent;
   }
 }
+
+/* Origin keeps the action and the portrait in the same opening scene. */
+#origin .dust-lane { background: #95c4e3; opacity: .54; }
+#origin .hero-inner { min-height: clamp(490px, 78svh, 850px); }
+#origin .portrait, #origin .origin-atmosphere { height: 88%; }
+@media (max-width:640px) {
+  #origin { display: flex; flex-direction: column; min-height: calc(100svh - 61px); }
+  #origin .hero-inner {
+    --field-height: clamp(255px, min(99vw, 53svh), 525px);
+    min-height: 0; flex: 1; align-content: center;
+    grid-template-rows: var(--field-height) auto;
+  }
+  #origin .portrait, #origin .origin-atmosphere {
+    grid-row: 1; align-self: center; top: auto;
+    width: min(96vw, 500px); height: var(--field-height);
+  }
+  #origin .hero-copy { padding-top: 12px; }
+}
+@media (min-width:641px) and (max-height:540px) {
+  #origin .hero-inner { min-height: 410px; }
+}
+@media (max-width: 640px), (min-width: 641px) and (max-width: 1050px) and (max-aspect-ratio: 3/5) {
+  #origin .hero-inner { grid-template-columns: minmax(0, 1fr); }
+  #origin .portrait, #origin .origin-atmosphere {
+    position: relative; grid-area: 1 / 1; left: auto; top: auto;
+    transform: none; justify-self: center; align-self: center;
+    height: 100%;
+  }
+  #origin .hero-copy { grid-column: 1; }
+}
