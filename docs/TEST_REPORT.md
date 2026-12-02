@@ -1,3 +1,24 @@
+# Base 02.1 verification
+
+Reviewed the supplied reference image and 49.44-second Android recording. Reviewed the baseline and final Origin, all seven destinations, the atlas, detail views, settings, original fallback and the recorded mobile interaction. The visual test compared 22 fixed viewport/DPR/Static views against the separately reviewed refinements. The original Base 01 and Base 02 references are retained. [Desktop comparison](evidence/immersion/compare-desktop.jpg) · [Mobile comparison](evidence/immersion/compare-mobile.jpg) · [Gallery](evidence/immersion/reviewed/) · [Interaction clip](evidence/immersion/mobile-tour.mp4)
+
+Both original WebPs retained the SHA-256 values below. At 1440×900 and 390×844 the isolated settled canvas and JS-off first frame had zero changed RGBA channels. Both interaction modes retained their original reconstruction tolerances. The mask changed visible surroundings on both sizes with zero pixels above the comparison threshold at or beyond its rectangular edge. A held WebP response and resize kept the still visible until the ready canvas contained 27,683 lit pixels. [Portrait results](evidence/immersion/cosmic-portrait-report.json) · [Responsive and composite checks](evidence/immersion/immersion-checks.json)
+
+Ran a clean install, TypeScript check, production build and all of the following production-fixture checks with CHROMIUM_PATH=/usr/bin/chromium.
+
+```sh
+for check in budget first-frame portrait journey visual immersion rendering drone recovery stress lab frames soak
+do
+  npm run "test:$check" || exit 1
+done
+```
+
+Passed the functional, preservation, visual and byte assertions. Exercised keyboard, touch scroll beginning on the face, 2× pinch zoom emulation, portrait and landscape, navigation redirects, focused project/moon/star, history, Escape, settings persistence, contextual return focus, graphics changes, JS-free navigation and renderer recovery. Tested 320, 360, 390, 412, 768, 844, 980, 1024, 1440 and 1920 CSS px layouts. The responsive scan found no undersized targets in its checked states and resolved 154 link/resource references. Six axe scans reported zero violations. Synthetic visibility tests cover hidden-tab suspension. [Accessibility scans](evidence/immersion/accessibility.json) · [Renderer recovery](evidence/immersion/rendering.json) · [Performance and open targets](PERFORMANCE.md)
+
+**Owner acceptance remains open.** Use the private Codespaces instructions in README. On Android Chrome and iPhone Safari, start with desktop-site mode off, review the face before and after interaction, swipe through the portrait, rotate during project inspection, zoom, select a moon, and return via the map. Try Static and automatic graphics, lock and resume the phone, then browse for at least ten minutes. Record device, browser, viewport mode and any frame stalls, heat or battery change. Compare Android desktop-site mode separately. Physical Android/iPhone, TalkBack/VoiceOver, field INP and sustained hardware GPU results remain unverified. Email, LinkedIn and résumé destinations await verified owner data.
+
+## Historical Base 02 verification
+
 # Verification
 Base 01 branch main, SHA 9fd7906b27f632ba6722e5277437a94d36aca02e, clean before development. npm run build passed without application warnings.
 Original SHA-256:

@@ -1,3 +1,26 @@
+# Base 02.1 measured performance
+
+Tested application commit `fe6c1bd38f79ba1df7623040858fe0b65fb26768` against `b87a9eca16b2d48fe046495fcf10707a5f2657ea`. The table reports medians of three runs per condition on the same two-vCPU, 8 GiB Linux environment, Node 24.22.3, Chromium 156.0.8078.79, DPR 1, loopback gzip production fixture. Desktop was 1440×900 and touch mobile was 390×844. Automatic graphics selected Eco. Each fresh context loaded cold and then reloaded warm. Sampling ran for 3.5 seconds after portrait readiness.
+
+| Condition | Transfer, Base 02 → 02.1 (B) | Decoded, 02.1 (B) | LCP, Base 02 → 02.1 (ms) | CLS, Base 02 → 02.1 | rAF p95 / p99, 02.1 (ms) |
+|---|---:|---:|---:|---:|---:|
+| Desktop cold | 545,810 → 552,322 | 670,312 | 464 → 384 | .0072 → .0021 | 16.7 / 33.3 |
+| Desktop warm | 8,111 → 8,653 | 670,312 | 252 → 216 | 0 → 0 | 16.8 / 16.8 |
+| Mobile cold | 516,834 → 512,566 | 630,556 | 300 → 344 | 0 → 0 | 16.8 / 16.8 |
+| Mobile warm | 8,111 → 8,653 | 630,556 | 112 → 132 | 0 → 0 | 16.8 / 16.8 |
+
+Initial JS is 97,389 B raw and 38,876 B gzip, up 1,624 B gzip. All scripts total 105,545 B raw / 42,506 B gzip. The conservative deferred upper bound is 1,698,150 B against 5 MB. The emission mask and extra scene CSS account for much of the desktop transfer increase. Smaller distant worlds offset these additions on mobile. Warm responses include the larger HTML document. The 44 ms cold mobile LCP increase and desktop cold p99 increase are recorded regressions. Font preloading reduced the layout shifts observed with network throttling. Timing varies between runs.
+
+The Eco path batches visible star geometry. Median sampled main-thread task time on cold desktop fell from 1,792 to 341 ms and on cold mobile from 629 to 175 ms. The raw samples include individual long tasks, heap observations, scheduling percentiles and missed frame intervals. [Base 02 samples](evidence/immersion/baseline/lab.json) · [Base 02.1 samples](evidence/immersion/lab.json)
+
+At 4× CPU slowdown, 100 ms latency and 1.6 Mbps down, the three final mobile runs measured LCP of 916, 908 and 972 ms with zero CLS. The highest measured interaction in each run was 168, 176 and 152 ms. The earlier project-opening spike reached 296 ms before the Eco changes. The remeasured Base 02 throttled run recorded 660 ms LCP and .098 CLS. These synthetic events cannot establish field INP. [Run 1](evidence/immersion/throttled-1.json) · [Run 2](evidence/immersion/throttled-2.json) · [Run 3](evidence/immersion/throttled-3.json)
+
+Actual sky draws were instrumented separately from browser rAF. Three 3.3-second samples per profile yielded 30 FPS in every Eco run. Desktop Balanced ranged from 54.1 to 58.6 FPS versus 57.0–58.2 for Base 02. Ultra ranged from 56.4 to 60.0 versus 56.2–59.2. Balanced missed the sustained 60 FPS target on this software-rendered host. Owner review on hardware remains open before release. [Base 02 draws](evidence/immersion/baseline/frame-pacing.json) · [Base 02.1 draws](evidence/immersion/frame-pacing.json)
+
+During 122 seconds and 58 repeated project-and-moon visits, one WebGL context served the session. Listener count stayed at 84. DOM nodes settled at 2,239, and post-GC JS heap moved from 4.63 to 4.99 MB. Chromium reported SwiftShader. GPU-process CPU time advanced by 94.95 seconds during the run. Longer-term hardware GPU memory, battery and thermal trends need a physical device. [Soak measurements](evidence/immersion/soak.json)
+
+## Historical Base 02 report
+
 # Performance evidence
 
 ## Comparison and conditions

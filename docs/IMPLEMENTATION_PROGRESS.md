@@ -14,6 +14,10 @@ The four project worlds now occupy different projected depths. Each opens its ex
 
 Reviewed station and optional craft on desktop and mobile. The spacecraft occupies the left gutter on wide displays and a reserved edge of the masthead on smaller ones. Testing caught a 320 px collision and a transient overflow while rotating the project system. The corrected layouts passed. Context loss, corrupt textures, failed imports and inaccessible preference storage continued to use the existing recovery paths. Testing caught an intermittent empty core after a resize during a partial WebP download. The renderer now waits for the image load event before marking the first sampled frame ready. The partial-response regression passed with 27,683 lit pixels after release. Astro, local fonts, native scroll, the original professional content and the existing deployment configuration remain in place.
 
+## Final refinement handoff
+
+Verified implementation `fe6c1bd38f79ba1df7623040858fe0b65fb26768`. The following handoff commit updates reports only. All 24 refinement sections and the original 38-section specification are present. The original Galaxy specification, professional source records, deployment configuration and portrait image bytes compare equal to the source branch. Read TEST_REPORT.md for the checklist and evidence, and PERFORMANCE.md for regressed measurements. The remaining release decisions are owner acceptance of the composite, physical mobile checks, and verification of sustained 60 FPS on suitable hardware. Resume on this branch at the tested checkpoint. Open the private preview using README, record device results, and obtain explicit approval before any production action.
+
 # Development checkpoints
 Branch: `base-02-galaxy`. Current checkout identity: `git log -1 --format='%H %s'`. The commit containing a checkpoint identifies its contents. Base 01 is `9fd7906b27f632ba6722e5277437a94d36aca02e` on main.
 
