@@ -1,0 +1,5 @@
+# Origin review
+
+Base 02.1 was clean at e399ccffdf322e77d7828bc83346aba16bdd5c8c. Both original hashes matched Section 6. The source samples green at 0.075 on a regular grid and draws 32 turquoise square groups. The separate luminance plate and elliptical foreground grains do not change the core. Mobile uses 76vw capped at 380px with a correct viewport meta tag. The reference shows a gradual transition from densely sampled facial surfaces into loose blue-white particles. Both uploads of the latest recording exceeded the 32 MiB transfer limit. The written review and local baseline supply the phone comparison.
+
+Before tuning, preserve exact sampled anchor inputs and zero geometric displacement at rest across quality tiers. Permit up to one sampling step of glyph footprint difference. At reference dimensions, check source/core luminance correlation separately at the eyes/glasses, nose, mouth and beard (minimum 0.70 after spatial averaging), gesture return below 0.45 mean RGBA difference, and byte-identical aligned original fallback. Owner recognition remains required.
