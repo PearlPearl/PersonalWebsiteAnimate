@@ -59,7 +59,11 @@ for row, side, length, rise in [(163, 1, 365, -160), (325, 1, 295, -126),
         a = int(rng.uniform(45, 190) * (1-t*.65) * fade[int(y), int(x)])
         draw.ellipse((x-r,y-r,x+r,y+r), fill=(126, 211, 222, a))
 plate = Image.alpha_composite(plate, points)
-emission = Image.new("RGB", plate.size)
-emission.paste(plate, mask=plate.getchannel("A"))
-emission.resize((840, 714), Image.Resampling.LANCZOS).save(
-    root / "public/galaxy/origin-dust.webp", quality=78, method=6)
+# A common scattering tint gives the quiet gradients and fine grain one
+# compact alpha channel. Normal compositing avoids a large screen-blend pass.
+resized = plate.resize((800, 680), Image.Resampling.LANCZOS)
+luminance = np.asarray(resized.getchannel("G"), dtype=float) / 213
+coverage = np.asarray(resized.getchannel("A")) * luminance
+tinted = Image.new("RGBA", resized.size, (103, 213, 224))
+tinted.putalpha(Image.fromarray((np.rint(coverage / 3) * 3).clip(0,255).astype("uint8")))
+tinted.save(root / "public/galaxy/origin-dust.webp", quality=60, method=6)

@@ -6,43 +6,43 @@
     "desktop": {
       "cold": {
         "requests": 15,
-        "transfer": 563149,
-        "encoded": 558649,
-        "decoded": 674872,
-        "jsTransfer": 38342,
-        "jsEncoded": 38042,
-        "jsDecoded": 95256,
+        "transfer": 588080,
+        "encoded": 583580,
+        "decoded": 702868,
+        "jsTransfer": 38672,
+        "jsEncoded": 38372,
+        "jsDecoded": 96049,
         "cacheHits": 0,
-        "frames": 185,
+        "frames": 201,
         "p50": 16.699999999999818,
-        "p95": 33.299999999999955,
-        "p99": 83.29999999999995,
-        "intervalsOver25": 16,
-        "usedJSHeap": 9024034,
-        "lcp": 688,
-        "cls": 0,
+        "p95": 16.799999999999955,
+        "p99": 16.800000000000182,
+        "intervalsOver25": 2,
+        "usedJSHeap": 6937191,
+        "lcp": 652,
+        "cls": 0.0066350900239251125,
         "longTasks": 4,
-        "longestTask": 199
+        "longestTask": 197
       },
       "warm": {
         "requests": 15,
-        "transfer": 8136,
-        "encoded": 558649,
-        "decoded": 674872,
+        "transfer": 8420,
+        "encoded": 583580,
+        "decoded": 702868,
         "jsTransfer": 0,
-        "jsEncoded": 38042,
-        "jsDecoded": 95256,
+        "jsEncoded": 38372,
+        "jsDecoded": 96049,
         "cacheHits": 14,
-        "frames": 191,
+        "frames": 202,
         "p50": 16.699999999999818,
-        "p95": 33.30000000000007,
-        "p99": 33.40000000000009,
-        "intervalsOver25": 16,
-        "usedJSHeap": 19865327,
-        "lcp": 364,
+        "p95": 16.700000000000273,
+        "p99": 50,
+        "intervalsOver25": 5,
+        "usedJSHeap": 11109152,
+        "lcp": 328,
         "cls": 0,
-        "longTasks": 1,
-        "longestTask": 71
+        "longTasks": 3,
+        "longestTask": 61
       },
       "portrait": {
         "bounds": {
@@ -64,18 +64,18 @@
         "attractChanged": true,
         "effectsDiffer": true,
         "interactionComparison": {
-          "repelToRepel": 1.0512193186627168,
-          "repelToAttract": 5.883082945408379,
-          "attractToAttract": 1.6381823952602623,
-          "attractToRepel": 5.766729263647905
+          "repelToRepel": 1.3156651149668501,
+          "repelToAttract": 5.9210775497249255,
+          "attractToAttract": 1.638188566793624,
+          "attractToRepel": 5.766728382000282
         },
         "repelReturn": {
-          "differentChannels": 25668,
-          "meanAbsoluteDifference": 0.0475825222175201
+          "differentChannels": 26052,
+          "meanAbsoluteDifference": 0.04857084920299055
         },
         "attractReturn": {
-          "differentChannels": 36448,
-          "meanAbsoluteDifference": 0.09667971505148822
+          "differentChannels": 36477,
+          "meanAbsoluteDifference": 0.09724925941599662
         }
       },
       "pageErrors": []
@@ -83,40 +83,40 @@
     "mobile": {
       "cold": {
         "requests": 15,
-        "transfer": 534173,
-        "encoded": 529673,
-        "decoded": 645896,
-        "jsTransfer": 38342,
-        "jsEncoded": 38042,
-        "jsDecoded": 95256,
+        "transfer": 559104,
+        "encoded": 554604,
+        "decoded": 673892,
+        "jsTransfer": 38672,
+        "jsEncoded": 38372,
+        "jsDecoded": 96049,
         "cacheHits": 0,
-        "frames": 209,
+        "frames": 206,
         "p50": 16.699999999999818,
-        "p95": 16.800000000000182,
+        "p95": 16.799999999999955,
         "p99": 16.800000000000182,
         "intervalsOver25": 1,
-        "usedJSHeap": 5828590,
-        "lcp": 448,
+        "usedJSHeap": 4695731,
+        "lcp": 560,
         "cls": 0,
-        "longTasks": 2,
-        "longestTask": 88
+        "longTasks": 3,
+        "longestTask": 100
       },
       "warm": {
         "requests": 15,
-        "transfer": 8136,
-        "encoded": 529673,
-        "decoded": 645896,
+        "transfer": 8420,
+        "encoded": 554604,
+        "decoded": 673892,
         "jsTransfer": 0,
-        "jsEncoded": 38042,
-        "jsDecoded": 95256,
+        "jsEncoded": 38372,
+        "jsDecoded": 96049,
         "cacheHits": 14,
-        "frames": 211,
+        "frames": 206,
         "p50": 16.699999999999818,
-        "p95": 16.700000000000273,
-        "p99": 16.799999999999955,
-        "intervalsOver25": 0,
-        "usedJSHeap": 9252331,
-        "lcp": 144,
+        "p95": 16.799999999999955,
+        "p99": 33.30000000000001,
+        "intervalsOver25": 3,
+        "usedJSHeap": 8062364,
+        "lcp": 140,
         "cls": 0,
         "longTasks": 0,
         "longestTask": 0
@@ -143,16 +143,16 @@
         "interactionComparison": {
           "repelToRepel": 1.0774177792250081,
           "repelToAttract": 11.706027657929013,
-          "attractToAttract": 1.3499470856398568,
-          "attractToRepel": 11.909000020351677
+          "attractToAttract": 1.3500488440247476,
+          "attractToRepel": 11.908893174047542
         },
         "repelReturn": {
-          "differentChannels": 20779,
-          "meanAbsoluteDifference": 0.10759677222403126
+          "differentChannels": 20603,
+          "meanAbsoluteDifference": 0.10626628134158254
         },
         "attractReturn": {
-          "differentChannels": 29578,
-          "meanAbsoluteDifference": 0.19320101351351351
+          "differentChannels": 29579,
+          "meanAbsoluteDifference": 0.19319083767502443
         }
       },
       "pageErrors": []

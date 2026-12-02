@@ -100,24 +100,25 @@ export function choreograph(
     { threshold: 0.12 },
   );
   elements.forEach((el) => reveals.observe(el));
-  const art = document.querySelector(".focus-art")!;
+  const art = document.querySelector<HTMLElement>(".focus-art")!;
   document.addEventListener("galaxy:navigate", () => {
     gsap.killTweensOf(art);
-    if (
-      state.motion === "cinematic" &&
-      document.querySelector("#object-window[open]")
-    )
-      gsap.fromTo(
-        art,
-        { scale: 0.83, x: -9 },
-        {
-          scale: 1,
-          x: 0,
-          duration: 0.9,
-          ease: "power3.out",
-          clearProps: "transform",
-        },
-      );
+    if (state.motion !== "cinematic" || !document.querySelector("#object-window[open]")) return;
+    gsap.set(art, { clearProps: "transform" });
+    const world = art.dataset.world;
+    const source = world && document.querySelector<HTMLElement>(
+      '.planet-orbit[data-world="' + world + '"] img');
+    const from = source ? source.getBoundingClientRect() : null;
+    const to = art.getBoundingClientRect();
+    // Start near the selected body's projected position. Bound the excursion
+    // on landscape phones and keep all reading and close controls stationary.
+    const x = from ? gsap.utils.clamp(-to.width * .55, to.width * .55,
+      from.left + from.width / 2 - to.left - to.width / 2) : 0;
+    const y = from ? gsap.utils.clamp(-to.height * .38, to.height * .38,
+      from.top + from.height / 2 - to.top - to.height / 2) : 0;
+    gsap.fromTo(art,
+      { scale: from ? gsap.utils.clamp(.38, .85, from.width / to.width) : .86, x, y },
+      { scale: 1, x: 0, y: 0, duration: .9, ease: "power3.out", clearProps: "transform" });
   });
   changes.addEventListener("change", () => {
     if (state.motion !== "cinematic") {

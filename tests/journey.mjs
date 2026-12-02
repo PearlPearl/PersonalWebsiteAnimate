@@ -10,7 +10,7 @@ const browser = await chromium.launch({
   args: ["--enable-unsafe-swiftshader"],
 });
 const failures = [],
-  evidence = "docs/evidence/",
+  evidence = "docs/evidence/immersion/",
   audit = [];
 async function snap(page, name) {
   await page.screenshot({ path: evidence + name + ".jpg", quality: 78 });
@@ -104,7 +104,7 @@ try {
         .evaluate((el) => el === document.activeElement),
     );
     await scan(page, "origin-" + size);
-    for (const w of [320, 390, 768, 1024, 1920]) {
+    for (const w of [320, 360, 390, 412, 768, 1024, 1440, 1920]) {
       await page.setViewportSize({ width: w, height: 900 });
       assert.ok(
         await page.evaluate(

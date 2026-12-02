@@ -46,9 +46,14 @@ export function initializeField(
     element.height = Math.round(h * dpr);
     context.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
+  let sampled = false, previousDpr = 0;
   function size() {
-    portraitWidth = portrait.clientWidth;
-    portraitHeight = portrait.clientHeight;
+    const width = portrait.clientWidth, height = portrait.clientHeight;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    if (sampled && width === portraitWidth && height === portraitHeight && dpr === previousDpr) return;
+    portraitWidth = width;
+    portraitHeight = height;
+    previousDpr = dpr;
     fit(canvas, ctx!, portraitWidth, portraitHeight);
     if (source.naturalWidth) {
       groups.forEach((group) => (group.length = 0));
@@ -77,6 +82,7 @@ export function initializeField(
             size: step * (0.59 + 0.36 * intensity),
           });
         }
+      sampled = true;
       paintPortrait(false);
       portrait.classList.add("ready");
     }

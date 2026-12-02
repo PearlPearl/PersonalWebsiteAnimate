@@ -8,7 +8,7 @@ const browser = await chromium.launch({
   executablePath: process.env.CHROMIUM_PATH,
 });
 const capture = process.argv.includes("--capture");
-await mkdir("docs/evidence/reviewed", { recursive: true });
+await mkdir("docs/evidence/immersion/reviewed", { recursive: true });
 await mkdir("test-results", { recursive: true });
 try {
   for (const [size, width, height] of [
@@ -41,7 +41,7 @@ try {
       await page.waitForLoadState("networkidle");
       const screenshot = await page.screenshot({ type: "jpeg", quality: 78 }),
         name = size + "-" + id + ".jpg",
-        file = "docs/evidence/reviewed/" + name;
+        file = "docs/evidence/immersion/reviewed/" + name;
       if (capture) {
         await writeFile(file, screenshot);
         continue;

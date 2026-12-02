@@ -43,6 +43,7 @@ export function startUniverse(canvas: HTMLCanvasElement, state: Settings) {
   let nextComet = 23,
     cometAge = -1,
     cometX = 0.25;
+  let foreground: ((ctx: CanvasRenderingContext2D, t: number, q: Quality) => void) | undefined;
   const subscribers = new Set<(t: number, q: Quality) => void>();
   let seed = 36891;
   function random() {
@@ -60,6 +61,7 @@ export function startUniverse(canvas: HTMLCanvasElement, state: Settings) {
   const layers = Array.from({ length: 4 }, () =>
     document.createElement("canvas"),
   );
+  let gasX = NaN, gasY = NaN;
   const nebulaShift = new Float64Array(2);
   function drawStars() {
     layers.forEach((layer, z) => {
@@ -142,6 +144,7 @@ export function startUniverse(canvas: HTMLCanvasElement, state: Settings) {
         ctx.stroke();
       }
       ctx.globalAlpha = 1;
+      foreground?.(ctx, clock, quality);
     }
     nebulaShift[0] = (camera.x - 14) * -0.14 + Math.sin(clock * 0.011) * 5;
     nebulaShift[1] = (camera.y - 51) * -0.11 + Math.sin(clock * 0.016) * 4;
@@ -153,9 +156,14 @@ export function startUniverse(canvas: HTMLCanvasElement, state: Settings) {
       "px,0) scale(" +
       (1.06 + (camera.zoom - 1) * 0.18) +
       ")";
-    const drift = clock * (state.motion === "calm" ? .28 : 1);
-    gas.style.transform = "translate3d(" + (Math.sin(drift * .035) * 12 + (14-camera.x)*.27).toFixed(1) +
-      "px," + (Math.sin(drift * .021) * 8 + (51-camera.y)*.2).toFixed(1) + "px,0) scale(1.12)";
+    // Subpixel camera movement is sufficient for distant gas. Avoid rebuilding
+    // a viewport-sized compositing layer on every star frame.
+    if (gasX !== Math.round(camera.x) || gasY !== Math.round(camera.y)) {
+      gasX = Math.round(camera.x);
+      gasY = Math.round(camera.y);
+      gas.style.transform = "translate3d(" + ((14-gasX)*.22).toFixed(1) + "px," +
+        ((51-gasY)*.18).toFixed(1) + "px,0) scale(1.1)";
+    }
     for (const update of subscribers) update(clock, quality);
   }
   function sample(delta: number) {
@@ -243,6 +251,10 @@ export function startUniverse(canvas: HTMLCanvasElement, state: Settings) {
     refresh() {
       rebuild();
       resume();
+    },
+    setForeground(fn: typeof foreground) {
+      foreground = fn;
+      draw();
     },
     subscribe(fn: (t: number, q: Quality) => void) {
       subscribers.add(fn);

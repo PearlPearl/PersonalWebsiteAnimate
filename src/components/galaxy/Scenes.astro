@@ -10,6 +10,14 @@ import {
 } from "../../content/universe";
 import Icon from "../Icon.astro";
 const eventProjects = [planets[1], planets[3]];
+// Local chart coordinates place labels on both sides of a distinct path for each domain.
+const charts = [
+  [[21,24],[68,13],[80,58],[30,69]],
+  [[21,14],[67,18],[79,54],[44,76],[18,52]],
+  [[22,19],[67,14],[74,59],[26,72]],
+  [[24,14],[72,29],[23,63],[76,75]],
+  [[20,49],[45,14],[79,42],[51,74]],
+];
 const skyLabels = [
   "Service layer",
   "Interface",
@@ -41,6 +49,9 @@ const skyLabels = [
     </p>
   </div>
   <div class="planet-system">
+    <svg class="system-plane" viewBox="0 0 1000 380" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M-65 318 Q220 300 486 160 T1060 76 M-90 355 Q250 321 555 192 T1070 122" />
+    </svg>
     {planets.map((p) => (
       <div class="planet-slot">
         <a href={"#" + p.id} class="planet-anchor">
@@ -61,7 +72,7 @@ const skyLabels = [
                 p.art +
                 ".webp 672w"
               }
-              sizes="(max-width:640px) 120px, 175px"
+              sizes="(max-width:640px) 36vw, (max-width:1000px) 18vw, 215px"
               width="256"
               height="256"
               alt=""
@@ -80,6 +91,10 @@ const skyLabels = [
       </div>
     ))}
   </div>
+  <details class="project-index">
+    <summary>Project list</summary>
+    <ul>{planets.map(p => <li><a href={"#" + p.id}>{p.title}</a></li>)}</ul>
+  </details>
   {planets.map((p, i) => (
     <div class="record-group">
       <article
@@ -173,39 +188,19 @@ const skyLabels = [
   </div>
   <div class="constellations">
     {constellations.map((group, i) => (
-      <details class="cluster" name="constellation" open={i === 0}>
-        <summary>
-          <span class="const-icon" aria-hidden="true">
-            <Glyph name="map" size={22} />
-          </span>
-          <span>{group.category}</span>
-          <span class="expander" aria-hidden="true"></span>
-        </summary>
+      <section class="cluster-map" aria-labelledby={"domain-" + i}>
+        <h3 id={"domain-" + i}>{group.category}</h3>
         <div class="star-chart">
-          <svg
-            viewBox="0 0 1000 100"
-            preserveAspectRatio="none"
-            aria-hidden="true"
-          >
-            <polyline
-              points={group.stars
-                .map(
-                  (s, j) =>
-                    ((j + 0.5) * 1000) / group.stars.length +
-                    "," +
-                    (j % 2 === 0 ? 30 : 64),
-                )
-                .join(" ")}
-            />
+          <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+            <polyline points={charts[i].map(p => p.join(",")).join(" ")} />
           </svg>
-          {group.stars.map((s, j) => (
-            <a style={"--dip:" + (j % 2)} href={"#" + s.id}>
-              <i class="star" aria-hidden="true"></i>
-              <span>{s.name}</span>
+          {group.stars.map((star, j) => (
+            <a style={`--x:${charts[i][j][0]}%;--y:${charts[i][j][1]}%`} href={"#" + star.id}>
+              <i class="star" aria-hidden="true"></i><span>{star.name}</span>
             </a>
           ))}
         </div>
-      </details>
+      </section>
     ))}
   </div>
   {constellations.map((c, i) =>
@@ -261,17 +256,12 @@ const skyLabels = [
     </p>
   </div>
   <div class="trajectory-wrap">
-    <svg
-      class="trail"
-      viewBox="0 0 900 180"
-      preserveAspectRatio="none"
-      aria-hidden="true"
-    >
-      <path d="M0 110 C120 110 220 5 420 55 S700 175 900 80" />
-    </svg>
     <ol class="trajectory">
       {milestones.map((m, i) => (
         <li id={"waypoint-" + i} tabindex="-1">
+          {i < milestones.length - 1 && <svg class="waypoint-leg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+            <path d={i === 0 ? "M13 0 C13 46 74 59 74 100" : "M74 0 C74 40 31 68 31 100"} />
+          </svg>}
           <i class="waypoint" aria-hidden="true"></i>
           <h3>{m.title}</h3>
           <p>{m.detail}</p>
@@ -366,6 +356,10 @@ const skyLabels = [
       </span>
     </a>
   </div>
+  <nav class="asteroid-belt" aria-label="Engineering notes">
+    <h3>Engineering notes</h3>
+    <ul>{planets.map(p => <li><a href={"#note-" + p.art}><i class="rock" aria-hidden="true"></i>{p.title}</a></li>)}</ul>
+  </nav>
   <article
     class="record"
     id="idea-lifehub"

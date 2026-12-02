@@ -6,6 +6,10 @@ Source branch `base-02-galaxy` at `b87a9eca16b2d48fe046495fcf10707a5f2657ea`, cl
 
 Removed the enclosing orbital rings after reviewing the recording and live baseline. An asymmetric emission plate follows row-wise edges of the original source. Sparse foreground grains use the sky clock and the exact same local input as Attract/Repel. The transparent core is composited once above both. Reviewed the desktop and mobile comparisons and refined discontinuous streams at the temple and beard. Type check, build, asset budgets and unmodified numerical portrait/gesture thresholds passed at both reference sizes. The new emission texture is under 16 KB. Continue with the spatial worlds and mobile destinations.
 
+## Worlds and destinations checkpoint
+
+The four project worlds now occupy different projected depths. Each opens its existing HTML record with a local approach from its own position. A native project list provides a second route. All five skill domains display connected star maps. Chronological waypoints share a continuous path, and the two contribution stars have different light profiles. The Unknown links directly to the existing engineering notes. Reviewed all seven destinations, map, project, skill and concept on desktop and mobile. Inspection led to more separation between the near and far planets, a localized contrast treatment on notes and a darker atlas. Build, navigation, six axe scans, gesture tests and the original portrait comparisons passed. Peripheral motion now shares the existing sky drawing surface.
+
 # Development checkpoints
 Branch: `base-02-galaxy`. Current checkout identity: `git log -1 --format='%H %s'`. The commit containing a checkpoint identifies its contents. Base 01 is `9fd7906b27f632ba6722e5277437a94d36aca02e` on main.
 

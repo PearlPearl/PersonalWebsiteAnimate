@@ -1,9 +1,9 @@
 import gsap from "gsap";
-import { regions, type RegionId } from "../../content/universe";
+import { planets, regions, type RegionId } from "../../content/universe";
 import type { Engine } from "./engine";
 import type { Settings } from "./settings";
 export type Flight =
-  "exploring" | "travelling" | "focused" | "returning" | "suspended";
+  "exploring" | "selected" | "travelling" | "focused" | "returning" | "suspended";
 export type LocationState = {
   region: RegionId;
   object: string | null;
@@ -69,13 +69,15 @@ export function navigateUniverse(
   }
   function aim(duration: number) {
     const r = regions.find((r) => r.id === state.region)!;
-    const zoom = state.object ? 1.15 : 1;
+    const selected = state.object ? entries.get(state.object)?.el : null;
+    const index = planets.findIndex(p => p.art === selected?.dataset.world);
+    const zoom = selected ? (selected.dataset.record === "moon" ? 1.22 : 1.15) : 1;
     gsap.killTweensOf(engine.camera);
     const token = state.token;
     const seconds = preferences.motion === "cinematic" ? duration : 0;
     gsap.to(engine.camera, {
-      x: r.x,
-      y: r.y,
+      x: r.x + (index < 0 ? 0 : (index - 1.5) * 4),
+      y: r.y + (index < 0 ? 0 : (index % 2 ? -3 : 3)),
       zoom,
       duration: seconds,
       ease: "power2.inOut",
@@ -123,7 +125,7 @@ export function navigateUniverse(
     }
     const previous = state.region,
       wasOpen = overlay;
-    if (!wasOpen && trigger) state.restore = trigger;
+    if (!wasOpen) state.restore = trigger ?? null;
     if (id === "atlas")
       atlasReturn = state.object ?? history.state?.object ?? null;
     const returnTarget = state.restore;
@@ -151,6 +153,7 @@ export function navigateUniverse(
         lastScroll = scrollY;
       }
       if (item) {
+        state.phase = "selected";
         state.object = id;
         overlay = true;
         content.append(item.el);
@@ -184,9 +187,12 @@ export function navigateUniverse(
     );
   }
   function dismiss() {
-    const target = atlas.open && atlasReturn ? atlasReturn : state.region;
+    const opener = state.restore;
+    const home = opener?.closest<HTMLElement>("[data-region]");
+    const target = atlas.open ? atlasReturn ?? state.region : home?.id ?? state.region;
     history.replaceState({ region: state.region }, "", "#" + target);
     go(target, "direct");
+    if (home?.id === target && opener?.isConnected) opener.focus({ preventScroll: true });
   }
   for (const d of [atlas, focus]) {
     d.addEventListener("cancel", (e) => {

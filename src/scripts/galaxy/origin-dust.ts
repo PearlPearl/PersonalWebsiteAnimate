@@ -4,8 +4,7 @@ import type { Settings } from "./settings";
 /** Coordinates match the 1200 × 1020 emission plate. The portrait occupies the
  * centered 600 × 750 source rectangle. This layer never writes to its canvas. */
 export function originDust(engine: Engine, settings: Settings) {
-  const canvas = document.querySelector<HTMLCanvasElement>("#near-dust")!;
-  const ctx = canvas.getContext("2d");
+  const lane = document.querySelector<HTMLElement>(".dust-lane")!;
   const input = { x: -9999, y: -9999, sign: 1 };
   let seed = 54371;
   function random() {
@@ -26,23 +25,23 @@ export function originDust(engine: Engine, settings: Settings) {
       side,
     };
   });
-  let visible = false, lastPaint = -Infinity, previousQuality = "";
-  let width = 0, height = 0, scale = 1;
-  function paint(time: number, quality: typeof engine.quality) {
-    if (!ctx || !visible || !width || !height || document.hidden) return;
+  let visible = false, left = 0, top = 0, scale = 0;
+  let scroll = window.scrollY;
+  window.addEventListener("scroll", () => { scroll = window.scrollY; }, { passive: true });
+  function measure() {
+    const box = lane.getBoundingClientRect();
+    left = box.left;
+    top = box.top + window.scrollY;
+    scale = box.width / 1200;
+    engine.draw();
+  }
+  function paint(ctx: CanvasRenderingContext2D, time: number, quality: typeof engine.quality) {
+    if (!visible || !scale) return;
     const staticFrame = settings.motion === "static";
     const density = quality === "eco" ? 56 : quality === "balanced" ? 104 : 144;
-    const pixelRatio = Math.min(devicePixelRatio, quality === "ultra" ? 1.5 : 1);
-    if (canvas.width !== Math.round(width * pixelRatio) || canvas.height !== Math.round(height * pixelRatio)) {
-      canvas.width = Math.round(width * pixelRatio);
-      canvas.height = Math.round(height * pixelRatio);
-      ctx.setTransform(canvas.width / 1200, 0, 0, canvas.height / 1020, 0, 0);
-      lastPaint = -Infinity;
-    }
-    if (!staticFrame && time - lastPaint < 1 / 30 && previousQuality === quality) return;
-    lastPaint = time;
-    previousQuality = quality;
-    ctx.clearRect(0, 0, 1200, 1020);
+    ctx.save();
+    ctx.translate(left, top - scroll);
+    ctx.scale(scale, scale);
     const t = staticFrame ? 0 : time * (settings.motion === "calm" ? .13 : .37);
     ctx.fillStyle = "#a2e2ec";
     for (let i = 0; i < density; i++) {
@@ -60,18 +59,17 @@ export function originDust(engine: Engine, settings: Settings) {
       ctx.globalAlpha = p.opacity * (.85 + .15 * wave);
       ctx.fillRect(x, y, p.radius, p.radius);
     }
+    ctx.restore();
   }
-  new ResizeObserver(([entry]) => {
-    width = entry.contentRect.width;
-    height = entry.contentRect.height;
-    scale = width / 1200;
-    paint(lastPaint > 0 ? lastPaint : 0, engine.quality);
-  }).observe(canvas);
+  const resize = new ResizeObserver(measure);
+  resize.observe(lane);
+  resize.observe(document.querySelector(".hero-inner")!);
+  resize.observe(document.querySelector(".mast")!);
   new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting;
-    if (visible) paint(0, engine.quality);
-  }).observe(canvas);
-  engine.subscribe(paint);
+    if (visible) measure();
+  }).observe(lane);
+  engine.setForeground(paint);
   return (x: number, y: number, w: number, h: number, mode: "repel" | "attract") => {
     if (!scale) return;
     input.x = 600 + (x - w / 2) / scale;

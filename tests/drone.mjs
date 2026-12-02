@@ -39,7 +39,7 @@ try {
     if (width !== 320)
       await page
         .locator(".mast")
-        .screenshot({ path: "docs/evidence/drone-" + width + ".png" });
+        .screenshot({ path: "docs/evidence/immersion/drone-" + width + ".png" });
     await page.locator("#settings-open").click();
     await page.uncheck("#drone");
     await page.keyboard.press("Escape");

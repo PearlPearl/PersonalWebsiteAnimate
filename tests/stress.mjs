@@ -87,7 +87,7 @@ try {
     longTasksMs: window.long,
   }));
   await writeFile(
-    "docs/evidence/throttled.json",
+    "docs/evidence/immersion/throttled.json",
     JSON.stringify(
       {
         browser: browser.version(),
