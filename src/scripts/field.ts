@@ -146,18 +146,61 @@ export function initializeField(
       portrait.classList.add("ready");
     }
   }
+  // The union persists across pointer moves until the previously disturbed points
+  // have returned. Its edges lie on backing pixels, including at fractional DPR.
+  let disturbance:
+    | { left: number; top: number; right: number; bottom: number }
+    | undefined;
+  function disturb() {
+    const reach = Math.min(85, portraitWidth * 0.22) + 4;
+    const dpr = previousDpr || 1;
+    const left = Math.max(0, Math.floor((px - reach) * dpr) / dpr);
+    const top = Math.max(0, Math.floor((py - reach) * dpr) / dpr);
+    const right = Math.min(portraitWidth, Math.ceil((px + reach) * dpr) / dpr);
+    const bottom = Math.min(
+      portraitHeight,
+      Math.ceil((py + reach) * dpr) / dpr,
+    );
+    if (!disturbance) disturbance = { left, top, right, bottom };
+    else {
+      disturbance.left = Math.min(disturbance.left, left);
+      disturbance.top = Math.min(disturbance.top, top);
+      disturbance.right = Math.max(disturbance.right, right);
+      disturbance.bottom = Math.max(disturbance.bottom, bottom);
+    }
+    moving = true;
+  }
   function paintPortrait(react: boolean) {
-    ctx!.clearRect(0, 0, portraitWidth, portraitHeight);
+    const area = react ? disturbance : undefined;
+    if (area) {
+      ctx!.save();
+      ctx!.beginPath();
+      const width = area.right - area.left,
+        height = area.bottom - area.top;
+      ctx!.rect(area.left, area.top, width, height);
+      ctx!.clip();
+      ctx!.clearRect(area.left, area.top, width, height);
+    } else ctx!.clearRect(0, 0, portraitWidth, portraitHeight);
     moving = false;
     const radius = Math.min(85, portraitWidth * 0.22);
     groups.forEach((points, i) => {
       ctx!.fillStyle = palette[i];
       ctx!.beginPath();
       for (const p of points) {
+        // Include bordering glyphs so clearing a region never cuts a resting star.
+        if (
+          area &&
+          (p.x < area.left - 4 ||
+            p.x > area.right + 4 ||
+            p.y < area.top - 4 ||
+            p.y > area.bottom + 4)
+        )
+          continue;
         const x = p.x - px,
           y = p.y - py;
         const squared = x * x + y * y;
-        const distance = react && squared < radius * radius ? Math.sqrt(squared) : radius;
+        const distance =
+          react && squared < radius * radius ? Math.sqrt(squared) : radius;
         const power =
           react && distance < radius ? (1 - distance / radius) ** 2 : 0;
         const amount = mode === "repel" ? radius * 0.77 : -distance * 0.71;
@@ -166,7 +209,7 @@ export function initializeField(
         p.dx = react ? p.dx + (targetX - p.dx) * 0.21 : 0;
         p.dy = react ? p.dy + (targetY - p.dy) * 0.21 : 0;
         if (Math.abs(p.dx - targetX) + Math.abs(p.dy - targetY) > 0.07)
-          moving = true;
+          disturb();
         const ax = p.x + p.dx,
           ay = p.y + p.dy;
         if (p.stellar) {
@@ -176,6 +219,8 @@ export function initializeField(
       }
       ctx!.fill();
     });
+    if (area) ctx!.restore();
+    if (!react || (!moving && px === -999)) disturbance = undefined;
   }
   const unsubscribe = engine.subscribe((time) => {
     if (
@@ -200,12 +245,12 @@ export function initializeField(
     px = e.clientX - rect.left;
     py = e.clientY - rect.top;
     dust.input(px, py, portraitWidth, portraitHeight, mode);
-    moving = true;
+    disturb();
   }
   function leave() {
     px = py = -999;
     dust.input(px, py, portraitWidth, portraitHeight, mode);
-    moving = true;
+    moving = !!disturbance;
   }
   portrait.addEventListener("pointermove", point, events);
   portrait.addEventListener("pointerdown", point, events);
@@ -234,7 +279,7 @@ export function initializeField(
           px = portraitWidth * 0.5;
           py = portraitHeight * 0.52;
           dust.input(px, py, portraitWidth, portraitHeight, mode);
-          moving = true;
+          disturb();
 
           clearTimeout(demonstration);
           demonstration = window.setTimeout(leave, 380);
