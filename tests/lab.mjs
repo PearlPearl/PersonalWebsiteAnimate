@@ -106,7 +106,7 @@ try {
     }
   }
   const dest =
-    "docs/evidence/immersion/" + (baseline ? "baseline/" : "") + "lab.json";
+    "docs/evidence/identity/" + (baseline ? "baseline/" : "") + "lab.json";
   await writeFile(dest, JSON.stringify(report, null, 2) + "\n");
   console.log(dest);
 } finally {

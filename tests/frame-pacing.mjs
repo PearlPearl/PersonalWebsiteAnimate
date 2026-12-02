@@ -62,7 +62,7 @@ try {
     await page.close();
   }
   const path =
-    "docs/evidence/immersion/" +
+    "docs/evidence/identity/" +
     (baseline ? "baseline/" : "") +
     "frame-pacing.json";
   await writeFile(

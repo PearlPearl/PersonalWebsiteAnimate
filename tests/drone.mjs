@@ -51,7 +51,7 @@ try {
     assert.equal(await drone.getAttribute("data-behavior"), "resting");
     if (width !== 320)
       await page.screenshot({
-        path: "docs/evidence/immersion/drone-" + width + ".png",
+        path: "docs/evidence/identity/drone-" + width + ".png",
       });
     await page.locator("#settings-open").click();
     await page.uncheck("#drone");

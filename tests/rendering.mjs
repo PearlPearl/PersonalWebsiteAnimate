@@ -30,7 +30,7 @@ try {
     await page.waitForTimeout(350);
     assert.notEqual(await frame(), sky);
     await page.screenshot({
-      path: "docs/evidence/immersion/motion-" + kind + ".jpg",
+      path: "docs/evidence/identity/motion-" + kind + ".jpg",
       quality: 78,
     });
     await page.locator(".planet-anchor").first().click();
@@ -38,7 +38,7 @@ try {
     await page.locator("#object-window .moon-link").first().click();
     await page.waitForSelector(".focus-art.gl");
     await page.screenshot({
-      path: "docs/evidence/immersion/moon-" + kind + ".jpg",
+      path: "docs/evidence/identity/moon-" + kind + ".jpg",
       quality: 78,
     });
     const heap = () => page.evaluate(() => performance.memory?.usedJSHeapSize);
@@ -104,7 +104,7 @@ try {
   await errorPage.keyboard.press("Escape");
   assert.equal(await errorPage.locator("dialog[open]").count(), 0);
   await writeFile(
-    "docs/evidence/immersion/rendering.json",
+    "docs/evidence/identity/rendering.json",
     JSON.stringify(result, null, 2) + "\n",
   );
   console.log(result);

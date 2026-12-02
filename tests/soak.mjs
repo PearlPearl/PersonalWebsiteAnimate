@@ -39,7 +39,7 @@ try {
   const start = performance.now();
   let visits = 0,
     nextSample = 0;
-  while (performance.now() - start < 120000) {
+  while (performance.now() - start < 122000 || visits < 58) {
     await page
       .locator(".planet-anchor")
       .nth(visits % 4)
@@ -86,7 +86,7 @@ try {
     samples,
   };
   await writeFile(
-    "docs/evidence/immersion/soak.json",
+    "docs/evidence/identity/soak.json",
     JSON.stringify(report, null, 2) + "\n",
   );
   console.log(

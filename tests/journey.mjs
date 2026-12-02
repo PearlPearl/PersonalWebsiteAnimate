@@ -10,7 +10,7 @@ const browser = await chromium.launch({
   args: ["--enable-unsafe-swiftshader"],
 });
 const failures = [],
-  evidence = "docs/evidence/immersion/",
+  evidence = "docs/evidence/identity/",
   audit = [];
 async function snap(page, name) {
   await page.screenshot({ path: evidence + name + ".jpg", quality: 78 });

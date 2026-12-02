@@ -1,3 +1,13 @@
+# Base 02.2 Origin
+
+`src/scripts/field.ts` fits the original 600 × 750 sculpture into the portrait’s CSS box. It samples the original green-channel threshold and grid. Each retained point keeps its source position. Only its interaction offset changes. Rebuilding at a new size resets a seeded generator. All quality settings use the same face. The original still occupies the same box until the first populated canvas draw.
+
+`src/scripts/galaxy/identity-light.ts` contains the measured left and right extents at 50-source-pixel row intervals. These control the density and exposure near the edge. Original intensity, a deterministic brightness variation and light from the left produce 32 batches of ice-blue points. The eyewear, nose, mouth and beard use the denser interior sampling. This depth cue comes from light and scale.
+
+`src/scripts/galaxy/origin-dust.ts` receives a reservoir of up to 144 original fringe samples. It normalizes them into a 1200 × 1020 local atmosphere, with the source centered at (300,135). A ResizeObserver caches the lane’s document position and scale. Scroll offset maps its coordinates back to the fixed sky. Each grain follows a bounded sinusoidal excursion along a seeded outward direction. Eco, Balanced and Ultra draw at most 40, 84 and 128 grains per sky frame. The original emission mask supplies faint static detail. The foreground receives the existing simulation clock and camera. The settled portrait costs zero animation draws. Pointer movement or keyboard input wakes its shared-clock subscriber for bounded displacement and convergence. It repaints the union of the affected neighborhoods and clips at backing-pixel boundaries. A move to a new position keeps the earlier area in the union until displaced points settle.
+
+`Origin.astro` retains the introduction, actions and native mode controls. Scoped rules in `immersion.css` give the portrait its own grid row on phones and tall tablets. The text stays in flow when it wraps. Normal scrolling, zoom and the masthead continue to use the existing site behavior.
+
 # Cosmic Immersion
 
 ## Portrait and atmosphere

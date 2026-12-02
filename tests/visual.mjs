@@ -8,7 +8,7 @@ const browser = await chromium.launch({
   executablePath: process.env.CHROMIUM_PATH,
 });
 const capture = process.argv.includes("--capture");
-await mkdir("docs/evidence/immersion/reviewed", { recursive: true });
+await mkdir("docs/evidence/identity/reviewed", { recursive: true });
 await mkdir("test-results", { recursive: true });
 try {
   for (const [size, width, height] of [
@@ -33,6 +33,16 @@ try {
       "star-csharp",
       "idea-lifehub",
     ]) {
+      if (size === "mobile" && id === "projects") {
+        // Base 02.1's first section ended at CSS y=705.453125. Preserve that
+        // fractional raster phase when comparing destinations below the new hero.
+        await page.evaluate(() => {
+          const origin = document.querySelector("#origin");
+          const bottom = origin.getBoundingClientRect().bottom + scrollY;
+          const delta = 0.453125 - (bottom % 1);
+          origin.style.marginBottom = delta - Math.round(delta) + "px";
+        });
+      }
       await page.goto(host.url + "#" + id);
       await page.waitForSelector("html.js #portrait.ready", {
         state: "attached",
@@ -41,8 +51,11 @@ try {
       await page.waitForLoadState("networkidle");
       const screenshot = await page.screenshot({ type: "jpeg", quality: 78 }),
         name = size + "-" + id + ".jpg",
-        file = "docs/evidence/immersion/reviewed/" + name;
-      if (capture) {
+        file =
+          (id === "origin"
+            ? "docs/evidence/identity/reviewed/"
+            : "docs/evidence/immersion/reviewed/") + name;
+      if (capture && id === "origin") {
         await writeFile(file, screenshot);
         continue;
       }
@@ -86,7 +99,7 @@ try {
   }
   console.log(
     capture
-      ? "Captured 22 reference candidates. Inspect before accepting."
+      ? "Captured two Origin candidates and checked 20 existing destination references."
       : "22 visual regressions passed.",
   );
 } finally {

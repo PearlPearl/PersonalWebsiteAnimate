@@ -8,7 +8,7 @@ const host = await serveBuild(resolve("dist"));
 const browser = await chromium.launch({
   executablePath: process.env.CHROMIUM_PATH,
 });
-const evidence = "docs/evidence/immersion";
+const evidence = "docs/evidence/identity";
 const report = {
   browser: browser.version(),
   layouts: [],
@@ -23,6 +23,7 @@ try {
     [360, 740],
     [390, 844],
     [412, 915],
+    [430, 932],
     [768, 1024],
     [844, 390],
     [980, 1920],
@@ -67,6 +68,12 @@ try {
     assert.equal(layout.documentWidth, width);
     assert.deepEqual(layout.small, [], "Small target at " + width);
     if (width <= 640 || width === 980) assert.ok(layout.textBelowFace);
+    if (width === 844) {
+      await page.screenshot({
+        path: evidence + "/short-landscape.jpg",
+        quality: 84,
+      });
+    }
     if (width === 390 || width === 1440) {
       const kind = width === 390 ? "mobile" : "desktop";
       const settled = await core(page);
@@ -179,6 +186,49 @@ try {
     }
     await page.close();
   }
+  const resizing = await browser.newPage({
+    viewport: { width: 390, height: 844 },
+    isMobile: true,
+    hasTouch: true,
+    deviceScaleFactor: 2,
+    reducedMotion: "reduce",
+  });
+  await resizing.route("**/galaxy/origin-dust.webp", (route) => route.abort());
+  await resizing.goto(host.url);
+  await resizing.waitForSelector("#portrait.ready");
+  for (const [width, height] of [
+    [390, 700],
+    [844, 390],
+    [390, 844],
+  ]) {
+    await resizing.setViewportSize({ width, height });
+    await resizing.waitForFunction(() => {
+      const el = document.querySelector("#portrait");
+      return (
+        el.querySelector("canvas").width ===
+        Math.round(el.clientWidth * Math.min(2, devicePixelRatio))
+      );
+    });
+  }
+  await resizing.addStyleTag({ content: "html {font-size:200%}" });
+  const enlarged = await resizing.evaluate(() => {
+    const hero = document.querySelector("#origin").getBoundingClientRect();
+    return [
+      ...document.querySelectorAll("#origin .actions a, #origin [data-mode]"),
+    ].every((el) => {
+      const rect = el.getBoundingClientRect();
+      return (
+        rect.left >= hero.left &&
+        rect.right <= hero.right + 1 &&
+        rect.bottom <= hero.bottom + 1
+      );
+    });
+  });
+  assert.ok(
+    enlarged,
+    "Origin controls extend outside the hero at 200% text size",
+  );
+  await resizing.close();
   const nojs = await browser.newPage({
     javaScriptEnabled: false,
     viewport: { width: 390, height: 844 },

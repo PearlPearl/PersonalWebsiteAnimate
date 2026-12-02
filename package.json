@@ -8,7 +8,8 @@
     "build": "astro build",
     "preview": "astro preview",
     "check": "tsc --noEmit",
-    "test:portrait": "node tests/portrait-baseline.mjs",
+    "test:portrait": "node tests/portrait-baseline.mjs --identity",
+    "test:legacy-portrait": "node tests/portrait-baseline.mjs",
     "test:budget": "node tests/performance-budget.mjs",
     "test:journey": "node tests/journey.mjs",
     "test:rendering": "node tests/rendering.mjs",
@@ -20,6 +21,9 @@
     "test:lab": "node tests/lab.mjs",
     "test:soak": "node tests/soak.mjs",
     "test:first-frame": "node tests/first-frame.mjs",
+    "test:repaint": "node tests/origin-repaint.mjs",
+    "test:anchors": "node tests/origin-geometry.mjs",
+    "test:origin": "node tests/origin-lifecycle.mjs",
     "test:frames": "node tests/frame-pacing.mjs"
   },
   "dependencies": {

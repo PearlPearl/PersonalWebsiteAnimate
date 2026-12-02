@@ -1,3 +1,7 @@
+# Base 02.2 · Origin only
+
+Work on base-02-2-cosmic-identity. Section 6 of docs/COSMIC_IDENTITY_SPEC.md governs active Origin appearance. Preserve all original images, geometry, interaction and unrelated scene references. Use docs/evidence/identity for new results. Historical guidance follows.
+
 # Base 02.1 development
 
 Use `base-02-1-cosmic-immersion`, branched from `b87a9eca16b2d48fe046495fcf10707a5f2657ea`. Read all 24 sections of docs/COSMIC_IMMERSION_SPEC.md together with the complete Galaxy specification below. The refinement permits changes to the **final composite** around the portrait. Keep the core sampling, palette, projection, gestures, reconstruction and original image bytes independently verifiable. Preserve both source branches. Record before/after results in docs/evidence/immersion. Physical mobile testing and owner visual approval are release gates.

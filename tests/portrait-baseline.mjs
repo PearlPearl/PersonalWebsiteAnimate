@@ -16,7 +16,12 @@ const { chromium } = require(process.env.PLAYWRIGHT_PACKAGE || "playwright");
 const repo = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const capture = process.argv.includes("--capture");
 const evidence = join(repo, "docs/evidence");
-const reportName = capture ? "base01" : "immersion/cosmic";
+const identity = process.argv.includes("--identity");
+const reportName = identity
+  ? "identity/controlled"
+  : capture
+    ? "base01"
+    : "identity/baseline/legacy";
 const dist = resolve(process.env.DIST_DIR || join(repo, "dist"));
 if (capture) {
   assert.ok(
@@ -173,8 +178,33 @@ try {
     await page.locator("#portrait.ready").waitFor();
     const warm = await metrics(page);
     if (!capture) {
-      assert.ok(cold.transfer < 1_000_000, "Cold initial transfer exceeds 1 MB");
-      assert.ok(cold.jsEncoded < 200_000, "Initial compressed JavaScript exceeds 200 KB");
+      assert.ok(
+        cold.transfer < 1_000_000,
+        "Cold initial transfer exceeds 1 MB",
+      );
+      assert.ok(
+        cold.jsEncoded < 200_000,
+        "Initial compressed JavaScript exceeds 200 KB",
+      );
+    }
+    const old = JSON.parse(
+      await readFile(
+        join(evidence, "immersion/baseline/galaxy-portrait-report.json"),
+      ),
+    );
+    const oldBox = old.samples[name].portrait.bounds;
+    const sizeRule = `#origin #portrait {width:${oldBox.width}px!important;height:${oldBox.height}px!important;}`;
+    if (identity) {
+      await page.addStyleTag({ content: sizeRule });
+      await page.waitForFunction(
+        ([w, h]) => {
+          const canvas = document.querySelector("#portrait canvas");
+          return (
+            canvas.width === Math.round(w) && canvas.height === Math.round(h)
+          );
+        },
+        [oldBox.width, oldBox.height],
+      );
     }
     const canvas = page.locator("#portrait canvas");
     const bounds = await canvas.boundingBox();
@@ -209,6 +239,55 @@ try {
               reference: [first.w, first.h],
               actual: [second.w, second.h],
             };
+          // Correlate spatially averaged green radiance in separate original-source regions.
+          const correlations = [];
+          const scale = Math.min(first.w / 600, first.h / 750);
+          const left = (first.w - 600 * scale) / 2,
+            top = (first.h - 750 * scale) / 2;
+          for (const [x1, y1, x2, y2] of [
+            [82, 270, 455, 405],
+            [218, 345, 319, 470],
+            [162, 450, 380, 552],
+            [130, 530, 412, 685],
+          ]) {
+            const a = [],
+              b = [];
+            for (
+              let y = Math.ceil(top + y1 * scale);
+              y < top + y2 * scale - 4;
+              y += 4
+            )
+              for (
+                let x = Math.ceil(left + x1 * scale);
+                x < left + x2 * scale - 4;
+                x += 4
+              ) {
+                let aa = 0,
+                  bb = 0;
+                for (let v = 0; v < 4; v++)
+                  for (let u = 0; u < 4; u++) {
+                    const k = ((y + v) * first.w + x + u) * 4;
+                    aa += first.data[k + 1] * first.data[k + 3];
+                    bb += second.data[k + 1] * second.data[k + 3];
+                  }
+                a.push(aa);
+                b.push(bb);
+              }
+            const avg = (xs) => xs.reduce((s, n) => s + n, 0) / xs.length;
+            const ma = avg(a),
+              mb = avg(b);
+            let ab = 0,
+              aa = 0,
+              bb = 0;
+            for (let i = 0; i < a.length; i++) {
+              const x = a[i] - ma,
+                y = b[i] - mb;
+              ab += x * y;
+              aa += x * x;
+              bb += y * y;
+            }
+            correlations.push(ab / Math.sqrt(aa * bb));
+          }
           let different = 0,
             absolute = 0;
           for (let i = 0; i < first.data.length; i++) {
@@ -218,6 +297,7 @@ try {
           }
           return {
             differentChannels: different,
+            correlations,
             meanAbsoluteDifference: absolute / first.data.length,
           };
         },
@@ -284,20 +364,21 @@ try {
     });
     const fallback = await noJs.newPage();
     await fallback.goto(url);
+
     const still = fallback.locator("#portrait img");
     assert.equal(await still.isVisible(), true);
     assert.equal(await still.getAttribute("src"), "/art/portrait-still.webp");
     const stillFile = join(evidence, "base01-" + name + "-still.png");
     // Normalize only the outer box's origin. Fractional layout coordinates can change
     // final-pixel resampling even when the intrinsic image and responsive sizing match.
-    const box = await still.boundingBox();
+    const box = identity ? oldBox : await still.boundingBox();
     const stillCapture = await still.screenshot({
       omitBackground: true,
       style: `
       :root,body { background:transparent !important; }
       body * {visibility:hidden !important;background:transparent !important;box-shadow:none !important;}
       body *::before,body *::after{display:none!important}
-      #portrait {position:fixed!important;inset:auto!important;left:0!important;top:0!important;transform:none!important;width:${box.width}px!important;height:${box.height}px!important;}
+      #origin #portrait, #portrait {position:fixed!important;grid-area:auto!important;inset:auto!important;left:0!important;top:0!important;transform:none!important;width:${box.width}px!important;height:${box.height}px!important;}
       #portrait img {visibility:visible !important;}`,
     });
     if (capture) await writeFile(stillFile, stillCapture);
@@ -331,7 +412,17 @@ try {
     report.samples,
   )) {
     assert.deepEqual(pageErrors, [], name + " browser errors");
-    assert.equal(p.diff.differentChannels, 0, name + " uncomposited portrait");
+    if (identity)
+      assert.ok(
+        p.diff.correlations.every((value) => value >= 0.7),
+        name + " feature geometry " + p.diff.correlations,
+      );
+    else
+      assert.equal(
+        p.diff.differentChannels,
+        0,
+        name + " uncomposited portrait",
+      );
     assert.equal(
       p.firstFrame.differentChannels,
       0,

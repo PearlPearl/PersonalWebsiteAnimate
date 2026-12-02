@@ -1,13 +1,13 @@
 # Vedha · Galaxy — A Personal Universe
 
-Base 02.1 — Cosmic Immersion is the refinement branch of Vedha’s engineering portfolio. Enter through the original reactive cyan portrait, select a project planet, follow its technology moons, or use the galaxy map to go directly to a destination. The seven regions work with native scrolling. The project records, career narrative, skills and verified GitHub link are present in the rendered HTML.
+Base 02.2 — Cosmic Identity is the Origin refinement branch of Vedha’s engineering portfolio. Enter through the source-sampled stardust portrait, select a project planet, follow its technology moons, or use the galaxy map to go directly to a destination. The seven regions work with native scrolling. The project records, career narrative, skills and verified GitHub link are present in the rendered HTML.
 
 ## Run the development branch
 
 Use Node.js 22.12 or later and npm. From the repository root:
 
 ```sh
-git switch base-02-1-cosmic-immersion
+git switch base-02-2-cosmic-identity
 npm ci
 npm run dev
 ```
@@ -22,13 +22,13 @@ npm run preview
 
 Astro emits a static site into `dist/`. The branch does not automatically publish the build. Base 01 is recoverable from [the original commit](https://github.com/PearlPearl/PersonalWebsiteAnimate/tree/9fd7906b27f632ba6722e5277437a94d36aca02e) and builds with its original README, lockfile and hosting configuration. Merging and deployment need separate owner approval.
 
-## Review Cosmic Immersion
+## Review Cosmic Identity
 
-The original glasses, expression, beard and particle reconstruction are the center of Origin. The new light and drifting grains come from a separate layer around the silhouette. Review the [desktop comparison](docs/evidence/immersion/compare-desktop.jpg), [phone comparison](docs/evidence/immersion/compare-mobile.jpg), [mobile interaction recording](docs/evidence/immersion/mobile-tour.mp4) and [destination gallery](docs/evidence/immersion/reviewed/).
+The original glasses, expression, beard and particle reconstruction are the center of Origin. The light and drifting grains follow the same sampled face as the interactive core. Review the [desktop comparison](docs/evidence/identity/desktop-comparison.jpg), [phone comparison](docs/evidence/identity/mobile-comparison.jpg), [mobile interaction recording](docs/evidence/identity/mobile-tour.mp4) and [destination gallery](docs/evidence/immersion/reviewed/).
 
-For a private phone preview, start a GitHub Codespace on `base-02-1-cosmic-immersion`. Run `npm ci && npm run build && npm run preview -- --host 0.0.0.0 --port 4321`. In **Ports**, open port **4321** with **Private** visibility and sign in on the phone. The same command works locally. The build output is static.
+For a private phone preview, start a GitHub Codespace on `base-02-2-cosmic-identity`. Run `npm ci && npm run build && npm run preview -- --host 0.0.0.0 --port 4321`. In **Ports**, open port **4321** with **Private** visibility and sign in on the phone. The same command works locally. The build output is static.
 
-Base 02 remains available on [its own branch](https://github.com/PearlPearl/PersonalWebsiteAnimate/tree/base-02-galaxy). [Cosmic Immersion specification](docs/COSMIC_IMMERSION_SPEC.md) · [Verification and owner device checks](docs/TEST_REPORT.md).
+Base 02 remains available on [its own branch](https://github.com/PearlPearl/PersonalWebsiteAnimate/tree/base-02-galaxy). [Cosmic Identity specification](docs/COSMIC_IDENTITY_SPEC.md) · [Cosmic Immersion specification](docs/COSMIC_IMMERSION_SPEC.md) · [Verification and owner device checks](docs/TEST_REPORT.md).
 
 ## Explore
 
