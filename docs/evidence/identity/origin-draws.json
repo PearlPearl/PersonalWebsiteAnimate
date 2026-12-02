@@ -1,0 +1,326 @@
+[
+  {
+    "quality": "eco",
+    "stage": "idle",
+    "ms": 1201.4804399999998,
+    "counts": {
+      "face": 0,
+      "sky": 36
+    }
+  },
+  {
+    "quality": "eco",
+    "stage": "keyboard",
+    "ms": 2618.104376,
+    "counts": {
+      "face": 78,
+      "sky": 79
+    }
+  },
+  {
+    "quality": "eco",
+    "stage": "away",
+    "ms": 601.8080110000001,
+    "counts": {
+      "face": 0,
+      "sky": 18
+    }
+  },
+  {
+    "quality": "eco",
+    "stage": "static",
+    "ms": 601.4700040000007,
+    "counts": {
+      "face": 0,
+      "sky": 0
+    }
+  },
+  {
+    "quality": "eco",
+    "stage": "idle",
+    "ms": 1201.284893,
+    "counts": {
+      "face": 0,
+      "sky": 36
+    }
+  },
+  {
+    "quality": "eco",
+    "stage": "keyboard",
+    "ms": 2590.765673,
+    "counts": {
+      "face": 78,
+      "sky": 78
+    }
+  },
+  {
+    "quality": "eco",
+    "stage": "away",
+    "ms": 601.2978710000007,
+    "counts": {
+      "face": 0,
+      "sky": 18
+    }
+  },
+  {
+    "quality": "eco",
+    "stage": "static",
+    "ms": 601.3006989999994,
+    "counts": {
+      "face": 0,
+      "sky": 0
+    }
+  },
+  {
+    "quality": "eco",
+    "stage": "idle",
+    "ms": 1201.827024000002,
+    "counts": {
+      "face": 0,
+      "sky": 36
+    }
+  },
+  {
+    "quality": "eco",
+    "stage": "keyboard",
+    "ms": 2594.655694000001,
+    "counts": {
+      "face": 78,
+      "sky": 78
+    }
+  },
+  {
+    "quality": "eco",
+    "stage": "away",
+    "ms": 601.2384300000012,
+    "counts": {
+      "face": 0,
+      "sky": 18
+    }
+  },
+  {
+    "quality": "eco",
+    "stage": "static",
+    "ms": 601.4722299999994,
+    "counts": {
+      "face": 0,
+      "sky": 0
+    }
+  },
+  {
+    "quality": "balanced",
+    "stage": "idle",
+    "ms": 1203.2181070000006,
+    "counts": {
+      "face": 0,
+      "sky": 56
+    }
+  },
+  {
+    "quality": "balanced",
+    "stage": "keyboard",
+    "ms": 3523.175475,
+    "counts": {
+      "face": 86,
+      "sky": 146
+    }
+  },
+  {
+    "quality": "balanced",
+    "stage": "away",
+    "ms": 601.308815000004,
+    "counts": {
+      "face": 0,
+      "sky": 26
+    }
+  },
+  {
+    "quality": "balanced",
+    "stage": "static",
+    "ms": 601.0449079999962,
+    "counts": {
+      "face": 0,
+      "sky": 0
+    }
+  },
+  {
+    "quality": "balanced",
+    "stage": "idle",
+    "ms": 1200.8434249999991,
+    "counts": {
+      "face": 0,
+      "sky": 54
+    }
+  },
+  {
+    "quality": "balanced",
+    "stage": "keyboard",
+    "ms": 3513.8622230000037,
+    "counts": {
+      "face": 86,
+      "sky": 142
+    }
+  },
+  {
+    "quality": "balanced",
+    "stage": "away",
+    "ms": 603.1209359999993,
+    "counts": {
+      "face": 0,
+      "sky": 27
+    }
+  },
+  {
+    "quality": "balanced",
+    "stage": "static",
+    "ms": 601.8287659999987,
+    "counts": {
+      "face": 0,
+      "sky": 0
+    }
+  },
+  {
+    "quality": "balanced",
+    "stage": "idle",
+    "ms": 1200.9722079999992,
+    "counts": {
+      "face": 0,
+      "sky": 54
+    }
+  },
+  {
+    "quality": "balanced",
+    "stage": "keyboard",
+    "ms": 3545.952249999995,
+    "counts": {
+      "face": 88,
+      "sky": 146
+    }
+  },
+  {
+    "quality": "balanced",
+    "stage": "away",
+    "ms": 601.3586270000014,
+    "counts": {
+      "face": 0,
+      "sky": 24
+    }
+  },
+  {
+    "quality": "balanced",
+    "stage": "static",
+    "ms": 601.1547410000057,
+    "counts": {
+      "face": 0,
+      "sky": 0
+    }
+  },
+  {
+    "quality": "ultra",
+    "stage": "idle",
+    "ms": 1201.8501840000026,
+    "counts": {
+      "face": 0,
+      "sky": 55
+    }
+  },
+  {
+    "quality": "ultra",
+    "stage": "keyboard",
+    "ms": 3553.1915140000056,
+    "counts": {
+      "face": 90,
+      "sky": 149
+    }
+  },
+  {
+    "quality": "ultra",
+    "stage": "away",
+    "ms": 601.2134670000014,
+    "counts": {
+      "face": 0,
+      "sky": 27
+    }
+  },
+  {
+    "quality": "ultra",
+    "stage": "static",
+    "ms": 600.943809999997,
+    "counts": {
+      "face": 0,
+      "sky": 0
+    }
+  },
+  {
+    "quality": "ultra",
+    "stage": "idle",
+    "ms": 1202.2394739999945,
+    "counts": {
+      "face": 0,
+      "sky": 54
+    }
+  },
+  {
+    "quality": "ultra",
+    "stage": "keyboard",
+    "ms": 3659.9614500000025,
+    "counts": {
+      "face": 90,
+      "sky": 139
+    }
+  },
+  {
+    "quality": "ultra",
+    "stage": "away",
+    "ms": 603.3320319999912,
+    "counts": {
+      "face": 0,
+      "sky": 23
+    }
+  },
+  {
+    "quality": "ultra",
+    "stage": "static",
+    "ms": 601.8529949999938,
+    "counts": {
+      "face": 0,
+      "sky": 0
+    }
+  },
+  {
+    "quality": "ultra",
+    "stage": "idle",
+    "ms": 1204.4185529999959,
+    "counts": {
+      "face": 0,
+      "sky": 56
+    }
+  },
+  {
+    "quality": "ultra",
+    "stage": "keyboard",
+    "ms": 3516.7766129999945,
+    "counts": {
+      "face": 92,
+      "sky": 155
+    }
+  },
+  {
+    "quality": "ultra",
+    "stage": "away",
+    "ms": 601.1544320000103,
+    "counts": {
+      "face": 0,
+      "sky": 27
+    }
+  },
+  {
+    "quality": "ultra",
+    "stage": "static",
+    "ms": 601.2929980000044,
+    "counts": {
+      "face": 0,
+      "sky": 0
+    }
+  }
+]

@@ -1,3 +1,54 @@
+# Base 02.2 Origin verification
+
+The review used the supplied point-cloud reference, the owner’s 37.48-second mobile recording, Base 02.1 and two actual Origin treatments. The first treatment overlapped the mobile introduction. The selected treatment resolves that overlap. Its human-scale captures, phone interaction recording and isolated feature comparisons accompany the branch. [Treatment review](IDENTITY_REVIEW.md) · [Mobile comparison](evidence/identity/mobile-comparison.jpg) · [Desktop comparison](evidence/identity/desktop-comparison.jpg) · [Mobile interaction recording](evidence/identity/mobile-tour.mp4)
+
+## Identity and loading
+
+The original SHA-256 digests match Section 6 for both `sculpture.webp` and `portrait-still.webp`. The mobile renderer drew 11,343 unique anchors from 11,888 eligible source samples. Desktop drew 21,176 from 22,198. Every retained anchor matched an eligible coordinate exactly, and a second load reproduced the same ordered signature. The aligned fallback matched every reference RGBA channel. The legacy renderer passed its historical active-canvas and still checks against the Base 02.1 production build. [Anchor evidence](evidence/identity/anchors.json) · [Legacy check](evidence/identity/baseline/legacy-portrait-report.json)
+
+| Normalized feature region | Desktop correlation | Mobile correlation |
+| --- | ---: | ---: |
+| Eyes and glasses | 0.946 | 0.948 |
+| Nose | 0.959 | 0.943 |
+| Mouth | 0.965 | 0.972 |
+| Beard | 0.900 | 0.932 |
+
+The predeclared minimum was 0.70 for each region. Attract and Repel produced distinct displacements with a measured return below the 0.45 mean-channel tolerance. The original still remained visible during a held image response, resize, blocked source, and with JS disabled. Blocking optional dust still allowed the enhanced portrait to reach readiness. [Controlled comparisons](evidence/identity/controlled-portrait-report.json) · [Fallback](evidence/identity/mobile-no-js.jpg)
+
+## Composition, motion and regressions
+
+- Checked 320, 360, 390, 412 and 430 CSS-pixel phone widths, short landscape, tablets, a 980 × 1920 desktop-site-size fixture and desktop through 1920 × 1080. These are emulated CSS viewports. Controls fit within Origin at 200% text size. Checked native touch scrolling, 2× page scale, changes in viewport height, orientation, DPR, focus, anchor navigation and direct links. Bright pixels from the emission plate stayed inside its edge. [Responsive results](evidence/identity/immersion-checks.json) · [Short landscape](evidence/identity/short-landscape.jpg)
+- Checked all 22 static views. Only Origin has new references. The taller mobile hero changed native scroll rounding at Projects by 0.453125 CSS px. The visual fixture aligns the fractional phase of the preceding hero for the 390px destination comparisons. It retains the same JPEGs and comparison threshold. The production page and direct-navigation tests use the native scroll positions. [Reviewed Origin references](evidence/identity/reviewed/)
+- Exercised the keyboard controls, touch and pointer gestures, held and recovered interactions, settings persistence, hidden/resumed rendering, offscreen pause, static, reduced motion and source-load failure. The same core rendered under all graphics settings. A drag across two regions at DPR 1.25 and 2 changed zero pixels outside the first repaint boundary, then returned below 0.22 mean channel difference. [Repaint test](evidence/identity/repaint.json) At mobile DPR 2, the lifecycle test counted real face and sky draws. [Layer counts](evidence/identity/origin-draws.json) · [Recovery results](evidence/identity/rendering.json)
+- Checked modal focus, return navigation, history, settings, project and companion behavior. Axe reported zero violations in the six desktop/mobile Origin, atlas and focused-project scans. Physical VoiceOver and TalkBack sessions remain open. [Accessibility results](evidence/identity/accessibility.json)
+
+## Reproduction
+
+Use the production build and the same Chromium version for both revisions. Run one browser suite at a time. The original Base 01 pixel fixtures remain read-only during normal verification.
+
+```sh
+npm ci
+npm run check
+npm run build
+export CHROMIUM_PATH=/usr/bin/chromium
+for suite in budget first-frame portrait anchors repaint origin journey visual immersion rendering drone recovery lab frames soak
+do
+  npm run "test:$suite" || exit 1
+done
+for trial in 1 2 3
+do
+  npm run test:stress || exit 1
+  cp docs/evidence/identity/throttled.json "docs/evidence/identity/stress-$trial.json"
+done
+node tests/stress.mjs --origin
+```
+
+To reproduce baseline comparisons, build a separate checkout of `e399ccf` and point `BASELINE_DIST` at its absolute `dist` path for `test:lab`, `test:frames`, `test:origin` and `node tests/stress.mjs --origin`. Use `DIST_DIR` for `npm run test:legacy-portrait`. The historic standard throttled workflow is `npm run test:stress` in that checkout. Keep its outputs separate from the candidate’s. [Performance measurements and limitations](PERFORMANCE.md)
+
+## Owner and device checks
+
+Owner recognition and approval of the final composition are pending. For hands-on review, use the private preview instructions in the README. Open Origin on Android Chrome and iOS Safari, compare with the source, use both controls, pinch, rotate, collapse the address bar and revisit Origin. Hardware frame pacing, a ten-minute battery/thermal session, physical assistive technology and field INP remain unverified. The performance report lists the outstanding targets and measurements.
+
 # Base 02.1 verification
 
 Reviewed the supplied reference image and 49.44-second Android recording. Reviewed the baseline and final Origin, all seven destinations, the atlas, detail views, settings, original fallback and the recorded mobile interaction. The visual test compared 22 fixed viewport/DPR/Static views against the separately reviewed refinements. The original Base 01 and Base 02 references are retained. [Desktop comparison](evidence/immersion/compare-desktop.jpg) · [Mobile comparison](evidence/immersion/compare-mobile.jpg) · [Gallery](evidence/immersion/reviewed/) · [Interaction clip](evidence/immersion/mobile-tour.mp4)

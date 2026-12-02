@@ -1,0 +1,26 @@
+[
+  {
+    "name": "map-desktop",
+    "violations": []
+  },
+  {
+    "name": "focus-desktop",
+    "violations": []
+  },
+  {
+    "name": "origin-desktop",
+    "violations": []
+  },
+  {
+    "name": "map-mobile",
+    "violations": []
+  },
+  {
+    "name": "focus-mobile",
+    "violations": []
+  },
+  {
+    "name": "origin-mobile",
+    "violations": []
+  }
+]

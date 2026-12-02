@@ -1,3 +1,30 @@
+# Base 02.2 Cosmic Identity
+
+| Checkpoint | What changed |
+| --- | --- |
+| `e399ccf` | Clean Base 02.1 starting point. Historical specs, references and original portrait hashes verified. |
+| `1fdb380` | Stored the full 26-section spec, predeclared feature checks and captured baseline compositions. |
+| `f21d1dc` | Implemented source-derived lighting, irregular boundary, shared sky grains and responsive Origin layout. Compared two actual treatments. |
+| `4558789` | Reduced foreground counts, used cheaper glyphs for tiny grains, cached source-space sizes and bounded distance calculations. |
+
+Checkpoint `c4e4f05` guards the emission tint on browsers without luminance masks and retains the original transparent fallback.
+
+The final application checkpoint `59a4c28` limits pointer redraws to the disturbed region. The initial whole-face interaction and the final local repaint have separate throttled event traces.
+
+The [review](IDENTITY_REVIEW.md) records the owner’s footage, the two design studies and identity criteria. The [test report](TEST_REPORT.md) covers functional evidence and outstanding device checks. The [performance comparison](PERFORMANCE.md) uses fresh production builds for both branches. The three previous branches retain their original heads. Owner recognition, physical phone review and any acceptance of performance tradeoffs are pending.
+
+## Coverage of the 26 sections
+
+| Sections | Implemented and verified | Remaining review |
+| --- | --- | --- |
+| 1–5 | Isolated branch, preserved specifications, source audit, owner footage and Origin-only application changes | — |
+| 6–10 | Original asset hashes, exact anchor coordinates, directional light, feature correlations and unchanged fallback | Owner recognition |
+| 11–13 | Bounded peripheral population, shared-clock drift, localized interactions and convergence | Owner judgment of the blend |
+| 14–16 | Responsive composition, changing viewport height, orientation, 200% text and zoom, delayed and failed loading | Physical browser chrome and pinch |
+| 17–19 | Quality lifecycle, cold/warm labs, throttled events, actual draws, long tasks, soak and post-GC samples | Performance exceptions in PERFORMANCE.md, device GPU, battery and thermals |
+| 20–22 | Keyboard, axe, journey and visual regressions, two treatments, close-ups and interaction recording | Physical assistive technology and owner visual approval |
+| 23–26 | Versioned checkpoints, identity and performance evidence, private preview instructions | Owner release decision |
+
 # Cosmic Immersion checkpoints
 
 Source branch `base-02-galaxy` at `b87a9eca16b2d48fe046495fcf10707a5f2657ea`, clean at inspection. Base 01 remains on main at `9fd7906b27f632ba6722e5277437a94d36aca02e`. A clean Node 24 install, type check and production build succeeded. The attached 49.44 s Android recording (720 × 1648 video pixels) showed a desktop-style masthead, four worlds in a row, a side-by-side project dialog and multiple visible destinations. Its zoom and CSS viewport cannot be recovered from frames alone. The actual 390 CSS px baseline uses a stacked hero and compact map. Both original portrait hashes and the isolated RGBA comparisons matched. See [remeasured Origin and lab data](evidence/immersion/baseline/). The supplied cyan face reference informed asymmetric edge dispersion and light falloff. Neither supplied visual is distributed here.

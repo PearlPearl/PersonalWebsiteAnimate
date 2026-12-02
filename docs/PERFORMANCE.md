@@ -1,3 +1,47 @@
+# Base 02.2 Origin performance
+
+Base 02.1 source `e399ccffdf322e77d7828bc83346aba16bdd5c8c`. Final application `59a4c28e56aa75ed15153f14bbde4e89e143162c`. Production Astro builds, Chromium 156.0.8078.79 on software graphics, the same local compressed fixture and three trials per condition. Each cell gives the median and observed range. An unparenthesized result was identical across trials. Desktop measured 1440 × 900 and mobile 390 × 844, both DPR 1. The ordinary lab ran Auto and selected Eco. Main-thread task time covers the 3.5 seconds following portrait readiness.
+
+| Metric | Base 02.1 | Base 02.2 | Change |
+| --- | ---: | ---: | ---: |
+| Desktop cold transfer, B | 552,322 | 553,474 | +1,152.0 (+0.2%) |
+| Desktop cold LCP, ms | 492 (396–812) | 484 (448–608) | -8.0 (-1.6%) |
+| Desktop cold task time, ms | 331 (310–351) | 339 (296–400) | +8.0 (+2.4%) |
+| Desktop warm transfer, B | 8,653 | 8,652 | -1.0 (-0.0%) |
+| Desktop warm LCP, ms | 268 (252–308) | 352 (228–392) | +84.0 (+31.3%) |
+| Desktop warm task time, ms | 301 (276–314) | 330 (272–347) | +29.0 (+9.6%) |
+| Mobile cold transfer, B | 512,566 | 513,718 | +1,152.0 (+0.2%) |
+| Mobile cold LCP, ms | 368 (340–404) | 380 (316–416) | +12.0 (+3.3%) |
+| Mobile cold task time, ms | 179 (153–200) | 254 (242–258) | +75.0 (+41.9%) |
+| Mobile warm transfer, B | 8,653 | 8,652 | -1.0 (-0.0%) |
+| Mobile warm LCP, ms | 128 (124–132) | 160 (128–164) | +32.0 (+25.0%) |
+| Mobile warm task time, ms | 189 (172–190) | 239 (226–244) | +50.0 (+26.5%) |
+| Initial gzip JS, B | 38,876 | 39,813 | +937.0 (+2.4%) |
+| Deferred conservative bound, B | 1,698,150 | 1,699,087 | +937.0 (+0.1%) |
+| Throttled mobile LCP, ms | 996 (936–1,104) | 1,064 (1,008–1,104) | +68.0 (+6.8%) |
+| Slowest synthetic event per run, ms | 192 (176–336) | 176 (144–216) | -16.0 (-8.3%) |
+| Eco sky draws/s | 30 | 30 | +0.0 (+0.0%) |
+| Eco p95 sky interval, ms | 33.6 (33.6–33.8) | 33.9 (33.7–33.9) | +0.3 (+0.9%) |
+| Eco p99 sky interval, ms | 38.8 (35.5–46.7) | 36.7 (36.4–37.2) | -2.1 (-5.4%) |
+| Balanced sky draws/s | 57.7 (55.1–59.2) | 47 (45–47.5) | -10.7 (-18.5%) |
+| Balanced p95 sky interval, ms | 21.5 (20.6–23) | 25.3 (24.7–30.9) | +3.8 (+17.7%) |
+| Balanced p99 sky interval, ms | 22.4 (22.2–23.9) | 30.4 (26.5–54.4) | +8.0 (+35.7%) |
+| Ultra sky draws/s | 55.2 (51.3–59.3) | 48.7 (48.4–49.2) | -6.5 (-11.8%) |
+| Ultra p95 sky interval, ms | 23.6 (21.3–24.6) | 24.6 (24.6–25.2) | +1.0 (+4.2%) |
+| Ultra p99 sky interval, ms | 25.2 (23–36.5) | 30.9 (27.5–33.5) | +5.7 (+22.6%) |
+
+The final build meets the transfer, JS, deferred-size, LCP and CLS ceilings. Cold CLS peaked at 0.0017 and all throttled runs recorded zero. The throttled fixture uses 4× CPU slowdown, 100 ms latency and 1.6 Mbps downstream. The three maximum event durations were 176, 216 and 144 ms. The 216 ms event opened the atlas. The 200 ms synthetic target remains open. The Base 02.1 peaks ranged from 176 to 336 ms. Field INP requires real-user data.
+
+The median mobile cold task sample rose by 75 ms (+41.9%). Warm mobile task time and warm LCP on both viewport sizes also exceeded the 10% investigation threshold against the original baseline run. Actual sky draws held 30 FPS on Eco. Balanced and Ultra fell short of sustained 60 in this fixture, with longer tail intervals on both high tiers. Early profiling led to fewer foreground grains, cheaper tiny glyphs and precomputed sizes. A separate 2.4-second idle experiment rotated baseline, candidate and compositor-promotion order across three trials. The baseline and candidate mobile median task times both measured 128 ms. Balanced desktop median sky draws measured 55.2 and 56.7 FPS respectively. Promoting the layers did not consistently improve the result. The idle samples isolate steady cost, while the standard lab also captures post-load work. The interval and warm-load differences vary between trials. The table retains all samples and the remaining relative regressions require owner review. [Interleaved diagnostic](evidence/identity/idle-investigation.json)
+
+A separate three-run throttled test isolates the face and its two controls. Per-run maximum direct portrait tap durations were 96/120/208 ms on Base 02.1, 208/24/216 ms before local repainting, and 16/160/24 ms on the final build. The final Attract events took 64–80 ms and Repel took 72–80 ms. In fractional-DPR and DPR 2 tests, the local repaint cleared about 21% of the mobile canvas and changed zero pixels outside its bounds. These are local synthetic results. [Baseline events](evidence/identity/baseline/origin-interaction.json) · [Before local repaint](evidence/identity/interaction-before-local-repaint.json) · [Final events](evidence/identity/origin-interaction.json) · [Repaint boundaries](evidence/identity/repaint.json)
+
+The Cloud session resumed before the final tests. A same-session rerun of the unchanged Base 02.1 build recorded 240 ms mobile cold task time versus 254 ms for the candidate (+5.8%), and desktop cold LCP of 448 versus 484 ms (+8.0%). Warm LCP still rose on desktop from 224 to 352 ms (+57.1%) and on mobile from 140 to 160 ms (+14.3%). Balanced median sky draws were 49.2 versus 47 FPS, Ultra 53.3 versus 48.7, and Eco 30 for both. The original baseline series above is retained so both comparisons are auditable. [Same-session baseline lab](evidence/identity/baseline/same-session/lab.json) · [Same-session baseline frames](evidence/identity/baseline/same-session/frame-pacing.json)
+
+The raw labs include encoded and decoded asset sizes, largest contentful paint, layout shifts, long tasks, heap and rAF percentiles. The separate draw series count canvas clears and include intervals longer than 25 and 48 ms. [Baseline lab](evidence/identity/baseline/lab.json) · [Final lab](evidence/identity/lab.json) · [Baseline frames](evidence/identity/baseline/frame-pacing.json) · [Final frames](evidence/identity/frame-pacing.json) · [Throttled event traces](evidence/identity/)
+
+Across three lifecycle trials per tier the stable face recorded zero draws at idle, offscreen and in Static. The dedicated keyboard runs exercised both modes while recording actual face and sky draws. Mobile Eco here used DPR 2. Before the repaint optimization, a separate 125.1-second soak completed 58 project/moon visits with one WebGL context and zero browser errors. The listener count held at 85 and DOM nodes stabilized at 2,239. Post-GC heap grew from 4.95 to 5.26 MB, with under 0.02 MB growth over the last 40 seconds. Physical GPU, sustained battery and thermal performance remain unmeasured. [Baseline lifecycle](evidence/identity/baseline/origin-draws.json) · [Candidate lifecycle](evidence/identity/origin-draws.json) · [Soak](evidence/identity/soak.json)
+
 # Base 02.1 measured performance
 
 Tested application commit `fe6c1bd38f79ba1df7623040858fe0b65fb26768` against `b87a9eca16b2d48fe046495fcf10707a5f2657ea`. The table reports medians of three runs per condition on the same two-vCPU, 8 GiB Linux environment, Node 24.22.3, Chromium 156.0.8078.79, DPR 1, loopback gzip production fixture. Desktop was 1440×900 and touch mobile was 390×844. Automatic graphics selected Eco. Each fresh context loaded cold and then reloaded warm. Sampling ran for 3.5 seconds after portrait readiness.

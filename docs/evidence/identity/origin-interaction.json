@@ -1,0 +1,240 @@
+{
+  "browser": "156.0.8078.79",
+  "viewport": "390×844 DPR1",
+  "cpuThrottle": 4,
+  "latencyMs": 100,
+  "downloadBps": 1600000,
+  "measurements": [
+    {
+      "trial": 1,
+      "events": [
+        {
+          "name": "pointerdown",
+          "id": 9880,
+          "target": "portrait",
+          "duration": 16,
+          "delay": 8.600000001490116,
+          "processing": 3.899999998509884
+        },
+        {
+          "name": "pointerup",
+          "id": 9880,
+          "target": "portrait",
+          "duration": 16,
+          "delay": 13.399999998509884,
+          "processing": 0.7999999970197678
+        },
+        {
+          "name": "click",
+          "id": 9880,
+          "target": "portrait",
+          "duration": 16,
+          "delay": 15.699999995529652,
+          "processing": 0.10000000149011612
+        },
+        {
+          "name": "pointerdown",
+          "id": 9887,
+          "target": "attract",
+          "duration": 72,
+          "delay": 8,
+          "processing": 4.5
+        },
+        {
+          "name": "pointerup",
+          "id": 9887,
+          "target": "attract",
+          "duration": 72,
+          "delay": 13.799999997019768,
+          "processing": 0
+        },
+        {
+          "name": "click",
+          "id": 9887,
+          "target": "attract",
+          "duration": 72,
+          "delay": 25.899999998509884,
+          "processing": 2.5
+        },
+        {
+          "name": "pointerdown",
+          "id": 9894,
+          "target": "repel",
+          "duration": 80,
+          "delay": 18.5,
+          "processing": 0.19999999552965164
+        },
+        {
+          "name": "pointerup",
+          "id": 9894,
+          "target": "repel",
+          "duration": 80,
+          "delay": 18.69999999552965,
+          "processing": 0
+        },
+        {
+          "name": "click",
+          "id": 9894,
+          "target": "repel",
+          "duration": 80,
+          "delay": 29.099999994039536,
+          "processing": 0.10000000149011612
+        }
+      ]
+    },
+    {
+      "trial": 2,
+      "events": [
+        {
+          "name": "pointerdown",
+          "id": 3063,
+          "target": "portrait",
+          "duration": 32,
+          "delay": 24.899999998509884,
+          "processing": 4.399999998509884
+        },
+        {
+          "name": "pointerup",
+          "id": 3063,
+          "target": "portrait",
+          "duration": 32,
+          "delay": 30.099999994039536,
+          "processing": 0.9000000059604645
+        },
+        {
+          "name": "click",
+          "id": 3063,
+          "target": "portrait",
+          "duration": 160,
+          "delay": 33.599999994039536,
+          "processing": 0.5
+        },
+        {
+          "name": "pointerdown",
+          "id": 3070,
+          "target": "attract",
+          "duration": 80,
+          "delay": 19.599999994039536,
+          "processing": 3
+        },
+        {
+          "name": "pointerup",
+          "id": 3070,
+          "target": "attract",
+          "duration": 80,
+          "delay": 22.69999999552965,
+          "processing": 0
+        },
+        {
+          "name": "click",
+          "id": 3070,
+          "target": "attract",
+          "duration": 80,
+          "delay": 29.599999994039536,
+          "processing": 1.4000000059604645
+        },
+        {
+          "name": "pointerdown",
+          "id": 3077,
+          "target": "repel",
+          "duration": 72,
+          "delay": 16,
+          "processing": 1.6999999955296516
+        },
+        {
+          "name": "pointerup",
+          "id": 3077,
+          "target": "repel",
+          "duration": 72,
+          "delay": 18.799999997019768,
+          "processing": 0
+        },
+        {
+          "name": "click",
+          "id": 3077,
+          "target": "repel",
+          "duration": 72,
+          "delay": 26.5,
+          "processing": 0.19999999552965164
+        }
+      ]
+    },
+    {
+      "trial": 3,
+      "events": [
+        {
+          "name": "pointerdown",
+          "id": 9126,
+          "target": "portrait",
+          "duration": 24,
+          "delay": 11.200000002980232,
+          "processing": 4.199999995529652
+        },
+        {
+          "name": "pointerup",
+          "id": 9126,
+          "target": "portrait",
+          "duration": 24,
+          "delay": 15.600000001490116,
+          "processing": 0.09999999403953552
+        },
+        {
+          "name": "click",
+          "id": 9126,
+          "target": "portrait",
+          "duration": 24,
+          "delay": 18.100000001490116,
+          "processing": 1
+        },
+        {
+          "name": "pointerdown",
+          "id": 9133,
+          "target": "attract",
+          "duration": 64,
+          "delay": 8.699999995529652,
+          "processing": 1.1000000014901161
+        },
+        {
+          "name": "pointerup",
+          "id": 9133,
+          "target": "attract",
+          "duration": 64,
+          "delay": 10.5,
+          "processing": 0
+        },
+        {
+          "name": "click",
+          "id": 9133,
+          "target": "attract",
+          "duration": 64,
+          "delay": 16.799999997019768,
+          "processing": 0.8999999985098839
+        },
+        {
+          "name": "pointerdown",
+          "id": 9140,
+          "target": "repel",
+          "duration": 80,
+          "delay": 25.30000000447035,
+          "processing": 1.1999999955296516
+        },
+        {
+          "name": "pointerup",
+          "id": 9140,
+          "target": "repel",
+          "duration": 80,
+          "delay": 27.299999997019768,
+          "processing": 0
+        },
+        {
+          "name": "click",
+          "id": 9140,
+          "target": "repel",
+          "duration": 80,
+          "delay": 35.19999999552965,
+          "processing": 0.7000000029802322
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,128 @@
+[
+  {
+    "width": 390,
+    "trial": 0,
+    "variant": "baseline",
+    "taskMs": 125,
+    "fps": 29.952575089432433
+  },
+  {
+    "width": 390,
+    "trial": 0,
+    "variant": "candidate",
+    "taskMs": 136,
+    "fps": 30.284173408006637
+  },
+  {
+    "width": 390,
+    "trial": 0,
+    "variant": "compositor",
+    "taskMs": 119,
+    "fps": 29.9625468164794
+  },
+  {
+    "width": 1440,
+    "trial": 0,
+    "variant": "baseline",
+    "taskMs": 2469,
+    "fps": 55.22584899434411
+  },
+  {
+    "width": 1440,
+    "trial": 0,
+    "variant": "candidate",
+    "taskMs": 2441,
+    "fps": 56.68418221692435
+  },
+  {
+    "width": 1440,
+    "trial": 0,
+    "variant": "compositor",
+    "taskMs": 2391,
+    "fps": 56.331027627038075
+  },
+  {
+    "width": 390,
+    "trial": 1,
+    "variant": "candidate",
+    "taskMs": 119,
+    "fps": 29.963793749191822
+  },
+  {
+    "width": 390,
+    "trial": 1,
+    "variant": "compositor",
+    "taskMs": 122,
+    "fps": 29.976268787228722
+  },
+  {
+    "width": 390,
+    "trial": 1,
+    "variant": "baseline",
+    "taskMs": 128,
+    "fps": 29.948837402751703
+  },
+  {
+    "width": 1440,
+    "trial": 1,
+    "variant": "candidate",
+    "taskMs": 2397,
+    "fps": 56.79462731118577
+  },
+  {
+    "width": 1440,
+    "trial": 1,
+    "variant": "compositor",
+    "taskMs": 2426,
+    "fps": 49.881531363028294
+  },
+  {
+    "width": 1440,
+    "trial": 1,
+    "variant": "baseline",
+    "taskMs": 2451,
+    "fps": 47.98940923383905
+  },
+  {
+    "width": 390,
+    "trial": 2,
+    "variant": "compositor",
+    "taskMs": 134,
+    "fps": 29.955067398929504
+  },
+  {
+    "width": 390,
+    "trial": 2,
+    "variant": "baseline",
+    "taskMs": 135,
+    "fps": 29.965040785740666
+  },
+  {
+    "width": 390,
+    "trial": 2,
+    "variant": "candidate",
+    "taskMs": 128,
+    "fps": 29.945100648782677
+  },
+  {
+    "width": 1440,
+    "trial": 2,
+    "variant": "compositor",
+    "taskMs": 2418,
+    "fps": 51.93734542456719
+  },
+  {
+    "width": 1440,
+    "trial": 2,
+    "variant": "baseline",
+    "taskMs": 2339,
+    "fps": 55.431455282569125
+  },
+  {
+    "width": 1440,
+    "trial": 2,
+    "variant": "candidate",
+    "taskMs": 2438,
+    "fps": 52.64248704663213
+  }
+]
