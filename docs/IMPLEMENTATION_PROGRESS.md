@@ -1,3 +1,7 @@
+# Cosmic Immersion checkpoints
+
+Source branch `base-02-galaxy` at `b87a9eca16b2d48fe046495fcf10707a5f2657ea`, clean at inspection. Base 01 remains on main at `9fd7906b27f632ba6722e5277437a94d36aca02e`. A clean Node 24 install, type check and production build succeeded. The attached 49.44 s Android recording (720 × 1648 video pixels) showed a desktop-style masthead, four worlds in a row, a side-by-side project dialog and multiple visible destinations. Its zoom and CSS viewport cannot be recovered from frames alone. The actual 390 CSS px baseline uses a stacked hero and compact map. Both original portrait hashes and the isolated RGBA comparisons matched. See [remeasured Origin and lab data](evidence/immersion/baseline/). The supplied cyan face reference informed asymmetric edge dispersion and light falloff. Neither supplied visual is distributed here.
+
 # Development checkpoints
 Branch: `base-02-galaxy`. Current checkout identity: `git log -1 --format='%H %s'`. The commit containing a checkpoint identifies its contents. Base 01 is `9fd7906b27f632ba6722e5277437a94d36aca02e` on main.
 
