@@ -581,7 +581,9 @@ dialog::backdrop {
 }
 
 /* Origin keeps the action and the portrait in the same opening scene. */
-#origin .dust-lane { background: #95c4e3; opacity: .54; }
+@supports (mask-mode: luminance) {
+  #origin .dust-lane { background: #95c4e3; opacity: .54; }
+}
 #origin .hero-inner { min-height: clamp(490px, 78svh, 850px); }
 #origin .portrait, #origin .origin-atmosphere { height: 88%; }
 @media (max-width:640px) {
