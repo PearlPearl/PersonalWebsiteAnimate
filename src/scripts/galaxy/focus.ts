@@ -26,7 +26,7 @@ export function focusRenderer(engine: Engine, state: Settings) {
     art.dataset.world = world;
     image.src =
       "/galaxy/planets/" +
-      (el?.dataset.record === "asteroid" ? "layers" : world) +
+      world +
       ".webp";
     lastQuality = engine.quality;
     if (

@@ -76,3 +76,9 @@
   #object-window[data-mission] .focus-copy { max-width: 56ch; margin: auto; }
   .mission-orbit a { font-size: .8rem; }
 }
+#object-window[data-mission] .focus-art[data-kind="asteroid"]::after {
+  content: ""; position: absolute; top: 31%; right: 1%;
+  width: 8%; aspect-ratio: 1.25; transform: rotate(-19deg);
+  clip-path: polygon(10% 27%,55% 2%,91% 25%,100% 59%,76% 92%,31% 100%,0 65%);
+  background: linear-gradient(134deg,#c1ad95 15%,#87796c 27%,#4f4d50 53%,#25232a 64%);
+}

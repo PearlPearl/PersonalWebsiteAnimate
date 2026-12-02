@@ -114,3 +114,5 @@ The handoff commit after the phase milestones records the final validation, fixe
 Specification integrity: all 38 numbered sections, SHA-256 `1461a0e85ba7e9668afae298e93a6ff87df1b0152df0cafa705d043a3dab1cfa`. Built HTML contained 77 distinct IDs. A static audit resolved all 144 link/resource references that target an internal ID or local file, with the public GitHub URL handled as an external link.
 
 Base 02.3 phase B placed the four source records on fixed discovery planes and introduced a project-only world stage. Next wire the existing navigation and renderer, then inspect the paired captures.
+
+Base 02.3 phase C retained the original router and WebGL context. The focused project owns a stable ring of technology links, keeps its world for moon and note selection, and restores the discovery scroll position. Both builds passed the desktop, phone and landscape record walks. Next inspect the contact sheets, address concrete blockers and run paired measurements and full verification.

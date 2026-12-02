@@ -27,6 +27,21 @@ export function choreograph(
       height: 0,
     }),
   );
+  // Load at most one visible overview sheet at a time. Pointer and keyboard
+  // intent take precedence over the first world discovered by scrolling.
+  const visibleWorlds = new Set<Element>();
+  let preferred: Element | null = null;
+  const worldObserver = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (entry.intersectionRatio >= 0.4) visibleWorlds.add(entry.target);
+      else visibleWorlds.delete(entry.target);
+    }
+  }, {threshold: [0, 0.4]});
+  for (const b of bodies) worldObserver.observe(b.node);
+  for (const event of ["pointerover", "focusin"])
+    system.addEventListener(event, e => {
+      preferred = (e.target as Element).closest(".planet-anchor")?.querySelector(".planet-orbit") ?? null;
+    });
   const bounds = new ResizeObserver((entries) => {
     for (const entry of entries) {
       const body = bodies.find((b) => b.node === entry.target);
@@ -53,10 +68,10 @@ export function choreograph(
       state.motion === "static"
         ? 0
         : time * (state.motion === "calm" ? 0.32 : 1);
+    const featured = preferred && visibleWorlds.has(preferred) ? preferred : visibleWorlds.values().next().value;
     bodies.forEach((b, i) => {
-      const destination = location.hash.slice(1);
       const rich =
-        destination === "projects" &&
+        b.node === featured &&
         quality !== "eco" &&
         state.motion !== "static";
       if (rich && !b.requested) {
@@ -126,8 +141,28 @@ export function choreograph(
   );
   elements.forEach((el) => reveals.observe(el));
   const art = document.querySelector<HTMLElement>(".focus-art")!;
-  document.addEventListener("galaxy:navigate", () => {
+  let lastWorld: string | undefined;
+  let returning: HTMLElement | null = null;
+  function stopTravel() {
     gsap.killTweensOf(art);
+    gsap.set(art, {clearProps: "transform"});
+    if (returning) {
+      gsap.killTweensOf(returning);
+      gsap.set(returning, {clearProps: "transform"});
+      returning = null;
+    }
+  }
+  document.addEventListener("galaxy:navigate", () => {
+    const preceding = lastWorld;
+    const world = art.dataset.world;
+    lastWorld = world;
+    stopTravel();
+    if (preceding && !world && location.hash === "#projects" && state.motion === "cinematic") {
+      returning = system.querySelector<HTMLElement>('.planet-orbit[data-world="' + preceding + '"]');
+      if (returning) gsap.fromTo(returning, {scale: 1.09}, {scale: 1, duration: .48, clearProps: "transform"});
+    }
+    // Reading another record on the same planet should keep the world in place.
+    if (preceding && world === preceding) return;
     if (
       state.motion !== "cinematic" ||
       engine.quality === "eco" ||
@@ -135,7 +170,6 @@ export function choreograph(
     )
       return;
     gsap.set(art, { clearProps: "transform" });
-    const world = art.dataset.world;
     const source =
       world &&
       document.querySelector<HTMLElement>(
@@ -172,13 +206,16 @@ export function choreograph(
         scale: 1,
         x: 0,
         y: 0,
-        duration: 0.9,
+        duration: 0.72,
         ease: "power3.out",
         clearProps: "transform",
       },
     );
   });
+  window.addEventListener("resize", stopTravel);
+  document.addEventListener("visibilitychange", () => { if (document.hidden) stopTravel(); });
   changes.addEventListener("change", () => {
+    stopTravel();
     if (state.motion !== "cinematic") {
       gsap.killTweensOf([...elements, art]);
       gsap.set([...elements, art], { clearProps: "opacity,transform" });

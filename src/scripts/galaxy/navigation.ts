@@ -57,6 +57,32 @@ export function navigateUniverse(
     top: "origin",
   };
   let atlasReturn: string | null = null;
+  let overviewY: number | null = null;
+  const satellites = focus.querySelector<HTMLElement>(".mission-orbit")!;
+  function mission(el?: HTMLElement) {
+    const world = el?.dataset.world;
+    if (!world) {
+      delete focus.dataset.mission;
+      satellites.hidden = true;
+      return;
+    }
+    focus.dataset.mission = world;
+    if (satellites.dataset.world !== world) {
+      const planet = entries.get("project-" + world)!.el;
+      satellites.replaceChildren(...Array.from(planet.querySelectorAll<HTMLAnchorElement>(".moon-link"), link => {
+        const anchor = document.createElement("a");
+        anchor.href = link.hash;
+        anchor.textContent = link.textContent.trim();
+        return anchor;
+      }));
+      satellites.dataset.world = world;
+    }
+    for (const link of satellites.querySelectorAll("a")) {
+      if (link.hash === "#" + el.id) link.setAttribute("aria-current", "page");
+      else link.removeAttribute("aria-current");
+    }
+    satellites.hidden = false;
+  }
   function measure() {
     yPositions = sections.map((el) => el.getBoundingClientRect().top + scrollY);
   }
@@ -110,7 +136,7 @@ export function navigateUniverse(
     const item = state.object ? entries.get(state.object) : null;
     if (item) {
       item.parent.append(item.el);
-      onSelect(null);
+      if (!keepDetail) onSelect(null);
     }
     if (focus.open && !keepDetail) focus.close();
     if (atlas.open) {
@@ -139,14 +165,18 @@ export function navigateUniverse(
     }
     const previous = state.region,
       wasOpen = overlay;
-    if (!wasOpen) state.restore = trigger ?? null;
+    if (!wasOpen) {
+      state.restore = trigger ?? null;
+      overviewY = trigger?.closest("#projects") && item?.el.dataset.world ? scrollY : null;
+    }
     if (id === "atlas")
-      atlasReturn = state.object ?? history.state?.object ?? null;
+      atlasReturn = intent === "history" ? history.state?.object ?? state.object : state.object;
     const returnTarget = state.restore;
     state.token++;
     state.intent = intent;
     state.target = id;
     closeObjects(Boolean(item));
+    mission(item?.el);
     if (dest) current(dest.id);
     if (intent === "direct" && location.hash !== "#" + id)
       history.pushState(
@@ -162,7 +192,12 @@ export function navigateUniverse(
       atlas.showModal();
     } else {
       const section = document.getElementById(state.region)!;
-      if (!wasOpen || previous !== state.region || intent === "history") {
+      const returningToSystem = wasOpen && !item && id === "projects" && overviewY !== null;
+      if (returningToSystem) {
+        window.scrollTo({top: overviewY!, behavior: "instant"});
+        lastScroll = scrollY;
+      } else if (!(item?.el.dataset.world && overviewY !== null) &&
+                 (!wasOpen || previous !== state.region || intent === "history")) {
         section.scrollIntoView({ behavior: "instant", block: "start" });
         lastScroll = scrollY;
       }
