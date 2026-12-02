@@ -1,0 +1,101 @@
+{
+  "browser": "156.0.8078.79",
+  "viewport": "390x844 DPR1",
+  "cpu": 4,
+  "network": "1.6 Mbps down / 100 ms latency",
+  "initial": {
+    "lcp": 660,
+    "cls": 0.09784526842867729,
+    "quality": "eco",
+    "requests": [
+      {
+        "file": "/_astro/index.DGTsEVWg.css",
+        "encoded": 6656,
+        "raw": 21711
+      },
+      {
+        "file": "/art/portrait-still.webp",
+        "encoded": 207130,
+        "raw": 207130
+      },
+      {
+        "file": "/_astro/index.astro_astro_type_script_index_0_lang.oWLS891F.js",
+        "encoded": 37252,
+        "raw": 93330
+      },
+      {
+        "file": "/galaxy/galaxy-mobile.webp",
+        "encoded": 12392,
+        "raw": 12392
+      },
+      {
+        "file": "/_astro/space-grotesk-latin-wght-normal.BhU9QXUp.woff2",
+        "encoded": 22288,
+        "raw": 22288
+      },
+      {
+        "file": "/_astro/instrument-serif-latin-400-normal.DnYpCC2O.woff2",
+        "encoded": 21032,
+        "raw": 21032
+      },
+      {
+        "file": "/_astro/instrument-serif-latin-400-italic.DKMiL14s.woff2",
+        "encoded": 22128,
+        "raw": 22128
+      },
+      {
+        "file": "/galaxy/planets/routes-small.webp",
+        "encoded": 10596,
+        "raw": 10596
+      },
+      {
+        "file": "/galaxy/planets/layers-small.webp",
+        "encoded": 10810,
+        "raw": 10810
+      },
+      {
+        "file": "/galaxy/planets/flight-small.webp",
+        "encoded": 9100,
+        "raw": 9100
+      },
+      {
+        "file": "/galaxy/planets/signal-small.webp",
+        "encoded": 11652,
+        "raw": 11652
+      },
+      {
+        "file": "/art/sculpture.webp",
+        "encoded": 133620,
+        "raw": 133620
+      },
+      {
+        "file": "/favicon.svg",
+        "encoded": 167,
+        "raw": 184
+      }
+    ]
+  },
+  "eventTimingsMs": [
+    128,
+    128,
+    128,
+    72,
+    72,
+    144,
+    136,
+    136,
+    136,
+    112,
+    64
+  ],
+  "longTasksMs": [
+    117,
+    62,
+    70,
+    78,
+    50,
+    102,
+    158,
+    56
+  ]
+}

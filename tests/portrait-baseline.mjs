@@ -16,7 +16,7 @@ const { chromium } = require(process.env.PLAYWRIGHT_PACKAGE || "playwright");
 const repo = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const capture = process.argv.includes("--capture");
 const evidence = join(repo, "docs/evidence");
-const reportName = capture ? "base01" : "galaxy";
+const reportName = capture ? "base01" : "immersion/cosmic";
 const dist = resolve(process.env.DIST_DIR || join(repo, "dist"));
 if (capture) {
   assert.ok(

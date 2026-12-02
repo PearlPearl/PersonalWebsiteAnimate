@@ -5,6 +5,7 @@ export function initializeField(
   hero: HTMLElement,
   portrait: HTMLElement,
   motionEnabled: () => boolean,
+  onInput: (x: number, y: number, w: number, h: number, mode: Mode) => void,
 ) {
   const canvas = portrait.querySelector("canvas")!;
   const ctx = canvas.getContext("2d");
@@ -121,6 +122,7 @@ export function initializeField(
     cancelAnimationFrame(frame);
     frame = 0;
     px = py = -999;
+    onInput(px, py, portraitWidth, portraitHeight, mode);
     paintPortrait(false);
     schedule();
   }
@@ -129,11 +131,13 @@ export function initializeField(
     const rect = portrait.getBoundingClientRect();
     px = e.clientX - rect.left;
     py = e.clientY - rect.top;
+    onInput(px, py, portraitWidth, portraitHeight, mode);
     moving = true;
     schedule();
   }
   function leave() {
     px = py = -999;
+    onInput(px, py, portraitWidth, portraitHeight, mode);
     moving = true;
     schedule();
   }
@@ -157,6 +161,7 @@ export function initializeField(
       if (motionEnabled()) {
         px = portraitWidth * 0.5;
         py = portraitHeight * 0.52;
+        onInput(px, py, portraitWidth, portraitHeight, mode);
         moving = true;
         schedule();
         window.setTimeout(leave, 380);

@@ -9,6 +9,7 @@ export type Camera = { x: number; y: number; zoom: number };
 export function startUniverse(canvas: HTMLCanvasElement, state: Settings) {
   const ctx = canvas.getContext("2d", { alpha: true });
   const nebula = document.querySelector<HTMLElement>(".nebula-layer")!;
+  const gas = document.querySelector<HTMLElement>(".gas-layer")!;
   const camera: Camera = { x: 14, y: 51, zoom: 1 };
   const pointer = { x: 0, y: 0 };
   let tx = 0,
@@ -73,9 +74,9 @@ export function startUniverse(canvas: HTMLCanvasElement, state: Settings) {
         const s = stars[i],
           x = s.x * size,
           y = s.y * tileHeight;
-        const radius = (0.24 + s.size * 0.94) * (z === 3 ? 0.9 : 1);
+        const radius = (0.24 + s.size * 0.94) * (z === 3 ? 1.35 : .92);
         brush.globalAlpha = 0.23 + 0.6 * s.light;
-        brush.fillStyle = s.warm ? "#f7d5ab" : z === 2 ? "#afcfff" : "#ebf3ff";
+        brush.fillStyle = s.warm ? "#edcfab" : z === 3 ? "#8cbfcf" : z === 2 ? "#afcfff" : "#ebf3ff";
         brush.beginPath();
         brush.arc(x, y, radius, 0, 2 * Math.PI);
         brush.fill();
@@ -120,7 +121,7 @@ export function startUniverse(canvas: HTMLCanvasElement, state: Settings) {
           ) - w;
         const y0 =
           wrap(
-            t * k * 0.5 - camera.y * k * 1.8 + (still ? 0 : pointer.y * k * 4),
+            t * k * (z % 2 ? -0.4 : 0.7) - camera.y * k * 1.8 + (still ? 0 : pointer.y * k * 4),
             h,
           ) - h;
         ctx.globalAlpha =
@@ -152,6 +153,9 @@ export function startUniverse(canvas: HTMLCanvasElement, state: Settings) {
       "px,0) scale(" +
       (1.06 + (camera.zoom - 1) * 0.18) +
       ")";
+    const drift = clock * (state.motion === "calm" ? .28 : 1);
+    gas.style.transform = "translate3d(" + (Math.sin(drift * .035) * 12 + (14-camera.x)*.27).toFixed(1) +
+      "px," + (Math.sin(drift * .021) * 8 + (51-camera.y)*.2).toFixed(1) + "px,0) scale(1.12)";
     for (const update of subscribers) update(clock, quality);
   }
   function sample(delta: number) {

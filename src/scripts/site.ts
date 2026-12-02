@@ -1,3 +1,4 @@
+import { originDust } from "./galaxy/origin-dust";
 import { initializeField } from "./field";
 import { settings } from "./galaxy/settings";
 import { startUniverse } from "./galaxy/engine";
@@ -11,6 +12,7 @@ const updateFace = initializeField(
   document.querySelector(".hero")!,
   document.querySelector("#portrait")!,
   () => state.motion !== "static",
+  originDust(engine, state),
 );
 document
   .querySelector("#settings-open")!
