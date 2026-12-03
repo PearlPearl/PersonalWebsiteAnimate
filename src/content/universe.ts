@@ -77,12 +77,25 @@ export function slug(value: string) {
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-|-$/g, "");
 }
-const aliases: Record<string, string[]> = {
-  "ASP.NET Core MVC": ["ASP.NET Core"],
-  "REST integrations": ["REST APIs"],
-  "stored procedures": ["Stored procedures"],
-  "reporting datasets": ["SQL Server"],
+type Evidence = { skillId: string; projectId: string; relation: "Exact stack" | "Related stack" | "Project detail"; explanation: string; title: string };
+const related: Record<string,string> = {"ASP.NET Core MVC":"ASP.NET Core","REST integrations":"REST APIs"};
+const details: Record<string,[string,string]> = {
+  "reporting datasets":["signal","The dashboard queries return multiple reporting datasets."],
+  logging:["routes","The portal migration included logging."],
+  auditing:["routes","The portal migration included audit trails."]
 };
+function connections(name:string): Evidence[] {
+  return planets.flatMap((p): Evidence[] => {
+    const stack = p.stack.find(t=>t.toLowerCase() === name.toLowerCase());
+    const alias = related[name];
+    const detail = details[name];
+    const edge = {skillId:"star-"+slug(name),projectId:p.id,title:p.title};
+    if(stack) return [{...edge,relation:"Exact stack",explanation:name==="stored procedures" ? "The dashboard uses SQL Server stored procedures to return reporting datasets." : stack+" appears in the project stack."}];
+    if(alias && p.stack.some(t=>t===alias)) return [{...edge,relation:"Related stack",explanation:"The project lists "+alias+" in its stack."}];
+    if(detail?.[0]===p.art) return [{...edge,relation:"Project detail",explanation:detail[1]}];
+    return [];
+  });
+}
 export const constellations = expertise.map(([category, list]) => ({
   category,
   stars: list
@@ -97,11 +110,7 @@ export const constellations = expertise.map(([category, list]) => ({
     .map((name) => ({
       name,
       id: "star-" + slug(name),
-      projects: planets.filter(
-        (p) =>
-          p.stack.some((t) => t === name || aliases[name]?.includes(t)) ||
-          (["logging", "auditing"].includes(name) && p.art === "routes"),
-      ),
+      projects: connections(name),
     })),
 }));
 export const milestones = [

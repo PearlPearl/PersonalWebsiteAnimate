@@ -1,0 +1,23 @@
+#skills .constellations { gap: clamp(22px,4vw,64px) 4%; }
+#skills .cluster-map { align-self: start; }
+#skills .star-chart { background: none; }
+#skills .star-chart polyline { stroke: #8faecb94; stroke-width: .5; }
+#skills .cluster-map:focus-within polyline { stroke: #e1f2ff; }
+#skills .star-chart a:focus-visible span, #skills .star-chart a:hover span { text-decoration: underline; text-underline-offset: .24em; }
+@media(min-width:901px) {
+  #skills .cluster-map:nth-child(2) { margin-top: 3.4rem; }
+  #skills .cluster-map:nth-child(4) { margin-left: 12%; }
+}
+.skill-fragment { width: min(100%, 260px); height: 160px; fill: #c2dfef; }
+.skill-fragment polyline { fill: none; stroke: #889eb8; stroke-width: .45; }
+.skill-fragment .inspected { fill: white; stroke: #b8e5ff77; stroke-width: 2; }
+#object-window[data-skill] .world-stage { display:none; }
+#object-window[data-skill] .focus-layout { display:block; }
+#object-window[data-skill] .record { display:flow-root; }
+#object-window[data-skill] .skill-fragment { float:left; width:32%; height:240px; margin:0 5% 1rem 0; }
+#object-window[data-skill] .record > div, #object-window[data-skill] .return { overflow:hidden; }
+#object-window[data-skill] .focus-tools { position:static; background:transparent; }
+@media(max-width:680px) {
+  #skills .star-chart { height: max(205px,13em); }
+  #object-window[data-skill] .skill-fragment { float:none; display:block; width:100%; height:105px; margin:0; }
+}
