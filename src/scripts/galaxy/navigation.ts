@@ -54,6 +54,9 @@ export function navigateUniverse(
     work: "projects",
     expertise: "skills",
     about: "career",
+    "waypoint-0": "career-hr",
+    "waypoint-1": "career-travel",
+    "waypoint-2": "career-workflows",
     top: "origin",
   };
   let atlasReturn: string | null = null;
@@ -62,6 +65,18 @@ export function navigateUniverse(
   let sourceStar: string | null = null;
   let starScroll: number | null = null;
   let overviewY: number | null = null;
+  type JourneyOrigin = { id: string; region: RegionId; y: number };
+  let journey: JourneyOrigin | null = null;
+  const backToJourney = document.createElement("a");
+  backToJourney.className = "text-link";
+  function originFor(id: string, y: number): JourneyOrigin | null {
+    const el = entries.get(id)?.el;
+    return el?.dataset.journey && Number.isFinite(y) && y >= 0
+      ? { id, region: el.dataset.regionId as RegionId, y } : null;
+  }
+  function openerFor(id: string) {
+    return document.querySelector<HTMLAnchorElement>('.trajectory a[href="#' + id + '"],.events a[href="#' + id + '"]');
+  }
   const satellites = focus.querySelector<HTMLElement>(".mission-orbit")!;
   function mission(el?: HTMLElement) {
     const world = el?.dataset.world;
@@ -170,6 +185,16 @@ export function navigateUniverse(
     const prior = state.object && entries.get(state.object)?.el;
     const saved = history.state;
     const storedStar = saved?.sourceStar;
+    const returning = journey && id === journey.region ? journey : null;
+    if (intent === "history") {
+      journey = originFor(saved?.journey?.id, saved?.journey?.y);
+      if (journey && journey.region !== saved?.journey?.region) journey = null;
+    }
+    if (item?.el.dataset.journey) {
+      journey = originFor(id, journey?.region === dest?.id ? journey!.y :
+        wasDiscoveryTrigger() ? scrollY : document.getElementById(dest!.id)!.getBoundingClientRect().top + scrollY);
+    } else if (!(item?.el.dataset.world || item?.el.dataset.record === "star" || id === "atlas")) journey = null;
+    function wasDiscoveryTrigger() { return trigger?.closest(".trajectory,.events"); }
     if (intent === "history") {
       sourceStar = entries.get(storedStar)?.el.dataset.record === "star" ? storedStar : null;
       starScroll = Number.isFinite(saved?.starScroll) ? saved.starScroll : null;
@@ -186,6 +211,8 @@ export function navigateUniverse(
       atlasReturn = intent === "history" ? history.state?.object ?? state.object : state.object;
     if (item?.el.dataset.record === "star" && !state.restore)
       state.restore = document.querySelector<HTMLAnchorElement>('.star-chart a[href="#' + id + '"]');
+    if (journey) state.restore = openerFor(journey.id);
+    if (returning) state.restore = openerFor(returning.id);
     const returnTarget = state.restore;
     state.token++;
     state.intent = intent;
@@ -193,6 +220,13 @@ export function navigateUniverse(
     closeObjects(Boolean(item));
     mission(item?.el);
     backToStar.remove();
+    backToJourney.remove();
+    focus.toggleAttribute("data-journey", Boolean(item?.el.dataset.journey));
+    if (journey && item && !item.el.dataset.journey && !(item.el.dataset.world && sourceStar)) {
+      backToJourney.href = "#" + journey.id;
+      backToJourney.textContent = "Return to " + entries.get(journey.id)!.el.querySelector("h3")!.textContent;
+      item.el.append(backToJourney);
+    }
     focus.toggleAttribute("data-skill", item?.el.dataset.record === "star");
     if (item?.el.dataset.world && sourceStar) {
       backToStar.href = "#" + sourceStar;
@@ -202,7 +236,7 @@ export function navigateUniverse(
     if (dest) current(dest.id);
     if (intent === "direct" && location.hash !== "#" + id)
       history.pushState(
-        { region: state.region, object: id === "atlas" ? atlasReturn : null, sourceStar, starScroll },
+        { region: state.region, object: id === "atlas" ? atlasReturn : null, sourceStar, starScroll, journey },
         "",
         "#" + id,
       );
@@ -215,7 +249,10 @@ export function navigateUniverse(
     } else {
       const section = document.getElementById(state.region)!;
       const returningToSystem = wasOpen && !item && id === "projects" && overviewY !== null;
-      if (id === "skills" && wasOpen && starScroll !== null) {
+      if (returning) {
+        window.scrollTo({top:returning.y, behavior:"instant"});
+        lastScroll = scrollY;
+      } else if (id === "skills" && wasOpen && starScroll !== null) {
         window.scrollTo({top:starScroll,behavior:"instant"});
         lastScroll=scrollY;
         starScroll=null;
@@ -270,8 +307,8 @@ export function navigateUniverse(
     const home = opener?.closest<HTMLElement>("[data-region]");
     const target = atlas.open
       ? (atlasReturn ?? state.region)
-      : (sourceStar && focus.dataset.mission ? sourceStar : home?.id ?? state.region);
-    history.replaceState({ region: state.region, sourceStar, starScroll }, "", "#" + target);
+      : (sourceStar && focus.dataset.mission ? sourceStar : journey && journey.id !== state.object ? journey.id : home?.id ?? state.region);
+    history.replaceState({ region: state.region, sourceStar, starScroll, journey }, "", "#" + target);
     go(target, "direct");
     if (home?.id === target && opener?.isConnected)
       opener.focus({ preventScroll: true });
@@ -370,7 +407,8 @@ export function navigateUniverse(
   }
   window.addEventListener("popstate", restore);
   window.addEventListener("hashchange", () => {
-    if (state.target !== location.hash.slice(1)) restore();
+    const hash = location.hash.slice(1);
+    if (state.target !== (aliases[hash] || hash)) restore();
   });
   document.addEventListener("visibilitychange", () => {
     state.phase = document.hidden

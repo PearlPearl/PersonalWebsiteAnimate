@@ -163,6 +163,7 @@ export function choreograph(
     }
     // Reading another record on the same planet should keep the world in place.
     if (preceding && world === preceding) return;
+    if (document.querySelector("#object-window[data-journey]")) return;
     if (
       state.motion !== "cinematic" ||
       engine.quality === "eco" ||

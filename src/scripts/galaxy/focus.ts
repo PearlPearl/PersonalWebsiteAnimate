@@ -56,7 +56,7 @@ export function focusRenderer(engine: Engine, state: Settings) {
     }
   }
   engine.subscribe((time, quality) => {
-    if (!record || document.hidden) return;
+    if (!record?.dataset.world || document.hidden) return;
     if (quality !== lastQuality && record.dataset.world) {
       void select(record);
       return;
