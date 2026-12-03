@@ -1,0 +1,57 @@
+{
+  "visits": 100,
+  "ms": 120936,
+  "contexts": 1,
+  "skillOnlyContexts": 0,
+  "errors": [],
+  "samples": [
+    {
+      "visits": 1,
+      "ms": 329,
+      "heap": 4323284,
+      "documents": 3,
+      "nodes": 2463,
+      "jsEventListeners": 89
+    },
+    {
+      "visits": 18,
+      "ms": 20957,
+      "heap": 4441416,
+      "documents": 3,
+      "nodes": 2463,
+      "jsEventListeners": 89
+    },
+    {
+      "visits": 35,
+      "ms": 40356,
+      "heap": 4488392,
+      "documents": 3,
+      "nodes": 2463,
+      "jsEventListeners": 89
+    },
+    {
+      "visits": 51,
+      "ms": 61000,
+      "heap": 4531680,
+      "documents": 3,
+      "nodes": 2463,
+      "jsEventListeners": 89
+    },
+    {
+      "visits": 67,
+      "ms": 80370,
+      "heap": 4547640,
+      "documents": 5,
+      "nodes": 2471,
+      "jsEventListeners": 89
+    },
+    {
+      "visits": 84,
+      "ms": 101153,
+      "heap": 4556744,
+      "documents": 3,
+      "nodes": 2463,
+      "jsEventListeners": 89
+    }
+  ]
+}

@@ -68,3 +68,10 @@ The opt-in drone uses small inline vector geometry, metallic gradients and a cya
 ## Base 02.3 · Planetary Immersion
 
 Scenes keeps the existing project, moon and note articles as the only professional records. The project dialog reuses the focused canvas and image. Navigation derives its three stationary orbit links from the selected parent article, updates aria-current, remembers the overview scroll offset and retains its existing history and focus controller. Choreography requests one visible spin sheet at a time. The same-world moon path updates the existing renderer. Its two-second draw-cadence sample reduces resolution when throughput falls below 19 draws/s and restores it above 28. The existing DPR caps and two-texture cache still apply.
+
+
+## Base 02.4 · Cosmic Intelligence
+
+The build derives stars from the five expertise tuples and retains the original slugs. Each edge carries the two stable IDs, title, relation and a short explanation. Stack comparisons ignore case. MVC and REST use related-stack explanations. Only the signal project documents reporting datasets. Logging and audit trails use the routes detail. All other unlinked skills remain general expertise.
+
+SVG and HTML use the same formation coordinates. CSS focus-within emphasizes the active domain, and moving focus away resets it. At compact widths relative to the font size, the same anchors reflow into a list. There are no duplicate tab stops or new animation subscribers. Star records include a local SVG fragment. The existing router moves the article into the native dialog, tracks the source star and discovery scroll position, and presents a contextual return link when visiting a project. History stores serializable IDs and positions. Project links remain usable without scripting through native anchor navigation and browser Back.

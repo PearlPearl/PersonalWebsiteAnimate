@@ -1,3 +1,7 @@
+# Base 02.4 · Cosmic Intelligence
+
+Open `/#skills`, select a star and follow a documented project connection. The mission includes a return link to that star. For a private phone preview, create a Codespace on `base-02-4-cosmic-intelligence`, run `npm ci && npm run build && npm run preview -- --host 0.0.0.0 --port 4321` and open port 4321 with Private visibility. Use `npm run dev` for local development. [Owner review](docs/INTELLIGENCE_REVIEW.md)
+
 # Base 02.3 · Planetary Immersion
 
 Select a project in the planetary system, follow a labelled moon, or open the engineering note. Previous and Next travel between worlds. Escape closes the mission and restores the overview. [Desktop comparison](docs/evidence/planetary/desktop-comparison.jpg) · [Phone comparison](docs/evidence/planetary/phone-comparison.jpg) · [Interaction recording](docs/evidence/planetary/candidate/exploration.mp4) · [Review notes](docs/PLANETARY_REVIEW.md)
