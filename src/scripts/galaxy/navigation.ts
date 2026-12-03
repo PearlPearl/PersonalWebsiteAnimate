@@ -184,6 +184,8 @@ export function navigateUniverse(
     }
     if (id === "atlas")
       atlasReturn = intent === "history" ? history.state?.object ?? state.object : state.object;
+    if (item?.el.dataset.record === "star" && !state.restore)
+      state.restore = document.querySelector<HTMLAnchorElement>('.star-chart a[href="#' + id + '"]');
     const returnTarget = state.restore;
     state.token++;
     state.intent = intent;
