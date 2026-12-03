@@ -90,3 +90,12 @@
   #object-window[data-mission] .world-stage { align-self: start; margin-top: 12px; }
   #object-window[data-mission] .focus-art { width: min(82%, 67svh); }
 }
+/* Keep enlarged satellite labels and mission headings inside narrow viewports. */
+#object-window[data-mission] .mission-orbit a {
+  width: max-content;
+  max-width: 38%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-align: center;
+}
+#object-window[data-mission] .record { overflow-wrap: anywhere; }
