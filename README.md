@@ -1,3 +1,7 @@
+# Base 02.5 · Cosmic Journey
+
+Open `/#career` to inspect the three career stages or `/#achievements` to explore the two documented contributions. Follow the project and skill links inside a record, then use its contextual return link. Build and preview locally with `npm ci && npm run build && npm run preview`. [Owner review and evidence](docs/JOURNEY_REVIEW.md)
+
 # Base 02.4 · Cosmic Intelligence
 
 Open `/#skills`, select a star and follow a documented project connection. The mission includes a return link to that star. For a private phone preview, create a Codespace on `base-02-4-cosmic-intelligence`, run `npm ci && npm run build && npm run preview -- --host 0.0.0.0 --port 4321` and open port 4321 with Private visibility. Use `npm run dev` for local development. [Owner review](docs/INTELLIGENCE_REVIEW.md)

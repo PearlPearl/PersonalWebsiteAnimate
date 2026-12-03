@@ -1,0 +1,131 @@
+{
+  "cycles": 100,
+  "settings": [
+    {
+      "quality": "auto",
+      "motion": "cinematic"
+    },
+    {
+      "quality": "auto",
+      "motion": "calm"
+    },
+    {
+      "quality": "auto",
+      "motion": "static"
+    },
+    {
+      "quality": "eco",
+      "motion": "cinematic"
+    },
+    {
+      "quality": "eco",
+      "motion": "calm"
+    },
+    {
+      "quality": "eco",
+      "motion": "static"
+    },
+    {
+      "quality": "balanced",
+      "motion": "cinematic"
+    },
+    {
+      "quality": "balanced",
+      "motion": "calm"
+    },
+    {
+      "quality": "balanced",
+      "motion": "static"
+    },
+    {
+      "quality": "ultra",
+      "motion": "cinematic"
+    },
+    {
+      "quality": "ultra",
+      "motion": "calm"
+    },
+    {
+      "quality": "ultra",
+      "motion": "static"
+    }
+  ],
+  "samples": [
+    {
+      "cycles": 1,
+      "ms": 562,
+      "heap": 4357932,
+      "documents": 3,
+      "nodes": 2623,
+      "jsEventListeners": 89
+    },
+    {
+      "cycles": 20,
+      "ms": 7592,
+      "heap": 4507652,
+      "documents": 3,
+      "nodes": 2623,
+      "jsEventListeners": 89
+    },
+    {
+      "cycles": 40,
+      "ms": 14977,
+      "heap": 4567864,
+      "documents": 3,
+      "nodes": 2623,
+      "jsEventListeners": 89
+    },
+    {
+      "cycles": 60,
+      "ms": 22088,
+      "heap": 4593740,
+      "documents": 3,
+      "nodes": 2623,
+      "jsEventListeners": 89
+    },
+    {
+      "cycles": 80,
+      "ms": 29079,
+      "heap": 4629384,
+      "documents": 1,
+      "nodes": 2615,
+      "jsEventListeners": 89
+    },
+    {
+      "cycles": 100,
+      "ms": 36276,
+      "heap": 4652216,
+      "documents": 5,
+      "nodes": 2631,
+      "jsEventListeners": 89
+    }
+  ],
+  "errors": [],
+  "browserRequests": [
+    "/favicon.svg",
+    "/favicon.svg",
+    "/favicon.svg",
+    "/favicon.svg",
+    "/favicon.svg",
+    "/favicon.svg",
+    "/favicon.svg",
+    "/favicon.svg",
+    "/favicon.svg",
+    "/favicon.svg",
+    "/favicon.svg",
+    "/favicon.svg",
+    "/favicon.svg",
+    "/favicon.svg",
+    "/favicon.svg",
+    "/favicon.svg",
+    "/favicon.svg",
+    "/favicon.svg",
+    "/favicon.svg",
+    "/favicon.svg",
+    "/favicon.svg",
+    "/favicon.svg",
+    "/favicon.svg"
+  ],
+  "serverTransfers": [],
+  "contexts": 1
+}

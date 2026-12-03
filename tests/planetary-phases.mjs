@@ -80,6 +80,7 @@ try {
       await measure("event",()=>p.locator('.events a[href="#event-signal"]').click());
       await measure("event project",()=>link("project-signal").click(),900);
       await measure("event return",()=>version ? link("event-signal").click() : p.goBack());
+      await measure("settled event",()=>p.waitForSelector("#object-window #event-signal"));
     } else {
       await measure("discovery",()=>p.locator('#origin a[href="#projects"]').first().click(),900);
       await measure("approach",()=>p.locator(".planet-anchor").first().click(),900);
@@ -104,7 +105,7 @@ try {
     assert.equal(hidden.planet.draws,0);
     if (journey) {
       assert.equal(hidden.sky.draws,0);
-      for (const phase of phases.filter(r=>["waypoint","event","skill travel","event return"].includes(r.name))) {
+      for (const phase of phases.filter(r=>["waypoint","event","skill travel","settled event"].includes(r.name))) {
         assert.equal(phase.transfer,0,phase.name+" requested assets");
         assert.equal(phase.planet.draws,0,phase.name+" rendered a world");
       }
