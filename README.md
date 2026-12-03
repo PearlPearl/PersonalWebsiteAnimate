@@ -1,8 +1,20 @@
+# Base 02.3 · Planetary Immersion
+
+Select a project in the planetary system, follow a labelled moon, or open the engineering note. Previous and Next travel between worlds. Escape closes the mission and restores the overview. [Desktop comparison](docs/evidence/planetary/desktop-comparison.jpg) · [Phone comparison](docs/evidence/planetary/phone-comparison.jpg) · [Interaction recording](docs/evidence/planetary/candidate/exploration.mp4) · [Review notes](docs/PLANETARY_REVIEW.md)
+
+For a private preview, create a Codespace **on base-02-3-planetary-immersion**. Run the commands below and open port 4321 with Private visibility. Visit `/#projects`. For development run `npm run dev`.
+
+```sh
+npm ci
+npm run build
+npm run preview -- --host 0.0.0.0 --port 4321
+```
+
 # Vedha · Galaxy — A Personal Universe
 
 Base 02.2 — Cosmic Identity is the Origin refinement branch of Vedha’s engineering portfolio. Enter through the source-sampled stardust portrait, select a project planet, follow its technology moons, or use the galaxy map to go directly to a destination. The seven regions work with native scrolling. The project records, career narrative, skills and verified GitHub link are present in the rendered HTML.
 
-## Run the development branch
+## Run the historical identity branch
 
 Use Node.js 22.12 or later and npm. From the repository root:
 

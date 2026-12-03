@@ -1,0 +1,22 @@
+[
+  {
+    "width": 390,
+    "height": 844,
+    "dpr": 2,
+    "eligible": 11888,
+    "drawn": 11343,
+    "unique": 11343,
+    "outside": 0,
+    "signature": "bef17020217e436546d1de9c8bcd7e3040b691f72826603ce6f09a42023e0207"
+  },
+  {
+    "width": 1440,
+    "height": 900,
+    "dpr": 1,
+    "eligible": 22198,
+    "drawn": 21176,
+    "unique": 21176,
+    "outside": 0,
+    "signature": "01ee16a7f250e3d52d2ca898ae57dde8512faa2f1c25606be48104e592e854cc"
+  }
+]

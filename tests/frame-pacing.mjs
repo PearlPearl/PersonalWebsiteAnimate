@@ -33,6 +33,7 @@ try {
     await page.waitForSelector("#portrait.ready");
     await page.waitForTimeout(900);
     for (let trial = 1; trial <= 3; trial++) {
+      if (process.env.LAB_TRIAL && Number(process.env.LAB_TRIAL) !== trial) continue;
       await page.mouse.move(16 + trial, 20);
       await page.evaluate(() => {
         window.paintTimes = [];

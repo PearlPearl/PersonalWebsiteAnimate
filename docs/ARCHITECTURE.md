@@ -63,3 +63,8 @@ The engine owns at most one WebGL context, used by focused objects. Its two-entr
 ## Optional drone
 
 The opt-in drone uses small inline vector geometry, metallic gradients and a cyan optic. It has independent disabled, idle, following, observing, guiding, resting and suspended states. A change to region, object, graphics pressure, motion or document visibility updates its state. Two bounded timers settle its movement. Its 44 px link occupies ordinary header layout and points to the next region. It needs no network requests, model or backend.
+
+
+## Base 02.3 · Planetary Immersion
+
+Scenes keeps the existing project, moon and note articles as the only professional records. The project dialog reuses the focused canvas and image. Navigation derives its three stationary orbit links from the selected parent article, updates aria-current, remembers the overview scroll offset and retains its existing history and focus controller. Choreography requests one visible spin sheet at a time. The same-world moon path updates the existing renderer. Its two-second draw-cadence sample reduces resolution when throughput falls below 19 draws/s and restores it above 28. The existing DPR caps and two-texture cache still apply.

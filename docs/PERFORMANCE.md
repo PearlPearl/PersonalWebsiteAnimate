@@ -103,3 +103,44 @@ The focused renderer used Chromium's software WebGL path. Ten repeated scene vis
 ## Remaining measurement limits
 
 Physical Android/iOS testing, battery drain, sustained thermal behavior, hardware GPU timings, prolonged memory soak, and field INP require additional environments or user traffic. Validate the near-budget throttled CLS on representative physical devices before a release decision. The automated workflow can be rerun with the commands in TEST_REPORT.md.
+
+
+## Base 02.3 · Planetary Immersion
+
+Matched production fixtures, Chromium 156.0.8078.79, DPR 1. Three trials per cold/warm condition alternated baseline and candidate order. Throttled mobile used 4× CPU, 100 ms latency and 1.6 Mbps downstream. Values are medians with ranges. The page labs and soak compare 4fb01d2 with 46565d1. Final phase traces compare the same baseline with aeecd97 after the CSS wrapping and Eco return fixes.
+
+| Metric | Base 02.2 | Base 02.3 |
+| --- | ---: | ---: |
+| 1440px cold lcp | 584 (420–676) | 480 (384–640) |
+| 1440px cold transfer | 553474 (553474–553474) | 555098 (555098–555098) |
+| 1440px cold mainThreadTaskMs | 292 (268–311) | 323 (311–397) |
+| 1440px warm lcp | 304 (212–320) | 328 (284–408) |
+| 1440px warm transfer | 8652 (8652–8652) | 8649 (8649–8649) |
+| 1440px warm mainThreadTaskMs | 302 (253–303) | 300 (236–312) |
+| 390px cold lcp | 384 (340–424) | 376 (336–444) |
+| 390px cold transfer | 513718 (513718–513718) | 515342 (515342–515342) |
+| 390px cold mainThreadTaskMs | 233 (193–247) | 184 (150–258) |
+| 390px warm lcp | 140 (124–188) | 164 (140–172) |
+| 390px warm transfer | 8652 (8652–8652) | 8649 (8649–8649) |
+| 390px warm mainThreadTaskMs | 204 (184–266) | 209 (192–235) |
+| Initial JS gzip, B | 39813.0 (39813–39813) | 40346.0 (40346–40346) |
+| Throttled LCP, ms | 1000 (960–1048) | 1028 (920–1048) |
+| Throttled CLS | 0 (0–0.001265464468222717) | 0 (0–0) |
+| Maximum inherited journey event, ms | 152 (136–200) | 152 (144–168) |
+| eco sky draws/s | 30 (30–30) | 30 (30–30) |
+| balanced sky draws/s | 49.5 (47.2–56.4) | 49.1 (45.6–51.6) |
+| ultra sky draws/s | 46.9 (46.1–48.3) | 49.6 (48.7–59.3) |
+| 390px approach max event, ms | 128 (112–128) | 128 (120–168) |
+| 390px moon max event, ms | 56 (40–56) | 48 (48–56) |
+| 390px departure max event, ms | 80 (80–80) | 88 (88–104) |
+| 390px rapid navigation max event, ms | 96 (56–104) | 80 (72–96) |
+| 1440px approach max event, ms | 120 (112–136) | 128 (128–176) |
+| 1440px moon max event, ms | 96 (96–112) | 96 (96–112) |
+| 1440px departure max event, ms | 80 (80–96) | 104 (88–112) |
+| 1440px rapid navigation max event, ms | 96 (96–104) | 104 (96–120) |
+
+The final conservative deferred bound is 1,699,743 B. Initial JS, transfer, LCP, CLS and deferred size met the tighter budgets. Warm mobile LCP rose 24 ms (+17%) and desktop cold task time rose 31 ms (+11%). The changes add the mission styles and visible-world observer at startup. The three short lab samples cannot isolate their separate contributions. The higher graphics tiers fell short of sustained 60 on software graphics.
+
+The candidate soak recorded 58 visits in 135.6 seconds, one context, zero browser errors and 89 listeners at the last sample. Base 02.2 recorded 58 visits in 128.0 seconds and one context. Individual phase traces report incremental network requests/bytes, long tasks, task time, heap and actual sky/planet draws alongside rAF percentiles. Hidden phases recorded zero planet draws. A throttled departure reached 240 ms before removing the Eco return tween. Consult the final phase ranges above for residual misses of the 200 ms engineering target. No field INP or hardware qualification has been established.
+
+[Baseline raw runs](evidence/planetary/baseline/) · [Candidate raw runs](evidence/planetary/candidate/)

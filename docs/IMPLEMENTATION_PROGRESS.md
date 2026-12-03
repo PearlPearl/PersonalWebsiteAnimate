@@ -116,3 +116,8 @@ Specification integrity: all 38 numbered sections, SHA-256 `1461a0e85ba7e9668afa
 Base 02.3 phase B placed the four source records on fixed discovery planes and introduced a project-only world stage. Next wire the existing navigation and renderer, then inspect the paired captures.
 
 Base 02.3 phase C retained the original router and WebGL context. The focused project owns a stable ring of technology links, keeps its world for moon and note selection, and restores the discovery scroll position. Both builds passed the desktop, phone and landscape record walks. Next inspect the contact sheets, address concrete blockers and run paired measurements and full verification.
+
+
+## Base 02.3 · Planetary Immersion
+
+Completed phases A–E from source 4fb01d2. Remote checkpoint 3178b34 contained discovery and mission navigation. Local checkpoint 46565d1 added the bounded landscape/readability refinement and adaptive rendering. 6685210 resolved enlarged phone text overflow. Final application aeecd97 skips the decorative return tween on Eco. The full regression and paired lab matrix are preserved alongside the final targeted mobile and flight checks. Next action is owner review on the private branch preview. [Review](PLANETARY_REVIEW.md)

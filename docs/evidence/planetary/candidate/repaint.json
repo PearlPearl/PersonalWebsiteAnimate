@@ -1,0 +1,16 @@
+[
+  {
+    "dpr": 1.25,
+    "firstClearedFraction": 0.20875675376132555,
+    "changedInside": 27561,
+    "changedOutside": 0,
+    "returnMean": 0.11991028295376122
+  },
+  {
+    "dpr": 2,
+    "firstClearedFraction": 0.2079154082735308,
+    "changedInside": 64258,
+    "changedOutside": 0,
+    "returnMean": 0.2185634056967111
+  }
+]

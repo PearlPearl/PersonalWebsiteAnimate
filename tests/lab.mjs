@@ -15,6 +15,7 @@ const report = {
 };
 try {
   for (let trial = 1; trial <= 3; trial++) {
+      if (process.env.LAB_TRIAL && Number(process.env.LAB_TRIAL) !== trial) continue;
     for (const [width, height] of [
       [1440, 900],
       [390, 844],

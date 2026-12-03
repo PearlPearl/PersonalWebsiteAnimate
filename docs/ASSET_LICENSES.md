@@ -22,3 +22,8 @@
 | Astro and GSAP | Existing npm dependencies. Consult the exact versions and upstream license texts in the lockfile and installed packages for redistribution terms. |
 
 The production gallery loads local artwork without external font, image, AI or analytics calls. Private source briefs, reference videos, the full original photograph and original-generation intermediates are outside the repository. No separate permission to redistribute a person's likeness is implied by these provenance notes.
+
+
+## Base 02.3 · Planetary Immersion
+
+All artwork, textures, galaxy plates, fonts and spin sheets come from the preceding branch. The new JPEG and MP4 evidence captures local production builds. No new runtime assets or external dependencies were introduced.

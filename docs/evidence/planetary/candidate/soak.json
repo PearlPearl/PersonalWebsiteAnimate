@@ -1,0 +1,106 @@
+{
+  "browser": "156.0.8078.79",
+  "viewport": "1440x900 DPR1",
+  "quality": "balanced",
+  "motion": "cinematic",
+  "durationSeconds": 135.647967296,
+  "projectAndMoonVisits": 58,
+  "contexts": 1,
+  "errors": [],
+  "device": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver-5.0.0)",
+  "processesStart": [
+    {
+      "type": "renderer",
+      "id": 53816,
+      "cpuSeconds": 0.01
+    },
+    {
+      "type": "renderer",
+      "id": 53825,
+      "cpuSeconds": 0.34
+    },
+    {
+      "type": "renderer",
+      "id": 53805,
+      "cpuSeconds": 0.57
+    },
+    {
+      "type": "GPU",
+      "id": 53756,
+      "cpuSeconds": 0.07
+    }
+  ],
+  "processesEnd": [
+    {
+      "type": "renderer",
+      "id": 53816,
+      "cpuSeconds": 0.01
+    },
+    {
+      "type": "renderer",
+      "id": 53825,
+      "cpuSeconds": 131.37
+    },
+    {
+      "type": "renderer",
+      "id": 53805,
+      "cpuSeconds": 0.7
+    },
+    {
+      "type": "GPU",
+      "id": 53756,
+      "cpuSeconds": 129.84
+    }
+  ],
+  "samples": [
+    {
+      "seconds": 3,
+      "visits": 1,
+      "jsHeap": 4936188,
+      "domNodes": 2186,
+      "listeners": 89
+    },
+    {
+      "seconds": 22,
+      "visits": 9,
+      "jsHeap": 5135412,
+      "domNodes": 2208,
+      "listeners": 89
+    },
+    {
+      "seconds": 40,
+      "visits": 17,
+      "jsHeap": 5156288,
+      "domNodes": 2214,
+      "listeners": 89
+    },
+    {
+      "seconds": 61,
+      "visits": 26,
+      "jsHeap": 5228272,
+      "domNodes": 2214,
+      "listeners": 89
+    },
+    {
+      "seconds": 82,
+      "visits": 35,
+      "jsHeap": 5262180,
+      "domNodes": 2214,
+      "listeners": 89
+    },
+    {
+      "seconds": 101,
+      "visits": 43,
+      "jsHeap": 5278684,
+      "domNodes": 2214,
+      "listeners": 89
+    },
+    {
+      "seconds": 122,
+      "visits": 52,
+      "jsHeap": 5282820,
+      "domNodes": 2214,
+      "listeners": 89
+    }
+  ]
+}

@@ -43,6 +43,15 @@ try {
           origin.style.marginBottom = delta - Math.round(delta) + "px";
         });
       }
+      if (size === "mobile" && id === "skills") {
+        // Base 02.2's Projects section ended on a .84375 CSS-pixel phase.
+        // Match rasterization below the changed section, retaining every reference.
+        await page.locator("#projects").evaluate(section => {
+          const end = section.getBoundingClientRect().bottom + scrollY;
+          const delta = .84375 - end % 1;
+          section.style.marginBottom = delta - Math.round(delta) + "px";
+        });
+      }
       await page.goto(host.url + "#" + id);
       await page.waitForSelector("html.js #portrait.ready", {
         state: "attached",

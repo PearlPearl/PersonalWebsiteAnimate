@@ -1,0 +1,116 @@
+[
+  {
+    "width": 1440,
+    "height": 900,
+    "seen": [
+      {
+        "id": "project-routes",
+        "moons": [
+          "#moon-routes-angular",
+          "#moon-routes-asp-net-core",
+          "#moon-routes-sql-server"
+        ]
+      },
+      {
+        "id": "project-layers",
+        "moons": [
+          "#moon-layers-csharp",
+          "#moon-layers-net-10",
+          "#moon-layers-mongodb"
+        ]
+      },
+      {
+        "id": "project-flight",
+        "moons": [
+          "#moon-flight-angular",
+          "#moon-flight-typescript",
+          "#moon-flight-rest-apis"
+        ]
+      },
+      {
+        "id": "project-signal",
+        "moons": [
+          "#moon-signal-sql-server",
+          "#moon-signal-t-sql",
+          "#moon-signal-stored-procedures"
+        ]
+      }
+    ]
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "seen": [
+      {
+        "id": "project-routes",
+        "moons": [
+          "#moon-routes-angular",
+          "#moon-routes-asp-net-core",
+          "#moon-routes-sql-server"
+        ]
+      },
+      {
+        "id": "project-layers",
+        "moons": [
+          "#moon-layers-csharp",
+          "#moon-layers-net-10",
+          "#moon-layers-mongodb"
+        ]
+      },
+      {
+        "id": "project-flight",
+        "moons": [
+          "#moon-flight-angular",
+          "#moon-flight-typescript",
+          "#moon-flight-rest-apis"
+        ]
+      },
+      {
+        "id": "project-signal",
+        "moons": [
+          "#moon-signal-sql-server",
+          "#moon-signal-t-sql",
+          "#moon-signal-stored-procedures"
+        ]
+      }
+    ]
+  },
+  {
+    "width": 844,
+    "height": 390,
+    "seen": [
+      {
+        "id": "project-routes",
+        "moons": [
+          "#moon-routes-angular",
+          "#moon-routes-asp-net-core",
+          "#moon-routes-sql-server"
+        ]
+      },
+      {
+        "id": "project-layers",
+        "moons": [
+          "#moon-layers-csharp",
+          "#moon-layers-net-10",
+          "#moon-layers-mongodb"
+        ]
+      },
+      {
+        "id": "project-flight",
+        "moons": [
+          "#moon-flight-angular",
+          "#moon-flight-typescript",
+          "#moon-flight-rest-apis"
+        ]
+      },
+      {
+        "id": "project-signal",
+        "moons": [
+          "#moon-signal-sql-server",
+          "#moon-signal-t-sql",
+          "#moon-signal-stored-procedures"
+        ]
+      }
+    ]
+  }
+]
