@@ -1,0 +1,25 @@
+.trajectory h3 a, .journey-steps a, .journey-edges a {
+  display:inline-flex; align-items:center; min-height:44px;
+  text-decoration:underline; text-decoration-thickness:1px;
+  text-underline-offset:.2em; text-decoration-color:#9c8c71;
+}
+.trajectory h3 a { color:inherit; }
+.trajectory .waypoint-leg { pointer-events:none; top:22px; }
+.trajectory .waypoint { top:15.5px; }
+.events .event-summary, .journey-edges span {display:block; color:var(--muted); line-height:1.55;}
+.events .event-summary {margin-top:.45rem; font-size:1rem;}
+#object-window[data-journey] .world-stage {display:none;}
+#object-window[data-journey] .focus-layout {display:block;}
+#object-window[data-journey] .record {max-width:62ch; margin-inline:auto;}
+.journey-fragment {width:10rem; height:3rem; fill:#efd1a0;}
+.journey-fragment path {fill:none; stroke:#b8a083;}
+.journey-edges {padding:0;list-style:none;}
+.journey-steps {display:flex; flex-wrap:wrap; gap:0 1.5rem;}
+.event-art {display:block;width:5rem;aspect-ratio:1;background:radial-gradient(ellipse,#fff 1%,#f4c98b 5%,#d7aa7838 15%,transparent 65%);}
+[data-journey="signal"] .event-art {background:radial-gradient(ellipse, #dcf8ff 2%, transparent 8% 24%,#859fb873 32%,transparent 45%);transform:rotate(-20deg) scaleY(.7);}
+@media(prefers-reduced-motion:no-preference) {
+  html[data-motion="cinematic"]:not([data-quality="eco"],[data-hidden]) #career[data-nearby] li:focus-within .waypoint-leg path {
+    stroke-dasharray:1; animation:journey-trail .48s ease-out;
+  }
+}
+@keyframes journey-trail { from {stroke-dashoffset:1;} to {stroke-dashoffset:0;} }

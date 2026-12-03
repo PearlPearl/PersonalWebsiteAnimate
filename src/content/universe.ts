@@ -135,3 +135,31 @@ export const ideas = {
     "LifeHub is a personal product concept I’m exploring. It brings work, daily tasks, and financial habits into one calm, mobile-first routine.",
 };
 export const github = "https://github.com/PearlPearl";
+
+// Each destination is named explicitly. Resolve its label from canonical records
+// during the Astro build so a removed project or star cannot leave a dead link.
+function journeyEdge(id: string, evidence: string) {
+  const title = planets.find(p => p.id === id)?.title ??
+    constellations.flatMap(group => group.stars).find(s => s.id === id)?.name;
+  if (!title || !evidence.trim()) throw new Error("Invalid journey evidence for " + id);
+  return {id, title, evidence};
+}
+export const journeyStages = [
+  {id: "career-hr", ...milestones[0], edges: []},
+  {id: "career-travel", ...milestones[1], edges: [
+    journeyEdge("project-routes", "The portal migration connects booking interfaces and request protection."),
+    journeyEdge("star-logging", "The migration included logging."),
+    journeyEdge("star-auditing", "The migration included audit trails."),
+  ]},
+  {id: "career-workflows", ...milestones[2], edges: [
+    journeyEdge("project-flight", "Fares, passengers and tickets are grouped in the booking flow."),
+    journeyEdge("project-signal", "SQL queries supply the operational reports."),
+  ]},
+];
+export const journeyEvents = ["layers","signal"].map(art => {
+  const project = planets.find(p => p.art === art);
+  if (!project) throw new Error("Missing contribution project " + art);
+  const skills = constellations.flatMap(group => group.stars).filter(star =>
+    star.projects.some(edge => edge.projectId === project.id && edge.relation === "Exact stack"));
+  return {...project, edges: skills.map(star => journeyEdge(star.id, star.name + " appears in the project stack."))};
+});
