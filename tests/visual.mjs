@@ -8,7 +8,7 @@ const browser = await chromium.launch({
   executablePath: process.env.CHROMIUM_PATH,
 });
 const capture = process.argv.includes("--capture");
-await mkdir("docs/evidence/intelligence/candidate/reviewed", { recursive: true });
+await mkdir("docs/evidence/journey/reviewed", { recursive: true });
 await mkdir("test-results", { recursive: true });
 try {
   for (const [size, width, height] of [
@@ -52,6 +52,15 @@ try {
           section.style.marginBottom = delta - Math.round(delta) + "px";
         });
       }
+      if (size === "mobile" && id === "unknown") {
+        // Base 02.4 ends Achievements at 4780.1875px in this normalized fixture.
+        // Match only its fractional raster phase for unchanged downstream views.
+        await page.locator("#achievements").evaluate(section => {
+          const end = section.getBoundingClientRect().bottom + scrollY;
+          const delta = .1875 - end % 1;
+          section.style.marginBottom = delta - Math.round(delta) + "px";
+        });
+      }
       await page.goto(host.url + "#" + id);
       await page.waitForSelector("html.js #portrait.ready", {
         state: "attached",
@@ -62,10 +71,10 @@ try {
       const screenshot = await page.screenshot({ type: "jpeg", quality: 78 }),
         name = size + "-" + id + ".jpg",
         file =
-          (id === "skills" || id === "star-csharp" ? "docs/evidence/intelligence/candidate/reviewed/" : planetary ? "docs/evidence/planetary/candidate/reviewed/" : id === "origin"
+          (id === "career" || id === "achievements" ? "docs/evidence/journey/reviewed/" : id === "skills" || id === "star-csharp" ? "docs/evidence/intelligence/candidate/reviewed/" : planetary ? "docs/evidence/planetary/candidate/reviewed/" : id === "origin"
             ? "docs/evidence/identity/reviewed/"
             : "docs/evidence/immersion/reviewed/") + name;
-      if (capture && (id === "skills" || id === "star-csharp")) {
+      if (capture && (id === "career" || id === "achievements")) {
         await writeFile(file, screenshot);
         continue;
       }
@@ -109,7 +118,7 @@ try {
   }
   console.log(
     capture
-      ? "Captured four Skills views and checked eighteen existing references."
+      ? "Captured four Journey views and checked eighteen existing references."
       : "22 visual regressions passed.",
   );
 } finally {

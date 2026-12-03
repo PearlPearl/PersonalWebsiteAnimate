@@ -103,6 +103,7 @@ export function navigateUniverse(
     satellites.hidden = false;
   }
   function measure() {
+    document.querySelector(".trajectory li:focus-within .waypoint-leg path")?.getAnimations().forEach(a => a.cancel());
     yPositions = sections.map((el) => el.getBoundingClientRect().top + scrollY);
   }
   const observer = new ResizeObserver(measure);
@@ -192,9 +193,8 @@ export function navigateUniverse(
     }
     if (item?.el.dataset.journey) {
       journey = originFor(id, journey?.region === dest?.id ? journey!.y :
-        wasDiscoveryTrigger() ? scrollY : document.getElementById(dest!.id)!.getBoundingClientRect().top + scrollY);
+        trigger?.closest(".trajectory,.events") ? scrollY : document.getElementById(dest!.id)!.getBoundingClientRect().top + scrollY);
     } else if (!(item?.el.dataset.world || item?.el.dataset.record === "star" || id === "atlas")) journey = null;
-    function wasDiscoveryTrigger() { return trigger?.closest(".trajectory,.events"); }
     if (intent === "history") {
       sourceStar = entries.get(storedStar)?.el.dataset.record === "star" ? storedStar : null;
       starScroll = Number.isFinite(saved?.starScroll) ? saved.starScroll : null;

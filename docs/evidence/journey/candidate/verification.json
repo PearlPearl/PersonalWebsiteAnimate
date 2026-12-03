@@ -1,0 +1,231 @@
+{
+  "layouts": [
+    {
+      "width": 320,
+      "height": 844,
+      "dpr": 2,
+      "zoom": 1,
+      "delta": 0.011562347412109375
+    },
+    {
+      "width": 320,
+      "height": 844,
+      "dpr": 2,
+      "zoom": 2,
+      "delta": 0.011562347412109375
+    },
+    {
+      "width": 360,
+      "height": 844,
+      "dpr": 1.25,
+      "zoom": 1,
+      "delta": 0.00547027587890625
+    },
+    {
+      "width": 360,
+      "height": 844,
+      "dpr": 1.25,
+      "zoom": 2,
+      "delta": 0.00547027587890625
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "dpr": 2,
+      "zoom": 1,
+      "delta": 0.013750076293945312
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "dpr": 2,
+      "zoom": 2,
+      "delta": 0.013750076293945312
+    },
+    {
+      "width": 412,
+      "height": 844,
+      "dpr": 2,
+      "zoom": 1,
+      "delta": 0.009220123291015625
+    },
+    {
+      "width": 412,
+      "height": 844,
+      "dpr": 2,
+      "zoom": 2,
+      "delta": 0.009220123291015625
+    },
+    {
+      "width": 430,
+      "height": 844,
+      "dpr": 2,
+      "zoom": 1,
+      "delta": 0.008281707763671875
+    },
+    {
+      "width": 430,
+      "height": 844,
+      "dpr": 2,
+      "zoom": 2,
+      "delta": 0.008281707763671875
+    },
+    {
+      "width": 768,
+      "height": 844,
+      "dpr": 1,
+      "zoom": 1,
+      "delta": 0.00250244140625
+    },
+    {
+      "width": 768,
+      "height": 844,
+      "dpr": 1,
+      "zoom": 2,
+      "delta": 0.00250244140625
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "dpr": 1,
+      "zoom": 1,
+      "delta": 0.0072021484375
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "dpr": 1,
+      "zoom": 2,
+      "delta": 0.0072021484375
+    },
+    {
+      "width": 980,
+      "height": 1920,
+      "dpr": 1,
+      "zoom": 1,
+      "delta": 0.012969970703125
+    },
+    {
+      "width": 980,
+      "height": 1920,
+      "dpr": 1,
+      "zoom": 2,
+      "delta": 0.012969970703125
+    },
+    {
+      "width": 1024,
+      "height": 900,
+      "dpr": 1,
+      "zoom": 1,
+      "delta": 0.0028076171875
+    },
+    {
+      "width": 1024,
+      "height": 900,
+      "dpr": 1,
+      "zoom": 2,
+      "delta": 0.0028076171875
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "dpr": 1,
+      "zoom": 1,
+      "delta": 0.0140380859375
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "dpr": 1,
+      "zoom": 2,
+      "delta": 0.0140380859375
+    },
+    {
+      "width": 1920,
+      "height": 900,
+      "dpr": 1,
+      "zoom": 1,
+      "delta": 0.0106201171875
+    },
+    {
+      "width": 1920,
+      "height": 900,
+      "dpr": 1,
+      "zoom": 2,
+      "delta": 0.0106201171875
+    }
+  ],
+  "scans": [
+    {
+      "id": "career",
+      "width": 390,
+      "violations": []
+    },
+    {
+      "id": "achievements",
+      "width": 390,
+      "violations": []
+    },
+    {
+      "id": "career-hr",
+      "width": 390,
+      "violations": []
+    },
+    {
+      "id": "career-travel",
+      "width": 390,
+      "violations": []
+    },
+    {
+      "id": "career-workflows",
+      "width": 390,
+      "violations": []
+    },
+    {
+      "id": "event-layers",
+      "width": 390,
+      "violations": []
+    },
+    {
+      "id": "event-signal",
+      "width": 390,
+      "violations": []
+    },
+    {
+      "id": "career",
+      "width": 1440,
+      "violations": []
+    },
+    {
+      "id": "achievements",
+      "width": 1440,
+      "violations": []
+    },
+    {
+      "id": "career-hr",
+      "width": 1440,
+      "violations": []
+    },
+    {
+      "id": "career-travel",
+      "width": 1440,
+      "violations": []
+    },
+    {
+      "id": "career-workflows",
+      "width": 1440,
+      "violations": []
+    },
+    {
+      "id": "event-layers",
+      "width": 1440,
+      "violations": []
+    },
+    {
+      "id": "event-signal",
+      "width": 1440,
+      "violations": []
+    }
+  ],
+  "errors": []
+}

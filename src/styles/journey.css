@@ -23,3 +23,12 @@
   }
 }
 @keyframes journey-trail { from {stroke-dashoffset:1;} to {stroke-dashoffset:0;} }
+#achievements h2, .events a > span:last-child, #object-window[data-journey] .focus-copy {
+  min-width:0; overflow-wrap:anywhere;
+}
+#object-window[data-journey] .journey-fragment {max-width:100%;}
+#object-window[data-journey] .record > a {display:inline-flex;align-items:center;min-height:44px;}
+@media(max-width:680px) {
+  .events a:nth-child(2) {max-width:92%;}
+  #achievements h2 {font-size:clamp(2.3rem,11vw,3.5rem);}
+}

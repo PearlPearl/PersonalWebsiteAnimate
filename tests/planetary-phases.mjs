@@ -4,14 +4,16 @@ import { resolve } from "node:path";
 import { chromium } from "playwright";
 import { serveBuild } from "./support/build-server.mjs";
 
+// The same production tracer records both the inherited flight and Journey suites.
+const journey = process.argv.includes("--journey");
 const base=process.env.BASELINE_DIST;
-if(!base) throw Error("Set BASELINE_DIST to the Base 02.2 production build.");
+if(!base) throw Error("Set BASELINE_DIST to the comparison production build.");
 const hosts=await Promise.all([base,"dist"].map(path=>serveBuild(resolve(path))));
 const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH,args:["--enable-unsafe-swiftshader"]});
 try {
   for(let trial=1;trial<=3;trial++) for(const width of [390,1440]) for(const version of (trial%2?[0,1]:[1,0])) {
     const label=version?"candidate":"baseline",host=hosts[version];
-    const dir="docs/evidence/planetary/"+label;
+    const dir=journey ? "docs/evidence/journey/"+label+"/travel" : "docs/evidence/planetary/"+label;
     await mkdir(dir,{recursive:true});
     const p=await browser.newPage({viewport:{width,height:width===390?844:900},deviceScaleFactor:1});
     await p.addInitScript(width=>{
@@ -57,15 +59,38 @@ try {
       },start);
       phases.push({name,...data,taskMs:Math.round(((await cpu())-before)*1000)});
     }
-    await measure("discovery",()=>p.locator('#origin a[href="#projects"]').first().click(),900);
-    await measure("approach",()=>p.locator(".planet-anchor").first().click(),900);
-    await measure("focused idle",()=>Promise.resolve(),1500);
-    await measure("moon",()=>p.locator("#object-window .moon-link").first().click());
-    await measure("departure",()=>p.keyboard.press("Escape"));
-    await measure("rapid navigation",async()=>{
-      await p.locator(".planet-anchor").last().click();
-      await p.evaluate(()=>{for(let i=0;i<3;i++)document.querySelector("#object-window .record-nav a:last-child").click()});
-    });
+    if (journey) {
+      const link = id => p.locator('#object-window a[href="#'+id+'"]').first();
+      await measure("discovery",()=>p.goto(host.url+"#career"));
+      if (version) {
+        await measure("waypoint",()=>p.locator('.trajectory a[href="#career-travel"]').click());
+        await measure("skill travel",()=>link("star-logging").click());
+        await measure("project travel",()=>link("project-routes").click(),900);
+        await measure("contextual return",async()=>{
+          await link("star-logging").click();
+          await link("career-travel").click();
+        });
+        await measure("rapid switching",()=>p.evaluate(()=>{
+          for(const id of ["career-hr","career-travel","career-workflows"])
+            document.querySelector('#object-window a[href="#'+id+'"]').click();
+        }));
+        await p.keyboard.press("Escape");
+      }
+      await p.goto(host.url+"#achievements");
+      await measure("event",()=>p.locator('.events a[href="#event-signal"]').click());
+      await measure("event project",()=>link("project-signal").click(),900);
+      await measure("event return",()=>version ? link("event-signal").click() : p.goBack());
+    } else {
+      await measure("discovery",()=>p.locator('#origin a[href="#projects"]').first().click(),900);
+      await measure("approach",()=>p.locator(".planet-anchor").first().click(),900);
+      await measure("focused idle",()=>Promise.resolve(),1500);
+      await measure("moon",()=>p.locator("#object-window .moon-link").first().click());
+      await measure("departure",()=>p.keyboard.press("Escape"));
+      await measure("rapid navigation",async()=>{
+        await p.locator(".planet-anchor").last().click();
+        await p.evaluate(()=>{for(let i=0;i<3;i++)document.querySelector("#object-window .record-nav a:last-child").click()});
+      });
+    }
     await p.evaluate(()=>{
       Object.defineProperty(document,"hidden",{configurable:true,value:true});
       document.dispatchEvent(new Event("visibilitychange"));
@@ -75,7 +100,15 @@ try {
       await p.evaluate(()=>{delete document.hidden;document.dispatchEvent(new Event("visibilitychange"))});
       await p.keyboard.press("Escape");await p.goto(host.url+"#career");
     });
-    assert.equal(phases.find(r=>r.name==="hidden").planet.draws,0);
+    const hidden = phases.find(r=>r.name==="hidden");
+    assert.equal(hidden.planet.draws,0);
+    if (journey) {
+      assert.equal(hidden.sky.draws,0);
+      for (const phase of phases.filter(r=>["waypoint","event","skill travel","event return"].includes(r.name))) {
+        assert.equal(phase.transfer,0,phase.name+" requested assets");
+        assert.equal(phase.planet.draws,0,phase.name+" rendered a world");
+      }
+    }
     await writeFile(dir+"/phases-"+width+"-"+trial+".json",JSON.stringify({trial,width,browser:browser.version(),phases},null,2)+"\n");
     await p.close();
   }
