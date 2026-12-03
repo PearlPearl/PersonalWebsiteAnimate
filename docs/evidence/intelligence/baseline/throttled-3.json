@@ -1,0 +1,193 @@
+{
+  "browser": "156.0.8078.79",
+  "viewport": "390x844 DPR1",
+  "cpu": 4,
+  "network": "1.6 Mbps down / 100 ms latency",
+  "initial": {
+    "lcp": 1000,
+    "cls": 0,
+    "quality": "eco",
+    "requests": [
+      {
+        "file": "/_astro/instrument-serif-latin-400-normal.DnYpCC2O.woff2",
+        "encoded": 21032,
+        "raw": 21032
+      },
+      {
+        "file": "/_astro/instrument-serif-latin-400-italic.DKMiL14s.woff2",
+        "encoded": 22128,
+        "raw": 22128
+      },
+      {
+        "file": "/_astro/index.kKqGWUJY.css",
+        "encoded": 10318,
+        "raw": 37592
+      },
+      {
+        "file": "/art/portrait-still.webp",
+        "encoded": 207130,
+        "raw": 207130
+      },
+      {
+        "file": "/_astro/index.astro_astro_type_script_index_0_lang.bv4lAmw_.js",
+        "encoded": 40346,
+        "raw": 101374
+      },
+      {
+        "file": "/galaxy/galaxy-mobile.webp",
+        "encoded": 12392,
+        "raw": 12392
+      },
+      {
+        "file": "/_astro/space-grotesk-latin-wght-normal.BhU9QXUp.woff2",
+        "encoded": 22288,
+        "raw": 22288
+      },
+      {
+        "file": "/galaxy/origin-dust.webp",
+        "encoded": 15194,
+        "raw": 15194
+      },
+      {
+        "file": "/galaxy/planets/routes-distant.webp",
+        "encoded": 4572,
+        "raw": 4572
+      },
+      {
+        "file": "/galaxy/planets/layers-distant.webp",
+        "encoded": 4410,
+        "raw": 4410
+      },
+      {
+        "file": "/galaxy/planets/flight-distant.webp",
+        "encoded": 4344,
+        "raw": 4344
+      },
+      {
+        "file": "/galaxy/planets/signal-distant.webp",
+        "encoded": 4592,
+        "raw": 4592
+      },
+      {
+        "file": "/art/sculpture.webp",
+        "encoded": 133620,
+        "raw": 133620
+      },
+      {
+        "file": "/favicon.svg",
+        "encoded": 167,
+        "raw": 184
+      }
+    ]
+  },
+  "eventTimingsMs": [
+    128,
+    128,
+    128,
+    112,
+    112,
+    112,
+    96,
+    96,
+    96,
+    64,
+    40
+  ],
+  "eventDetails": [
+    {
+      "name": "pointerdown",
+      "id": 5901,
+      "target": "#atlas",
+      "duration": 128,
+      "delay": 9.299999999813735,
+      "processing": 3.8999999999068677
+    },
+    {
+      "name": "pointerup",
+      "id": 5901,
+      "target": "#atlas",
+      "duration": 128,
+      "delay": 14.699999999720603,
+      "processing": 0.20000000018626451
+    },
+    {
+      "name": "click",
+      "id": 5901,
+      "target": "#atlas",
+      "duration": 128,
+      "delay": 22,
+      "processing": 56.799999999813735
+    },
+    {
+      "name": "pointerdown",
+      "id": 5908,
+      "target": "#projects",
+      "duration": 112,
+      "delay": 12.200000000186265,
+      "processing": 1.6999999997206032
+    },
+    {
+      "name": "pointerup",
+      "id": 5908,
+      "target": "#projects",
+      "duration": 112,
+      "delay": 13.700000000186265,
+      "processing": 0.5
+    },
+    {
+      "name": "click",
+      "id": 5908,
+      "target": "#projects",
+      "duration": 112,
+      "delay": 22.700000000186265,
+      "processing": 47.799999999813735
+    },
+    {
+      "name": "pointerdown",
+      "id": 5915,
+      "target": "#project-flight",
+      "duration": 96,
+      "delay": 13.200000000186265,
+      "processing": 1.1000000000931323
+    },
+    {
+      "name": "pointerup",
+      "id": 5915,
+      "target": "#project-flight",
+      "duration": 96,
+      "delay": 16,
+      "processing": 0
+    },
+    {
+      "name": "click",
+      "id": 5915,
+      "target": "#project-flight",
+      "duration": 96,
+      "delay": 25.800000000279397,
+      "processing": 28.5
+    },
+    {
+      "name": "keydown",
+      "id": 5922,
+      "target": "#atlas",
+      "duration": 64,
+      "delay": 9.199999999720603,
+      "processing": 28.600000000093132
+    },
+    {
+      "name": "keyup",
+      "id": 5922,
+      "target": "#project-flight",
+      "duration": 40,
+      "delay": 15.5,
+      "processing": 0
+    }
+  ],
+  "longTasksMs": [
+    113,
+    95,
+    68,
+    58,
+    81
+  ]
+}

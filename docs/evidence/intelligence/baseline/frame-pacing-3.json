@@ -1,0 +1,46 @@
+{
+  "browser": "156.0.8078.79",
+  "dpr": 1,
+  "sampleMs": 3300,
+  "runs": [
+    {
+      "profile": "eco",
+      "width": 390,
+      "height": 844,
+      "trial": 3,
+      "draws": 98,
+      "fps": 29.9,
+      "p50": 33.3,
+      "p95": 33.8,
+      "p99": 58.3,
+      "over25": 96,
+      "over48": 1
+    },
+    {
+      "profile": "balanced",
+      "width": 1440,
+      "height": 900,
+      "trial": 3,
+      "draws": 180,
+      "fps": 54.4,
+      "p50": 16.7,
+      "p95": 22.9,
+      "p99": 26,
+      "over25": 3,
+      "over48": 0
+    },
+    {
+      "profile": "ultra",
+      "width": 1440,
+      "height": 900,
+      "trial": 3,
+      "draws": 197,
+      "fps": 59.6,
+      "p50": 16.7,
+      "p95": 20.7,
+      "p99": 21.6,
+      "over25": 0,
+      "over48": 0
+    }
+  ]
+}

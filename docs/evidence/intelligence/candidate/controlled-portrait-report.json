@@ -1,0 +1,209 @@
+{
+  "chromium": "156.0.8078.79",
+  "deviceScaleFactor": 1,
+  "durationMs": 3500,
+  "samples": {
+    "desktop": {
+      "cold": {
+        "requests": 15,
+        "transfer": 556537,
+        "encoded": 552037,
+        "decoded": 688701,
+        "jsTransfer": 41080,
+        "jsEncoded": 40780,
+        "jsDecoded": 102745,
+        "cacheHits": 0,
+        "frames": 210,
+        "p50": 16.699999999999818,
+        "p95": 16.799999999999727,
+        "p99": 16.800000000000182,
+        "intervalsOver25": 0,
+        "usedJSHeap": 8201730,
+        "lcp": 380,
+        "cls": 0.0016951315295058514,
+        "longTasks": 2,
+        "longestTask": 115
+      },
+      "warm": {
+        "requests": 15,
+        "transfer": 9339,
+        "encoded": 552037,
+        "decoded": 688701,
+        "jsTransfer": 0,
+        "jsEncoded": 40780,
+        "jsDecoded": 102745,
+        "cacheHits": 14,
+        "frames": 205,
+        "p50": 16.699999999999818,
+        "p95": 16.799999999999727,
+        "p99": 16.800000000000182,
+        "intervalsOver25": 1,
+        "usedJSHeap": 13416053,
+        "lcp": 324,
+        "cls": 0,
+        "longTasks": 0,
+        "longestTask": 0
+      },
+      "portrait": {
+        "bounds": {
+          "x": 720.734375,
+          "y": 137.09375,
+          "width": 510,
+          "height": 555.75
+        },
+        "settledHash": "14af88d254b93072bb06c21b6a09d94a9c167496d1f97f831d6aad10dfc6b4b3",
+        "diff": {
+          "differentChannels": 324492,
+          "correlations": [
+            0.9456972544579162,
+            0.958800221202237,
+            0.9653744303335868,
+            0.8995267282026606
+          ],
+          "meanAbsoluteDifference": 12.979906369022428
+        },
+        "firstFrame": {
+          "differentChannels": 0,
+          "correlations": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "meanAbsoluteDifference": 0
+        },
+        "repelChanged": true,
+        "attractChanged": true,
+        "effectsDiffer": true,
+        "interactionComparison": {
+          "repelToRepel": 12.145189730568486,
+          "repelToAttract": 16.963334920299054,
+          "attractToAttract": 12.988753702920016,
+          "attractToRepel": 17.040480850613626
+        },
+        "repelReturn": {
+          "differentChannels": 25374,
+          "correlations": [
+            0.9999731855240669,
+            0.9999386516829757,
+            0.9999891635830785,
+            1
+          ],
+          "meanAbsoluteDifference": 0.06310392862180844
+        },
+        "attractReturn": {
+          "differentChannels": 37541,
+          "correlations": [
+            0.9999324265299001,
+            0.9998777747074936,
+            0.9999804248929121,
+            1
+          ],
+          "meanAbsoluteDifference": 0.12642121596840175
+        }
+      },
+      "pageErrors": []
+    },
+    "mobile": {
+      "cold": {
+        "requests": 15,
+        "transfer": 516781,
+        "encoded": 512281,
+        "decoded": 648945,
+        "jsTransfer": 41080,
+        "jsEncoded": 40780,
+        "jsDecoded": 102745,
+        "cacheHits": 0,
+        "frames": 208,
+        "p50": 16.699999999999818,
+        "p95": 16.799999999999955,
+        "p99": 16.800000000000182,
+        "intervalsOver25": 2,
+        "usedJSHeap": 6415737,
+        "lcp": 328,
+        "cls": 0,
+        "longTasks": 2,
+        "longestTask": 65
+      },
+      "warm": {
+        "requests": 15,
+        "transfer": 9339,
+        "encoded": 512281,
+        "decoded": 648945,
+        "jsTransfer": 0,
+        "jsEncoded": 40780,
+        "jsDecoded": 102745,
+        "cacheHits": 14,
+        "frames": 209,
+        "p50": 16.699999999999818,
+        "p95": 16.700000000000273,
+        "p99": 16.800000000000182,
+        "intervalsOver25": 1,
+        "usedJSHeap": 7973249,
+        "lcp": 144,
+        "cls": 0,
+        "longTasks": 0,
+        "longestTask": 0
+      },
+      "portrait": {
+        "bounds": {
+          "x": 29.25,
+          "y": 146.265625,
+          "width": 331.5,
+          "height": 296.390625
+        },
+        "settledHash": "28ddb1dbb6f3c3718f98ab322c83de32de8138dac9bb102d663bf7106eef857e",
+        "diff": {
+          "differentChannels": 103215,
+          "correlations": [
+            0.948216998406884,
+            0.9425981087978209,
+            0.9716918836816932,
+            0.9319753288557103
+          ],
+          "meanAbsoluteDifference": 11.000620726147835
+        },
+        "firstFrame": {
+          "differentChannels": 0,
+          "correlations": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "meanAbsoluteDifference": 0
+        },
+        "repelChanged": true,
+        "attractChanged": true,
+        "effectsDiffer": true,
+        "interactionComparison": {
+          "repelToRepel": 10.608754273852165,
+          "repelToAttract": 18.709080409475742,
+          "attractToAttract": 11.00390497802019,
+          "attractToRepel": 19.520768886356237
+        },
+        "repelReturn": {
+          "differentChannels": 19990,
+          "correlations": [
+            0.9999723014301654,
+            0.9998327606503072,
+            0.9999682598575739,
+            0.9999997529277734
+          ],
+          "meanAbsoluteDifference": 0.11827122679908825
+        },
+        "attractReturn": {
+          "differentChannels": 29431,
+          "correlations": [
+            0.9998699819470923,
+            0.9998134679689712,
+            0.9998244250162304,
+            0.9999983883928246
+          ],
+          "meanAbsoluteDifference": 0.2279693096711169
+        }
+      },
+      "pageErrors": []
+    }
+  }
+}

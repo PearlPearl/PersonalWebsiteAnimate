@@ -1,0 +1,303 @@
+{
+  "trial": 1,
+  "width": 390,
+  "browser": "156.0.8078.79",
+  "phases": [
+    {
+      "name": "discovery",
+      "ms": 1094,
+      "sky": {
+        "draws": 32,
+        "perSecond": 29.2,
+        "p50": 33.3,
+        "p95": 35.1,
+        "p99": 53.9
+      },
+      "planet": {
+        "draws": 0,
+        "perSecond": 0,
+        "p50": null,
+        "p95": null,
+        "p99": null
+      },
+      "raf": {
+        "draws": 63,
+        "perSecond": 57.6,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 33.3
+      },
+      "eventMs": [
+        64,
+        64,
+        64
+      ],
+      "longTasks": [
+        52
+      ],
+      "transfer": 0,
+      "resources": [
+        "/favicon.svg"
+      ],
+      "heap": 6510038,
+      "taskMs": 415
+    },
+    {
+      "name": "approach",
+      "ms": 1046,
+      "sky": {
+        "draws": 30,
+        "perSecond": 28.7,
+        "p50": 33.4,
+        "p95": 35.7,
+        "p99": 59
+      },
+      "planet": {
+        "draws": 0,
+        "perSecond": 0,
+        "p50": null,
+        "p95": null,
+        "p99": null
+      },
+      "raf": {
+        "draws": 58,
+        "perSecond": 55.5,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 33.3
+      },
+      "eventMs": [
+        112,
+        112,
+        112
+      ],
+      "longTasks": [
+        60
+      ],
+      "transfer": 35112,
+      "resources": [
+        "/galaxy/planets/routes.webp",
+        "/favicon.svg"
+      ],
+      "heap": 7508328,
+      "taskMs": 372
+    },
+    {
+      "name": "focused idle",
+      "ms": 1514,
+      "sky": {
+        "draws": 45,
+        "perSecond": 29.7,
+        "p50": 33.3,
+        "p95": 34.3,
+        "p99": 34.4
+      },
+      "planet": {
+        "draws": 0,
+        "perSecond": 0,
+        "p50": null,
+        "p95": null,
+        "p99": null
+      },
+      "raf": {
+        "draws": 91,
+        "perSecond": 60.1,
+        "p50": 16.7,
+        "p95": 16.7,
+        "p99": 16.8
+      },
+      "eventMs": [],
+      "longTasks": [],
+      "transfer": 0,
+      "resources": [],
+      "heap": 8225604,
+      "taskMs": 250
+    },
+    {
+      "name": "moon",
+      "ms": 567,
+      "sky": {
+        "draws": 17,
+        "perSecond": 30,
+        "p50": 32.9,
+        "p95": 59,
+        "p99": 59
+      },
+      "planet": {
+        "draws": 0,
+        "perSecond": 0,
+        "p50": null,
+        "p95": null,
+        "p99": null
+      },
+      "raf": {
+        "draws": 32,
+        "perSecond": 56.4,
+        "p50": 16.7,
+        "p95": 16.7,
+        "p99": 16.8
+      },
+      "eventMs": [
+        56,
+        56,
+        56
+      ],
+      "longTasks": [
+        59
+      ],
+      "transfer": 0,
+      "resources": [
+        "/favicon.svg"
+      ],
+      "heap": 5650766,
+      "taskMs": 268
+    },
+    {
+      "name": "departure",
+      "ms": 506,
+      "sky": {
+        "draws": 15,
+        "perSecond": 29.6,
+        "p50": 33,
+        "p95": 33.4,
+        "p99": 33.4
+      },
+      "planet": {
+        "draws": 0,
+        "perSecond": 0,
+        "p50": null,
+        "p95": null,
+        "p99": null
+      },
+      "raf": {
+        "draws": 27,
+        "perSecond": 53.3,
+        "p50": 16.7,
+        "p95": 16.7,
+        "p99": 33.4
+      },
+      "eventMs": [
+        88,
+        40
+      ],
+      "longTasks": [],
+      "transfer": 0,
+      "resources": [
+        "/favicon.svg"
+      ],
+      "heap": 6034581,
+      "taskMs": 240
+    },
+    {
+      "name": "rapid navigation",
+      "ms": 603,
+      "sky": {
+        "draws": 17,
+        "perSecond": 28.2,
+        "p50": 32.6,
+        "p95": 62.7,
+        "p99": 62.7
+      },
+      "planet": {
+        "draws": 0,
+        "perSecond": 0,
+        "p50": null,
+        "p95": null,
+        "p99": null
+      },
+      "raf": {
+        "draws": 33,
+        "perSecond": 54.7,
+        "p50": 16.7,
+        "p95": 16.7,
+        "p99": 33.3
+      },
+      "eventMs": [
+        72,
+        72,
+        72
+      ],
+      "longTasks": [],
+      "transfer": 26820,
+      "resources": [
+        "/galaxy/planets/signal.webp",
+        "/favicon.svg",
+        "/galaxy/planets/flight.webp",
+        "/favicon.svg",
+        "/favicon.svg",
+        "/favicon.svg"
+      ],
+      "heap": 6555195,
+      "taskMs": 335
+    },
+    {
+      "name": "hidden",
+      "ms": 462,
+      "sky": {
+        "draws": 0,
+        "perSecond": 0,
+        "p50": null,
+        "p95": null,
+        "p99": null
+      },
+      "planet": {
+        "draws": 0,
+        "perSecond": 0,
+        "p50": null,
+        "p95": null,
+        "p99": null
+      },
+      "raf": {
+        "draws": 28,
+        "perSecond": 60.6,
+        "p50": 16.7,
+        "p95": 16.7,
+        "p99": 16.7
+      },
+      "eventMs": [],
+      "longTasks": [],
+      "transfer": 0,
+      "resources": [],
+      "heap": 6639260,
+      "taskMs": 57
+    },
+    {
+      "name": "offscreen",
+      "ms": 518,
+      "sky": {
+        "draws": 15,
+        "perSecond": 29,
+        "p50": 32.1,
+        "p95": 54.5,
+        "p99": 54.5
+      },
+      "planet": {
+        "draws": 0,
+        "perSecond": 0,
+        "p50": null,
+        "p95": null,
+        "p99": null
+      },
+      "raf": {
+        "draws": 27,
+        "perSecond": 52.2,
+        "p50": 16.7,
+        "p95": 33.3,
+        "p99": 33.3
+      },
+      "eventMs": [
+        56,
+        32
+      ],
+      "longTasks": [],
+      "transfer": 11094,
+      "resources": [
+        "/favicon.svg",
+        "/galaxy/nebula.webp",
+        "/favicon.svg"
+      ],
+      "heap": 6804364,
+      "taskMs": 305
+    }
+  ]
+}

@@ -66,10 +66,11 @@ try {
       await p.locator(".planet-anchor").last().click();
       await p.evaluate(()=>{for(let i=0;i<3;i++)document.querySelector("#object-window .record-nav a:last-child").click()});
     });
-    await measure("hidden",()=>p.evaluate(()=>{
+    await p.evaluate(()=>{
       Object.defineProperty(document,"hidden",{configurable:true,value:true});
       document.dispatchEvent(new Event("visibilitychange"));
-    }));
+    });
+    await measure("hidden",()=>Promise.resolve());
     await measure("offscreen",async()=>{
       await p.evaluate(()=>{delete document.hidden;document.dispatchEvent(new Event("visibilitychange"))});
       await p.keyboard.press("Escape");await p.goto(host.url+"#career");

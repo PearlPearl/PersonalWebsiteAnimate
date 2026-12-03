@@ -144,3 +144,54 @@ The final conservative deferred bound is 1,699,743 B. Initial JS, transfer, LCP,
 The candidate soak recorded 58 visits in 135.6 seconds, one context, zero browser errors and 89 listeners at the last sample. Base 02.2 recorded 58 visits in 128.0 seconds and one context. Individual phase traces report incremental network requests/bytes, long tasks, task time, heap and actual sky/planet draws alongside rAF percentiles. Hidden phases recorded zero planet draws. A throttled departure reached 240 ms before removing the Eco return tween. Consult the final phase ranges above for residual misses of the 200 ms engineering target. No field INP or hardware qualification has been established.
 
 [Baseline raw runs](evidence/planetary/baseline/) · [Candidate raw runs](evidence/planetary/candidate/)
+
+
+## Base 02.4 · Cosmic Intelligence
+
+Base 02.3 82dcc7f and application 1048393 ran in separate production fixtures on the same host using Chromium 156, DPR 1. Each condition has three trials, alternating branch order. Entries give the median and range. The constrained mobile fixture uses 4× CPU, 100 ms latency and 1.6 Mbps downstream. Phase samples include actual sky and focused-world draw calls, frame intervals, incremental requests, long tasks and heap. Zero in an event column means no qualifying event was observed. These are synthetic results.
+
+| Measurement | Base 02.3 | Base 02.4 |
+| --- | ---: | ---: |
+| 1440px cold transfer | 555140 (555140–555140) | 556647 (556647–556647) |
+| 1440px cold lcp | 436 (396–600) | 472 (420–500) |
+| 1440px cold mainThreadTaskMs | 296 (266–297) | 308 (233–320) |
+| 1440px cold cls | 0.00169513 (0.000195211–0.00169513) | 0.00169513 (0.00169513–0.00169513) |
+| 1440px warm transfer | 8651 (8651–8651) | 9340 (9340–9340) |
+| 1440px warm lcp | 276 (204–332) | 284 (204–352) |
+| 1440px warm mainThreadTaskMs | 232 (222–274) | 233 (218–271) |
+| 1440px warm cls | 0 (0–0) | 0 (0–0) |
+| 390px cold transfer | 515384 (515384–515384) | 516891 (516891–516891) |
+| 390px cold lcp | 324 (280–484) | 272 (272–284) |
+| 390px cold mainThreadTaskMs | 192 (179–202) | 185 (162–186) |
+| 390px cold cls | 0 (0–0) | 0 (0–0) |
+| 390px warm transfer | 8651 (8651–8651) | 9340 (9340–9340) |
+| 390px warm lcp | 132 (128–176) | 136 (136–164) |
+| 390px warm mainThreadTaskMs | 219 (198–224) | 152 (143–206) |
+| 390px warm cls | 0 (0–0) | 0 (0–0) |
+| Gzip initial JavaScript, B | 40346 (40346–40346) | 40808 (40808–40808) |
+| Throttled LCP, ms | 1000 (956–1056) | 1020 (980–1036) |
+| Throttled CLS | 0 (0–0) | 0 (0–0) |
+| Throttled journey maximum event, ms | 136 (128–152) | 184 (152–192) |
+| eco sky draws/s | 29.9 (29.8–30) | 30 (30–30) |
+| balanced sky draws/s | 56.6 (54.4–59.1) | 57.1 (56.9–58.3) |
+| ultra sky draws/s | 56.3 (50.7–59.6) | 57.3 (51.6–58.1) |
+| 390px discovery max event, ms | 0 (0–0) | 0 (0–0) |
+| 390px domain emphasis max event, ms | 0 (0–0) | 0 (0–0) |
+| 390px star max event, ms | 112 (112–128) | 152 (120–152) |
+| 390px project max event, ms | 72 (64–80) | 64 (64–72) |
+| 390px return max event, ms | 0 (0–0) | 0 (0–0) |
+| 390px rapid switching max event, ms | 80 (72–96) | 88 (72–136) |
+| 390px hidden max event, ms | 0 (0–0) | 0 (0–0) |
+| 1440px discovery max event, ms | 0 (0–0) | 0 (0–0) |
+| 1440px domain emphasis max event, ms | 0 (0–0) | 0 (0–0) |
+| 1440px star max event, ms | 128 (96–144) | 112 (96–168) |
+| 1440px project max event, ms | 128 (112–152) | 128 (120–128) |
+| 1440px return max event, ms | 0 (0–0) | 0 (0–0) |
+| 1440px rapid switching max event, ms | 88 (88–96) | 96 (88–104) |
+| 1440px hidden max event, ms | 0 (0–0) | 0 (0–0) |
+
+The skills path adds HTML, CSS, SVG and navigation state without new runtime dependencies, image transfers or rendering contexts. Across all twelve quality/motion combinations skills created zero WebGL contexts. A 120.9-second skills-to-moon navigation soak completed 100 cycles, used one planetary WebGL context and reported zero page errors. Hardware GPU pacing, battery, thermals and field INP remain unmeasured.
+
+[Baseline raw trials](evidence/intelligence/baseline/) · [Candidate trials](evidence/intelligence/candidate/) · [Post-GC memory, listeners and DOM](evidence/intelligence/candidate/skill-soak.json)
+
+Initial JS measured 40,808 B gzip versus 40,346 B on Base 02.3. The final deferred bound was 1,700,205 B against the 1,800,000 B limit. The highest event in the throttled inherited journey was 192 ms at the atlas. Its median run maximum rose from 136 to 184 ms. Mobile star selection rose from 112 to 152 ms median. All three candidate star selections transferred zero additional bytes. Their longest main-thread tasks ranged from 75 to 117 ms versus 63–74 ms in the baseline. The larger skill detail incurs local rendering work, but the trace does not isolate the cost of the SVG, text layout or dialog activation. Both interaction series stayed within the 200 ms target; retain the times for release monitoring. Median cold LCP on desktop rose 36 ms and fell 52 ms on mobile. The earlier warm-mobile LCP, desktop task-time and physical high-tier pacing concerns remain tracked separately.

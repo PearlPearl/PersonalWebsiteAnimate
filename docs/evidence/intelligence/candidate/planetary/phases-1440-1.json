@@ -1,0 +1,319 @@
+{
+  "trial": 1,
+  "width": 1440,
+  "browser": "156.0.8078.79",
+  "phases": [
+    {
+      "name": "discovery",
+      "ms": 1155,
+      "sky": {
+        "draws": 57,
+        "perSecond": 49.4,
+        "p50": 17.8,
+        "p95": 31.5,
+        "p99": 39.7
+      },
+      "planet": {
+        "draws": 0,
+        "perSecond": 0,
+        "p50": null,
+        "p95": null,
+        "p99": null
+      },
+      "raf": {
+        "draws": 56,
+        "perSecond": 48.5,
+        "p50": 16.7,
+        "p95": 33.4,
+        "p99": 33.4
+      },
+      "eventMs": [
+        72,
+        72,
+        72
+      ],
+      "longTasks": [],
+      "transfer": 225348,
+      "resources": [
+        "/favicon.svg",
+        "/galaxy/planets/routes-spin.webp"
+      ],
+      "heap": 7226390,
+      "taskMs": 1081
+    },
+    {
+      "name": "approach",
+      "ms": 1154,
+      "sky": {
+        "draws": 25,
+        "perSecond": 21.7,
+        "p50": 38,
+        "p95": 75.2,
+        "p99": 131.1
+      },
+      "planet": {
+        "draws": 15,
+        "perSecond": 13,
+        "p50": 52.7,
+        "p95": 75.3,
+        "p99": 75.3
+      },
+      "raf": {
+        "draws": 24,
+        "perSecond": 20.8,
+        "p50": 33.4,
+        "p95": 66.7,
+        "p99": 133.3
+      },
+      "eventMs": [
+        176,
+        176,
+        176
+      ],
+      "longTasks": [
+        161,
+        59,
+        52,
+        52
+      ],
+      "transfer": 155607,
+      "resources": [
+        "/galaxy/planets/routes.webp",
+        "/_astro/planet.D0bFCzvq.js",
+        "/favicon.svg",
+        "/galaxy/planets/routes-surface.webp"
+      ],
+      "heap": 8069637,
+      "taskMs": 990
+    },
+    {
+      "name": "focused idle",
+      "ms": 1541,
+      "sky": {
+        "draws": 49,
+        "perSecond": 31.8,
+        "p50": 33.3,
+        "p95": 44.5,
+        "p99": 44.8
+      },
+      "planet": {
+        "draws": 33,
+        "perSecond": 21.4,
+        "p50": 44.8,
+        "p95": 56.8,
+        "p99": 61.8
+      },
+      "raf": {
+        "draws": 48,
+        "perSecond": 31.2,
+        "p50": 33.3,
+        "p95": 50,
+        "p99": 50.1
+      },
+      "eventMs": [],
+      "longTasks": [
+        56
+      ],
+      "transfer": 0,
+      "resources": [],
+      "heap": 8496857,
+      "taskMs": 1566
+    },
+    {
+      "name": "moon",
+      "ms": 821,
+      "sky": {
+        "draws": 23,
+        "perSecond": 28,
+        "p50": 33.3,
+        "p95": 52.2,
+        "p99": 60.8
+      },
+      "planet": {
+        "draws": 16,
+        "perSecond": 19.5,
+        "p50": 50.6,
+        "p95": 67.9,
+        "p99": 67.9
+      },
+      "raf": {
+        "draws": 22,
+        "perSecond": 26.8,
+        "p50": 33.3,
+        "p95": 66.6,
+        "p99": 66.6
+      },
+      "eventMs": [
+        96,
+        96,
+        96
+      ],
+      "longTasks": [
+        58,
+        51,
+        61
+      ],
+      "transfer": 0,
+      "resources": [
+        "/favicon.svg"
+      ],
+      "heap": 8858934,
+      "taskMs": 799
+    },
+    {
+      "name": "departure",
+      "ms": 535,
+      "sky": {
+        "draws": 16,
+        "perSecond": 29.9,
+        "p50": 32,
+        "p95": 37.9,
+        "p99": 37.9
+      },
+      "planet": {
+        "draws": 1,
+        "perSecond": 1.9,
+        "p50": null,
+        "p95": null,
+        "p99": null
+      },
+      "raf": {
+        "draws": 15,
+        "perSecond": 28,
+        "p50": 33.3,
+        "p95": 50,
+        "p99": 50
+      },
+      "eventMs": [
+        120,
+        96
+      ],
+      "longTasks": [],
+      "transfer": 183810,
+      "resources": [
+        "/galaxy/planets/flight-spin.webp",
+        "/favicon.svg"
+      ],
+      "heap": 9111501,
+      "taskMs": 360
+    },
+    {
+      "name": "rapid navigation",
+      "ms": 1162,
+      "sky": {
+        "draws": 30,
+        "perSecond": 25.8,
+        "p50": 30.3,
+        "p95": 65.2,
+        "p99": 95.1
+      },
+      "planet": {
+        "draws": 9,
+        "perSecond": 7.7,
+        "p50": 35.2,
+        "p95": 102.1,
+        "p99": 102.1
+      },
+      "raf": {
+        "draws": 29,
+        "perSecond": 25,
+        "p50": 33.3,
+        "p95": 66.7,
+        "p99": 100
+      },
+      "eventMs": [
+        144,
+        144,
+        144
+      ],
+      "longTasks": [
+        126,
+        65
+      ],
+      "transfer": 297808,
+      "resources": [
+        "/galaxy/planets/signal.webp",
+        "/galaxy/planets/signal-surface.webp",
+        "/favicon.svg",
+        "/galaxy/planets/flight.webp",
+        "/galaxy/planets/flight-surface.webp",
+        "/favicon.svg"
+      ],
+      "heap": 9699768,
+      "taskMs": 996
+    },
+    {
+      "name": "hidden",
+      "ms": 454,
+      "sky": {
+        "draws": 0,
+        "perSecond": 0,
+        "p50": null,
+        "p95": null,
+        "p99": null
+      },
+      "planet": {
+        "draws": 0,
+        "perSecond": 0,
+        "p50": null,
+        "p95": null,
+        "p99": null
+      },
+      "raf": {
+        "draws": 27,
+        "perSecond": 59.5,
+        "p50": 16.7,
+        "p95": 16.7,
+        "p99": 16.8
+      },
+      "eventMs": [],
+      "longTasks": [],
+      "transfer": 0,
+      "resources": [],
+      "heap": 9763993,
+      "taskMs": 26
+    },
+    {
+      "name": "offscreen",
+      "ms": 562,
+      "sky": {
+        "draws": 15,
+        "perSecond": 26.7,
+        "p50": 36,
+        "p95": 62.7,
+        "p99": 62.7
+      },
+      "planet": {
+        "draws": 2,
+        "perSecond": 3.6,
+        "p50": 0,
+        "p95": 0,
+        "p99": 0
+      },
+      "raf": {
+        "draws": 15,
+        "perSecond": 26.7,
+        "p50": 33.3,
+        "p95": 66.6,
+        "p99": 66.6
+      },
+      "eventMs": [
+        136,
+        144
+      ],
+      "longTasks": [
+        54
+      ],
+      "transfer": 305296,
+      "resources": [
+        "/galaxy/planets/signal-spin.webp",
+        "/favicon.svg",
+        "/galaxy/nebula.webp",
+        "/galaxy/station.webp",
+        "/favicon.svg"
+      ],
+      "heap": 10057154,
+      "taskMs": 463
+    }
+  ]
+}
