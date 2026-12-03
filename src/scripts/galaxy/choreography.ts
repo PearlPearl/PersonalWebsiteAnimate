@@ -157,7 +157,7 @@ export function choreograph(
     const world = art.dataset.world;
     lastWorld = world;
     stopTravel();
-    if (preceding && !world && location.hash === "#projects" && state.motion === "cinematic") {
+    if (preceding && !world && location.hash === "#projects" && state.motion === "cinematic" && engine.quality !== "eco") {
       returning = system.querySelector<HTMLElement>('.planet-orbit[data-world="' + preceding + '"]');
       if (returning) gsap.fromTo(returning, {scale: 1.09}, {scale: 1, duration: .48, clearProps: "transform"});
     }
