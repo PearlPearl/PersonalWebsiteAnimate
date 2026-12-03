@@ -121,3 +121,7 @@ Base 02.3 phase C retained the original router and WebGL context. The focused pr
 ## Base 02.3 · Planetary Immersion
 
 Completed phases A–E from source 4fb01d2. Remote checkpoint 3178b34 contained discovery and mission navigation. Local checkpoint 46565d1 added the bounded landscape/readability refinement and adaptive rendering. 6685210 resolved enlarged phone text overflow. Final application aeecd97 skips the decorative return tween on Eco. The full regression and paired lab matrix are preserved alongside the final targeted mobile and flight checks. Next action is owner review on the private branch preview. [Review](PLANETARY_REVIEW.md)
+
+## Base 02.4 Cosmic Intelligence
+
+Phase A started from clean 82dcc7f. The evidence audit found one unsupported edge: reporting datasets inherited both SQL Server worlds. Only signal documents reporting datasets. Preserve the other stack and detail associations. Next implement deterministic local fragments and contextual return within the existing controller.
